@@ -3,6 +3,7 @@
 **Status:** Accepted
 **Date:** 2026-11-13
 **Sources:** `spec/users.md`, `spec/compliance.md`, `spec/workflows.md`, `design/architecture/system.md`, `decisions/001-platform-architecture.md`, `decisions/003-identity-access-organization.md`, `decisions/016-cross-cutting-resolutions.md`, `decisions/017-sharing-contract-trust-model.md`, `decisions/022-core-modules-and-lanes.md`
+**Amended by:** [ADR-029](029-modular-monolith.md) (Accepted 2026-12-16) — identity lives in the Core's accounts module, which owns tenants, users, roles and sessions and answers every other module's question of who is asking. "Each instance runs its own identity service" below becomes that module. With one deployment per client in the beta, an account still lives in one deployment only, so what this ADR gives up and removes is unchanged.
 
 ## Context
 

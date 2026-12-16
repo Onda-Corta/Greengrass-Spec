@@ -10,7 +10,7 @@ Desde noviembre de 2026, lo que el proyecto construye es una infraestructura de 
 
 ## Qué está en español y qué no
 
-En español está casi todo: las 18 especificaciones de producto, la arquitectura del sistema, los 28 ADR más el registro de decisiones de UX y los 15 documentos de diseño de UX que no son wireframes. Sesenta y tres documentos.
+En español está casi todo: las 18 especificaciones de producto, la arquitectura del sistema, los 29 ADR más el registro de decisiones de UX y los 15 documentos de diseño de UX que no son wireframes. Sesenta y cuatro documentos.
 
 Falta una cosa, y es grande: los 24 documentos de wireframes —240 pantallas, más de la mitad de todo lo que hay escrito en este proyecto— siguen solo en inglés, igual que el diario. Si sigues un enlace a un wireframe desde una página en español, vas a terminar en inglés. No está roto: es lo que todavía no se ha traducido. El botón **EN**, arriba a la derecha, te lleva a la documentación completa en cualquier momento.
 
@@ -30,6 +30,8 @@ Las especificaciones de producto, los artefactos de diseño de UX y los document
 La revisión de la [ADR-018](decisions/018-ai-agent-posture.md), sobre los agentes de IA, se celebró el 2026-11-26, y la ADR está aceptada. La respuesta: **el Core es un arnés de agentes por cliente**. El arnés actúa solo como las manos de la persona —el alcance de la propia persona, operaciones declaradas en los manifiestos de los módulos, cada escritura confirmada, nada se despacha salvo por una persona— y cada llamada a un modelo pasa por el enrutador de modelos del propio cliente, bajo su política de proveedores: BYOM, un modelo autoalojado o el proveedor por defecto de la plataforma, con reglas de enrutado por clase de datos. El mecanismo está especificado en [spec/harness.md](spec/harness.md); el registro de la revisión está en [ADR-018 § The review](decisions/018-ai-agent-posture.md#la-revisión).
 
 Después llegó la [ADR-028](decisions/028-coaching.md): el Coaching, coaches de IA para cada rol construidos sobre una capa de contexto que fija la organización, es parte del Core. Eso, el nombre *Coach* y el coach acotado están decididos; el resto es una propuesta, y lo que pueda hacer un coach más allá de la forma acotada está permitido por la revisión y se especifica pieza por pieza.
+
+La [ADR-029](decisions/029-modular-monolith.md) (aceptada el 2026-12-16) recoge la revisión de arquitectura del 2026-12-11, que prevalece sobre la especificación y las ADR donde chocan: un solo código servido por un solo servidor web, cada herramienta un módulo dentro de él; las organizaciones como registros, con el mismo código desplegable de forma compartida, por cliente o en la infraestructura del propio cliente, y un despliegue por cliente en la beta; PostgreSQL para los datos, los trabajos, la caché y la búsqueda; el bus sobre HTTPS en vez de NATS. Deja sin efecto la afiliación en vez de multiorganización monolítica de la ADR-001 y enmienda las ADR-019, ADR-022, ADR-024 y ADR-025.
 
 ## Orden de lectura
 
@@ -61,7 +63,7 @@ Después llegó la [ADR-028](decisions/028-coaching.md): el Coaching, coaches de
 
 ### Y por qué está construida así
 
-Los 28 ADR registran cada decisión de arquitectura, con su contexto, sus alternativas descartadas y lo que cuesta cada una. De la ADR-022 a la ADR-027 registran la dirección de noviembre de 2026; empieza por la ADR-022.
+Los 29 ADR registran cada decisión de arquitectura, con su contexto, sus alternativas descartadas y lo que cuesta cada una. De la ADR-022 a la ADR-027 registran la dirección de noviembre de 2026; empieza por la ADR-022.
 
 - **[ADR-001](decisions/001-platform-architecture.md)** — Arquitectura y despliegue de la plataforma
 - **[ADR-002](decisions/002-security-threat-model.md)** — Seguridad y modelo de amenazas
@@ -91,6 +93,7 @@ Los 28 ADR registran cada decisión de arquitectura, con su contexto, sus altern
 - **[ADR-026](decisions/026-two-lane-pricing.md)** — Precios por carril
 - **[ADR-027](decisions/027-third-party-crm-sync-and-connectors.md)** — Sincronización del CRM con terceros y conectores (propuesta)
 - **[ADR-028](decisions/028-coaching.md)** — Coaching (propuesta)
+- **[ADR-029](decisions/029-modular-monolith.md)** — El monolito modular
 - **[ux-decisions.md](decisions/ux-decisions.md)** — Decisiones de UX de la fase de wireframes
 
 ### El diseño en detalle

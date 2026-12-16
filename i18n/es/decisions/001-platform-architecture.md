@@ -4,6 +4,7 @@
 **Fecha:** 2026-03-03
 **Fuentes:** `design/architecture/system.md`, `spec/users.md`, `spec/workflows.md`, `spec/product.md`
 **Enmendada por:** [ADR-024](024-event-bus-as-federation.md) (Aceptada el 2026-11-26) — la capa central de federación que mediaba el flujo entre organizaciones queda reemplazada por exportaciones de eventos filtradas por contrato entre instancias, y una alianza es un cliente como cualquier otro, con su propia instancia. La sección de afiliación de abajo quedó reescrita a tono. El aislamiento de organización única lo reafirma la [ADR-022](022-core-modules-and-lanes.md) y no está en cuestión.
+**Enmendada por:** [ADR-029](029-modular-monolith.md) (Aceptada el 2026-12-16) — la revisión de arquitectura del 2026-12-11, en vigor por la decisión de Pablo del 2026-12-15, hace de las organizaciones registros en un solo código que corre como un despliegue compartido, como un despliegue por cliente o en la infraestructura del propio cliente. «Afiliación en vez de multiorganización monolítica», más abajo, queda sin efecto como arquitectura; la gobernanza que describe, organizaciones unidas solo por contratos voluntarios, sigue en pie. La beta corre un despliegue por cliente. Los niveles de aislamiento todavía no se han hecho corresponder con los tres destinos de despliegue (REVISIT: en la ADR-029). La residencia por país queda enmendada: los datos se guardan en una jurisdicción que elige el cliente, por defecto la UE.
 
 ## Contexto
 

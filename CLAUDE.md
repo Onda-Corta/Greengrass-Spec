@@ -13,9 +13,10 @@ Since November 2026 the project builds shared infrastructure sold through two la
 The direction changed in November 2026 and ADRs 022 to 027 record it. Hold to what is decided and what is not:
 
 - **Accepted:** `decisions/024-event-bus-as-federation.md` (cross-organization flow is contract-filtered event exports between instances, with the export filter and the import landing as named Core components; the alliance is a client like any other — "lightweight" means few modules enabled; supersedes the central federation layer of ADR-001 and moves mutual suppression out of the catalogue into Core Delivery; the NATS features the bus needs stay marked Verify), `decisions/025-identity-per-client.md` (each instance runs its own identity service and holds its own accounts; supersedes the shared platform identity service of ADR-003 and multi-org membership) and `decisions/026-two-lane-pricing.md` (political lane: cost plus a commission that covers the cost of selling; commercial lane: cost plus a 30% margin for the product's owner plus the Comercializadora's commission; supersedes the flat subscription and ADR-019's "no margin", and keeps ADR-019's metering, itemised statements, spend caps, nothing-enabled-by-default and `alliance_pays`).
+- **Accepted 2026-12-16:** `decisions/029-modular-monolith.md` records the architecture review of 2026-12-11, which overrides the spec and ADRs where they conflict (Pablo, 2026-12-15): one codebase served by one web server with each tool a module; tenants as records, deployable shared, per client or on a client's own infrastructure, with one deployment per client in the beta; an accounts module; access checked on the server; one persistence module, the only code that writes SQL, reached from outside the codebase by JSON-RPC 2.0 at `/rpc`; PostgreSQL for data, jobs, cache, search and settings; S3-compatible files; clients as data; three processes; OpenTofu or Terraform plus Ansible; Hono + SvelteKit. Beyond the review, by Pablo: events as an outbox with the bus over HTTPS (no NATS; the NATS `Verify:` is dropped); OpenRouter as the router's provider with Nous Portal later and BYOM per client; the monitor's capture as a central service; residency in a jurisdiction the client chooses, by default the EU. It supersedes ADR-001's affiliation over monolithic multi-tenancy and amends ADR-001 (tiers, residency), ADR-019, ADR-022 (an instance per client), ADR-024 (transport) and ADR-025 (identity in the accounts module). The host is open (Green Mini under evaluation); the mapping of ADR-001's isolation tiers onto the deployment targets is marked `REVISIT:`.
 - **Proposed, with decided items inside:** `decisions/022-core-modules-and-lanes.md` (decided: the two lanes, the CRM in the Core, Fundraising & payments as one module with a shared payment layer, modules built by GreenGrass first, and — 2026-11-30 — the Builder as one module for every kind of building, ad art, copy, artwork and video, in place of the Ad-art builder; no order among them is decided), `decisions/023-surfaces-chat-admin-field.md` (decided in the review: the chat is the harness's primary interface, acting as the person's hands; the ADR-018 posture binds the whole Core, and so both lanes), `decisions/027-third-party-crm-sync-and-connectors.md` (decided: NationBuilder sync is required, by CSV first) and `decisions/028-coaching.md` (decided: Coaching is part of the Core, and the name is *Coach* in English and in Spanish, never "eCoach"; who may write a coach and who maintains the organizing knowledge coaches draw on are open). `spec/coaching.md` specifies the bounded coach: a coach that reads only the conversation, attachments and designated context, never speaks first, never acts and never reads records. The review found the bounded coach outside the gate — it may ship. Briefings, recommended actions, acting from a coach and reading records are permitted under the posture and remain unspecified; do not specify them unasked.
 - **Open — do not settle these, and do not present a recommendation as a decision:** the voter file as a political-lane module outside the Core; Parsons as the connector layer; the pricing definitions in ADR-026 (what "cost" includes, how each commission is calculated, what the 30% applies to, how shared costs split, whether the free tier survives); a name for the Core; operator access by lane; the default chat channel; what happens to a disabled module's data; the trademark check on "Basecamp".
-- Facts marked **Verify:** (Parsons' NationBuilder connector and licence, NationBuilder's API, the NATS features the bus needs) are unverified. Do not assert them and do not drop the marker.
+- Facts marked **Verify:** (Parsons' NationBuilder connector and licence, NationBuilder's API) are unverified. The NATS marker was dropped by ADR-029 with NATS itself. Do not assert them and do not drop the marker.
 - "The product's owner" (la dueña del producto) and "the Comercializadora" are undefined terms from the product side. Use them as given and keep their `REVISIT:` markers.
 - Crisis management and Polls & surveys are named in the module catalogue and specified nowhere. Do not write specs for them unasked.
 
@@ -26,7 +27,7 @@ Before the change of direction, all spec and design work was done. The cross-cut
 Completed phases:
 1. **Product definition** — 12 spec documents covering product, users, workflows, security, compliance, etc.
 2. **UX design** — 38 documents: information architecture, global patterns, design system, 22 wireframes (240 screens)
-3. **Architecture** — system architecture document, 28 ADRs (24 accepted, 4 proposed) formalizing all decisions
+3. **Architecture** — system architecture document, 29 ADRs (25 accepted, 4 proposed) formalizing all decisions
 
 ## Project Structure
 
@@ -40,7 +41,7 @@ GreenGrass/
 │   └── es/                        # Spanish mirror of the English tree
 │       ├── README.md              # Spanish home page
 │       ├── spec/                  # The 18 specs, in Spanish
-│       ├── decisions/             # The 28 ADRs + ux-decisions, in Spanish
+│       ├── decisions/             # The 29 ADRs + ux-decisions, in Spanish
 │       └── design/                # Architecture + the 15 non-wireframe UX docs
 ├── spec/                          # Product specifications (18 docs)
 │   ├── pitch.md                   # Pre-MVP pitch: standalone, for candidacies
@@ -70,7 +71,7 @@ GreenGrass/
 │   │   └── 04-wireframes/         # 22 wireframe documents (240 screens)
 │   └── architecture/
 │       └── system.md              # System architecture and data model
-├── decisions/                     # Architecture Decision Records (28 ADRs)
+├── decisions/                     # Architecture Decision Records (29 ADRs)
 ├── diary/                         # Project diary (20 entries)
 ├── scripts/build.mjs              # Documentation site generator (Node + markdown-it)
 ├── scripts/dev.sh                 # One-command local preview (install, build, serve)
@@ -95,7 +96,7 @@ The site is bilingual. English sources live at the repo root; Spanish lives unde
 `i18n/es/`, mirroring the English path exactly (`spec/product.md` ->
 `i18n/es/spec/product.md`) and building to `docs/es/`. An EN/ES switch in the site
 header moves between them. Translated so far: the 18 specs, the system architecture,
-the 28 ADRs plus `ux-decisions.md`, and the 15 non-wireframe UX documents. Still English only: the 24
+the 29 ADRs plus `ux-decisions.md`, and the 15 non-wireframe UX documents. Still English only: the 24
 wireframe documents under `design/ux/04-wireframes/` and the project diary — the
 switch on those pages is styled as a fallback and goes to the Spanish home page.
 

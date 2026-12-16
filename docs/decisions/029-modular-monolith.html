@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-029: The Modular Monolith · GreenGrass</title>
+<meta name="description" content="ADR-029: The Modular Monolith — GreenGrass spec &amp; design documentation.">
+<link rel="alternate" hreflang="en" href="./029-modular-monolith.html">
+<link rel="alternate" hreflang="es" href="../es/decisions/029-modular-monolith.html">
+<link rel="alternate" hreflang="x-default" href="./029-modular-monolith.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>GreenGrass</strong><small>Spec &amp; Design</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/decisions/029-modular-monolith.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">GreenGrass</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../spec/pitch.html">Pre-MVP Pitch</a></li><li><a href="../spec/demo.html">Campaign Approval Demo Spec</a></li><li><a href="../spec/product.html">Project: GreenGrass</a></li><li><a href="../spec/mvp.html">GreenGrass MVP — Product Plan</a></li><li><a href="../spec/users.html">Users &amp; Roles</a></li><li><a href="../spec/workflows.html">Core Workflows</a></li><li><a href="../spec/geography.html">Target Geography</a></li><li><a href="../spec/security.html">Security &amp; Threat Model</a></li><li><a href="../spec/compliance.html">Compliance &amp; Legal Framework</a></li><li><a href="../spec/fundraising.html">Fundraising &amp; Payment Infrastructure</a></li><li><a href="../spec/integrations.html">External Integrations</a></li><li><a href="../spec/support.html">Tenant Support &amp; Onboarding</a></li><li><a href="../spec/gotv.html">Get Out The Vote &amp; Election Day Operations</a></li><li><a href="../spec/messaging.html">Internal Communications &amp; Notifications</a></li><li><a href="../spec/press.html">Press, Media &amp; Public Communications</a></li><li><a href="../spec/comms-intelligence.html">Comms Intelligence — Post-MVP Roadmap</a></li><li><a href="../spec/coaching.html">Coaching</a></li><li><a href="../spec/harness.html">The Agent Harness</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Architecture<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../design/architecture/system.html">System Architecture</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">UX Design<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../design/ux/00-overview.html">UX Design Overview</a></li><li><a href="../design/ux/01-information-architecture/navigation-model.html">Navigation Model</a></li><li><a href="../design/ux/01-information-architecture/screen-inventory.html">Screen Inventory</a></li><li><a href="../design/ux/01-information-architecture/persona-views.html">Persona Views</a></li><li><a href="../design/ux/01-information-architecture/url-structure.html">URL Structure</a></li><li><a href="../design/ux/02-global-patterns/pattern-catalog.html">Pattern Catalog</a></li><li><a href="../design/ux/02-global-patterns/offline-sync-patterns.html">Offline &amp; Sync Patterns</a></li><li><a href="../design/ux/02-global-patterns/notification-patterns.html">Notification Patterns</a></li><li><a href="../design/ux/02-global-patterns/search-patterns.html">Search Patterns</a></li><li><a href="../design/ux/02-global-patterns/settings-help-patterns.html">Settings &amp; Help Patterns</a></li><li><a href="../design/ux/02-global-patterns/security-ux-patterns.html">Security UX Patterns</a></li><li><a href="../design/ux/03-design-system/foundations.html">Design System Foundations</a></li><li><a href="../design/ux/03-design-system/theming-strategy.html">Theming Strategy</a></li><li><a href="../design/ux/03-design-system/component-inventory.html">Component Inventory</a></li><li><a href="../design/ux/03-design-system/responsive-strategy.html">Responsive Strategy</a></li><li><a href="../design/ux/04-wireframes/index.html">Wireframes</a></li><li><a href="../design/ux/04-wireframes/navigation-shell/navigation-shell.html">Navigation Shell Wireframes</a></li><li><a href="../design/ux/04-wireframes/dashboards/dashboards.html">Dashboard Wireframes</a></li><li><a href="../design/ux/04-wireframes/field-mode/field-mode.html">Field Mode Wireframes</a></li><li><a href="../design/ux/04-wireframes/onboarding/onboarding.html">Onboarding Wireframes</a></li><li><a href="../design/ux/04-wireframes/messaging/messaging.html">Messaging Wireframes</a></li><li><a href="../design/ux/04-wireframes/supporter/supporter-portal.html">Supporter Portal Wireframes</a></li><li><a href="../design/ux/04-wireframes/alliance/alliance.html">Alliance Wireframes</a></li><li><a href="../design/ux/04-wireframes/crm/crm.html">CRM / People Wireframes</a></li><li><a href="../design/ux/04-wireframes/field-ops/field-ops.html">Field Operations (Admin) Wireframes</a></li><li><a href="../design/ux/04-wireframes/fundraising/fundraising.html">Fundraising Wireframes</a></li><li><a href="../design/ux/04-wireframes/communications/communications.html">Communications Wireframes</a></li><li><a href="../design/ux/04-wireframes/social-media/social-media.html">Social Media Wireframes</a></li><li><a href="../design/ux/04-wireframes/events/events.html">Events Wireframes</a></li><li><a href="../design/ux/04-wireframes/press/press.html">Press &amp; Media Wireframes</a></li><li><a href="../design/ux/04-wireframes/activism/activism.html">Activism &amp; Engagement Campaign Wireframes</a></li><li><a href="../design/ux/04-wireframes/gotv/gotv.html">GOTV Admin Wireframes</a></li><li><a href="../design/ux/04-wireframes/settings/settings.html">Settings &amp; Admin Wireframes</a></li><li><a href="../design/ux/04-wireframes/auth/auth.html">Authentication Wireframes</a></li><li><a href="../design/ux/04-wireframes/profile/profile.html">User Profile Wireframes</a></li><li><a href="../design/ux/04-wireframes/help/help.html">Support &amp; Help Wireframes</a></li><li><a href="../design/ux/04-wireframes/public/public.html">Public Pages Wireframes</a></li><li><a href="../design/ux/04-wireframes/audit.html">Wireframe Audit Report</a></li><li><a href="../design/ux/04-wireframes/content-ops/content-ops.html">Content Operations Wireframes</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Decisions<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./001-platform-architecture.html">ADR-001: Platform Architecture &amp; Deployment</a></li><li><a href="./002-security-threat-model.html">ADR-002: Security &amp; Threat Model</a></li><li><a href="./003-identity-access-organization.html">ADR-003: Identity, Access &amp; Organization</a></li><li><a href="./004-data-model-integrity.html">ADR-004: Data Model &amp; Integrity</a></li><li><a href="./005-offline-first-sync.html">ADR-005: Offline-First &amp; Sync</a></li><li><a href="./006-field-operations-gotv.html">ADR-006: Field Operations &amp; GOTV</a></li><li><a href="./007-fundraising-payments.html">ADR-007: Fundraising &amp; Payments</a></li><li><a href="./008-communications-messaging.html">ADR-008: Communications &amp; Messaging</a></li><li><a href="./009-compliance-legal.html">ADR-009: Compliance &amp; Legal Framework</a></li><li><a href="./010-internationalization-localization.html">ADR-010: Internationalization &amp; Localization</a></li><li><a href="./011-design-system-ux.html">ADR-011: Design System &amp; UX Foundations</a></li><li><a href="./012-external-integrations.html">ADR-012: External Integrations</a></li><li><a href="./013-analytics-ai.html">ADR-013: Analytics &amp; AI</a></li><li><a href="./014-volunteer-onboarding.html">ADR-014: Volunteer &amp; Onboarding</a></li><li><a href="./015-product-scope.html">ADR-015: Product Scope Boundaries</a></li><li><a href="./016-cross-cutting-resolutions.html">ADR-016: Cross-Cutting Resolutions</a></li><li><a href="./017-sharing-contract-trust-model.html">ADR-017: The Sharing Contract as Universal Trust Primitive</a></li><li><a href="./018-ai-agent-posture.html">ADR-018: AI Agent Posture</a></li><li><a href="./019-central-services-and-metered-billing.html">ADR-019: Central Services &amp; Metered Billing</a></li><li><a href="./020-central-service-line-up-and-builders.html">ADR-020: Central Service Line-up &amp; Builders</a></li><li><a href="./021-content-approval-pipeline.html">ADR-021: Content Approval Pipeline</a></li><li><a href="./022-core-modules-and-lanes.html">ADR-022: Core, Modules &amp; Lanes</a></li><li><a href="./023-surfaces-chat-admin-field.html">ADR-023: Surfaces — a Headless Core, Chat, Admin &amp; Field</a></li><li><a href="./024-event-bus-as-federation.html">ADR-024: The Event Bus between Instances</a></li><li><a href="./025-identity-per-client.html">ADR-025: Identity per Client</a></li><li><a href="./026-two-lane-pricing.html">ADR-026: Two-Lane Pricing</a></li><li><a href="./027-third-party-crm-sync-and-connectors.html">ADR-027: Third-Party CRM Sync &amp; Connectors</a></li><li><a href="./028-coaching.html">ADR-028: Coaching</a></li><li><a href="./029-modular-monolith.html" aria-current="page" class="active">ADR-029: The Modular Monolith</a></li><li><a href="./ux-decisions.html">UX Decisions — Wireframe Phase</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Diary<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../diary/index.html">Project Diary</a></li><li><a href="../diary/01-from-description-to-specification.html">Entry 1: From Description to Specification</a></li><li><a href="../diary/02-the-architecture-session.html">Entry 2: The Architecture Session</a></li><li><a href="../diary/03-information-architecture.html">Entry 3: Information Architecture</a></li><li><a href="../diary/04-design-system-and-wireframes.html">Entry 4: The Design System and Wireframes</a></li><li><a href="../diary/05-the-wireframe-audit.html">Entry 5: The Wireframe Audit</a></li><li><a href="../diary/06-resolving-the-open-questions.html">Entry 6: Resolving the Open Questions</a></li><li><a href="../diary/07-reconciling-the-architecture.html">Entry 7: Reconciling the Architecture</a></li><li><a href="../diary/08-housekeeping.html">Diary Entry 8: Housekeeping</a></li><li><a href="../diary/09-the-documentation-website.html">Diary Entry 9: The Documentation Website</a></li><li><a href="../diary/10-the-spanish-edition.html">Diary Entry 10: The Spanish Edition</a></li><li><a href="../diary/11-translating-the-rest.html">Diary Entry 11: Translating the Rest</a></li><li><a href="../diary/12-the-agent-question.html">Diary Entry 12: The Agent Question</a></li><li><a href="../diary/13-services-a-la-carte.html">Diary Entry 13: Services à la Carte</a></li><li><a href="../diary/14-the-proposal-under-review.html">Diary Entry 14: The Proposal Under Review</a></li><li><a href="../diary/15-not-a-creator-tool.html">Diary Entry 15: Not a Creator Tool</a></li><li><a href="../diary/16-the-pitch.html">Diary Entry 16: The Pitch</a></li><li><a href="../diary/17-two-lanes.html">Diary Entry 17: Two Lanes</a></li><li><a href="../diary/18-the-coach.html">Diary Entry 18: The Coach</a></li><li><a href="../diary/19-the-review.html">Diary Entry 19: The Review</a></li><li><a href="../diary/20-the-bus.html">Diary Entry 20: The Bus</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Project &amp; Internal<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../claude/MEMORY.html">Memory</a></li><li><a href="../claude/SKILLS.html">Skills</a></li><li><a href="../CLAUDE.html">GreenGrass</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Decisions</nav>
+    <article class="prose">
+<h1 id="adr-029-the-modular-monolith" tabindex="-1"><a class="heading-anchor" href="#adr-029-the-modular-monolith" aria-hidden="true">#</a> ADR-029: The Modular Monolith</h1>
+<p><strong>Status:</strong> Accepted
+<strong>Date:</strong> 2026-12-16
+<strong>Sources:</strong> the architecture review of 2026-12-11 and its check against the code (2026-12-15), recorded in <code>Onda-Corta/core-frame</code> <code>docs/plans/production-beta-v1.md</code> (§ What the review overrides, § Decisions); <code>design/architecture/system.md</code>; <code>decisions/001-platform-architecture.md</code>, <code>decisions/019-central-services-and-metered-billing.md</code>, <code>decisions/022-core-modules-and-lanes.md</code>, <code>decisions/024-event-bus-as-federation.md</code>, <code>decisions/025-identity-per-client.md</code>; the Core spec (<code>Onda-Corta/Greengrass-Core</code>) § 1, § 3, § 7, § 8, § 17</p>
+<h2 id="context" tabindex="-1"><a class="heading-anchor" href="#context" aria-hidden="true">#</a> Context</h2>
+<p>On 2026-12-11 an outside architecture review read the demos that run at <a href="http://core.ondacorta.net" target="_blank" rel="noopener noreferrer">core.ondacorta.net</a> and the spec behind them. Its findings about the demos were checked against the code on 2026-12-15: one shared password in front of every tool, no authentication of the tools' own, an API that returns any client's data to whoever names the client, a client added by forking a repository. Those are demo problems and are fixed in the demos.</p>
+<p>The review also said how the production platform should be built, and there it disagrees with the corpus. The corpus describes modules by their manifests (<a href="./022-core-modules-and-lanes.html#the-module-contract">ADR-022 § The module contract</a>) and never says what shape the code takes. It isolates clients by giving each one a complete instance, with its own identity service (<a href="./025-identity-per-client.html">ADR-025</a>), and it picks a stack of separate services: Redis, Meilisearch, NATS JetStream, Kubernetes (<a href="../design/architecture/system.html#technology-stack">system.md § Technology Stack</a>). The review proposes one codebase served by one web server, each tool a module inside it, with tenants as records in one PostgreSQL and the same code deployable in three ways.</p>
+<p>On 2026-12-15 Pablo decided that the review overrides the Core spec and the ADRs where they conflict, and that where the review says nothing the spec stands. The same day he decided the questions the review left open: how many deployments the beta runs, the frameworks, the internal API, the events transport, the monitor's capture. On 2026-12-16 he decided the inference provider and the residency rule, and put the host under evaluation. This ADR records the review's architecture and those decisions in the corpus, and amends the ADRs it conflicts with.</p>
+<p>What the spec still governs, because the review says nothing about it: TypeScript on Node.js; SvelteKit with server-side rendering; one model router per deployment, under the client's provider policy, with BYOM (<a href="../spec/harness.html">spec/harness.md</a>); passkeys first (<a href="./016-cross-cutting-resolutions.html">ADR-016</a>); S3-compatible storage; the security and compliance specs; what the MVP contains.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Standing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One codebase, one web server, tools as modules</td>
+<td>Decided (the review, in force by Pablo's decision of 2026-12-15)</td>
+</tr>
+<tr>
+<td>Tenants as records; three deployment targets</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>One deployment per client in the beta</td>
+<td>Decided (Pablo, 2026-12-15)</td>
+</tr>
+<tr>
+<td>The accounts module</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>Access checked on the server</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>The persistence module</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>The internal API as JSON-RPC 2.0 at <code>/rpc</code></td>
+<td>Decided (Pablo, 2026-12-15)</td>
+</tr>
+<tr>
+<td>PostgreSQL for data, jobs, cache, search and settings; S3-compatible files</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>Clients as data</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>Three processes that scale separately</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>OpenTofu or Terraform plus Ansible, in the same repository</td>
+<td>Decided (the review)</td>
+</tr>
+<tr>
+<td>Hono for the APIs and SvelteKit for the screens, in one Node server</td>
+<td>Decided (Pablo, 2026-12-15)</td>
+</tr>
+<tr>
+<td>Events: an outbox, and the bus over HTTPS; no NATS</td>
+<td>Decided (Pablo, 2026-12-15), beyond the review</td>
+</tr>
+<tr>
+<td>Inference: OpenRouter now, Nous Portal later, BYOM per client</td>
+<td>Decided (Pablo, 2026-12-16), beyond the review</td>
+</tr>
+<tr>
+<td>The monitor's capture as a central service</td>
+<td>Decided (Pablo, 2026-12-15), beyond the review</td>
+</tr>
+<tr>
+<td>Residency: a jurisdiction the client chooses, by default the EU</td>
+<td>Decided (Pablo, 2026-12-16), beyond the review</td>
+</tr>
+<tr>
+<td>The host</td>
+<td>Open (Green Mini under evaluation)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conflicts-this-adr-resolves" tabindex="-1"><a class="heading-anchor" href="#conflicts-this-adr-resolves" aria-hidden="true">#</a> Conflicts this ADR resolves</h3>
+<ol>
+<li><strong><a href="./001-platform-architecture.html#affiliation-over-monolithic-multi-tenancy">ADR-001 § Affiliation over monolithic multi-tenancy</a></strong> rejects a shared system in which organizations are subdivisions. The review makes tenants records in one codebase that can run as one shared deployment. Resolved: superseded. Sovereignty now rests on tenant scoping in one place and on the choice of deployment target, not on separate instances by design. The governance it describes, organizations joined only by voluntary contracts, stands.</li>
+<li><strong><a href="./001-platform-architecture.html#single-tenant-architecture-with-tiered-isolation">ADR-001 § Single-tenant architecture with tiered isolation</a></strong> gives every tenant its own database and application instance and rejected logical isolation in a shared database. The review keeps both shapes as deployment targets, and the beta runs one deployment per client. Named, not resolved: the four isolation tiers and their mechanisms (containers on a shared cluster, a separate cluster, a separate cloud account) have not been mapped onto the three targets. REVISIT: map the tiers onto the deployment targets.</li>
+<li><strong><a href="./001-platform-architecture.html#per-country-data-residency">ADR-001 § Per-country data residency</a></strong> stores data in a country the tenant chooses, with GreenGrass running infrastructure in each target country. Resolved by Pablo's decision of 2026-12-16: data is stored in a jurisdiction the client chooses, by default the EU.</li>
+<li><strong><a href="./022-core-modules-and-lanes.html#two-lanes-on-one-infrastructure">ADR-022 § Two lanes on one infrastructure</a></strong> says each client runs its own instance. Resolved: a client is a tenant, and one deployment per client is how the beta runs, not what the architecture requires.</li>
+<li><strong><a href="./024-event-bus-as-federation.html#inside-one-organization-the-event-stream-becomes-the-integration-spine">ADR-024 § Inside one organization: the event stream becomes the integration spine</a></strong> and its NATS check. Resolved by Pablo's decision: the event stream is an outbox table in PostgreSQL, and the bus runs over HTTPS. NATS and its <strong>Verify:</strong> marker are dropped. Everything else ADR-024 decides stands.</li>
+<li><strong><a href="./025-identity-per-client.html#each-instance-runs-its-own-identity-service-and-holds-its-own-accounts">ADR-025 § Each instance runs its own identity service and holds its own accounts</a></strong>. Resolved: identity is the accounts module. While each client has its own deployment, an account still lives in one deployment only, so what ADR-025 gives up and removes is unchanged for the beta.</li>
+<li><strong><a href="./019-central-services-and-metered-billing.html#central-services-execute-per-tenant-and-retain-nothing">ADR-019 § Central services execute per tenant and retain nothing</a></strong> already allows a shared corpus built from public sources. The monitor's capture becomes one such service. Resolved: no conflict in substance; ADR-019 gains a note.</li>
+<li><strong><a href="../design/architecture/system.html#technology-stack">system.md § Technology Stack</a></strong> names Redis, BullMQ or Graphile Worker, Meilisearch, NATS JetStream, Kubernetes and Terraform/OpenTofu. Resolved: the stack below replaces those rows; the rest stand.</li>
+</ol>
+<h2 id="decision" tabindex="-1"><a class="heading-anchor" href="#decision" aria-hidden="true">#</a> Decision</h2>
+<h3 id="one-codebase-one-server-modules" tabindex="-1"><a class="heading-anchor" href="#one-codebase-one-server-modules" aria-hidden="true">#</a> One codebase, one server, modules</h3>
+<p>Decided (the review).</p>
+<p>The product is one project in one repository, built and deployed by one pipeline. One web server serves it, and each tool (the Builder, Advocates, the monitors, Coalition Trust and the rest) is a module inside it. A module is code in the same project that calls the Core's modules through their TypeScript interfaces; it is not a separate service with its own deployment. The manifest of <a href="./022-core-modules-and-lanes.html#the-module-contract">ADR-022 § The module contract</a> still describes what a module adds, and enabling a module for a client is still a setting.</p>
+<p>The repository is <code>Onda-Corta/Greengrass</code>. Pablo decided on 2026-12-16 that the name is the repository's only: the code, the interface and the documents keep &quot;Core&quot;, and a name for the Core stays open.</p>
+<h3 id="tenants-as-records-and-three-deployment-targets" tabindex="-1"><a class="heading-anchor" href="#tenants-as-records-and-three-deployment-targets" aria-hidden="true">#</a> Tenants as records, and three deployment targets</h3>
+<p>Decided (the review). One deployment per client in the beta: Decided (Pablo, 2026-12-15).</p>
+<p>A tenant is a record, and every other record is tied to a tenant. The same code runs in three ways:</p>
+<ul>
+<li><strong>One shared deployment</strong> for several clients, with tenant scoping keeping them apart.</li>
+<li><strong>One deployment per client:</strong> its own web server, workers, PostgreSQL and bucket.</li>
+<li><strong>A client's own infrastructure</strong>, the self-hosted case.</li>
+</ul>
+<p>The beta runs one deployment per client from the start. A scoping bug then can't cross clients, and each client's database and keys are its own. The code still carries the tenant and scopes by it everywhere, so a shared deployment stays possible later. The cost is operations: every deploy, migration, backup and alert runs once per client, so the infrastructure code and CI treat &quot;all deployments&quot; as the unit. Anything that crosses clients, Coalition Trust among them, crosses deployments over the bus (below). Not taken: one shared deployment; a shared beta with one per-client proof before 1.0.</p>
+<h3 id="the-accounts-module" tabindex="-1"><a class="heading-anchor" href="#the-accounts-module" aria-hidden="true">#</a> The accounts module</h3>
+<p>Decided (the review).</p>
+<p>An accounts module in the Core owns tenants, users, roles and sessions. Every other module asks it who is asking and what they may see; no module keeps its own users or sessions. How a person signs in is unchanged: passkeys first and the fallbacks of <a href="./016-cross-cutting-resolutions.html">ADR-016</a>, with session revocation and account recovery owned by this module.</p>
+<h3 id="access-enforced-on-the-server" tabindex="-1"><a class="heading-anchor" href="#access-enforced-on-the-server" aria-hidden="true">#</a> Access enforced on the server</h3>
+<p>Decided (the review).</p>
+<p>Every request is checked on the server against the signed-in user and that user's roles. The browser never chooses whose data it sees: a tenant or client named in a request is checked against what the user may see, never taken as given.</p>
+<h3 id="the-persistence-module-and-the-internal-api" tabindex="-1"><a class="heading-anchor" href="#the-persistence-module-and-the-internal-api" aria-hidden="true">#</a> The persistence module and the internal API</h3>
+<p>The persistence module: Decided (the review). The internal API: Decided (Pablo, 2026-12-15).</p>
+<p>One persistence module owns the PostgreSQL connection and is the only code that writes SQL. It is the single place for tenant scoping, access rules and the audit log. Modules call it through an async TypeScript interface. CI fails any SQL written outside it.</p>
+<p>Processes outside the codebase reach the same operations through an internal API: <strong>JSON-RPC 2.0 over HTTP at <code>/rpc</code>, one method per call in the persistence interface, with the dispatcher generated from the interface.</strong> Each calling process has its own service credential, and every call is audited under it. The worker processes are part of the codebase, so they import the persistence module directly, with their own pooled connection; the module is still the only owner of SQL. The internal API serves the monitor's capture and summarizer pipeline (Python) and a separate renderer. This reads the review's &quot;separate processes&quot; as processes outside the codebase. Not taken: an internal REST API shaped like the public one; Hono's typed RPC.</p>
+<h3 id="postgresql-for-data-jobs-cache-search-and-settings" tabindex="-1"><a class="heading-anchor" href="#postgresql-for-data-jobs-cache-search-and-settings" aria-hidden="true">#</a> PostgreSQL for data, jobs, cache, search and settings</h3>
+<p>Decided (the review).</p>
+<p>One PostgreSQL per deployment holds every record, each tied to a tenant. It also carries what the corpus gave to separate services:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Was</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jobs</td>
+<td>BullMQ on Redis, or Graphile Worker</td>
+<td>A job-queue module in the Core, built on PostgreSQL</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Redis</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Meilisearch or PostgreSQL full-text</td>
+<td>PostgreSQL full-text search</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>(the demos: the visitor's browser storage)</td>
+<td>PostgreSQL, per user and per tenant</td>
+</tr>
+</tbody>
+</table>
+<p>There is no Redis and no Meilisearch.</p>
+<h3 id="files-in-s3-compatible-storage" tabindex="-1"><a class="heading-anchor" href="#files-in-s3-compatible-storage" aria-hidden="true">#</a> Files in S3-compatible storage</h3>
+<p>Decided (the review; unchanged from the corpus).</p>
+<p>Files live in S3-compatible object storage, the one store kept outside PostgreSQL. In a deployment per client, each client has its own bucket.</p>
+<h3 id="clients-as-data" tabindex="-1"><a class="heading-anchor" href="#clients-as-data" aria-hidden="true">#</a> Clients as data</h3>
+<p>Decided (the review).</p>
+<p>A client's strategy, brand and settings are records in its tenant, added and edited without a developer. In the demos each client is a repository and a site; in the platform the client pack's format becomes the tenant's tables, and a tenant's team edits them in the product.</p>
+<h3 id="three-processes" tabindex="-1"><a class="heading-anchor" href="#three-processes" aria-hidden="true">#</a> Three processes</h3>
+<p>Decided (the review).</p>
+<p>The web application, the workers and the database run as three processes that scale separately, on any cloud or on self-hosted infrastructure. The workers do the drafting, rendering, digests and schedules. Kubernetes is not required; it waits for the self-hosted package, if that needs it.</p>
+<h3 id="infrastructure-as-code" tabindex="-1"><a class="heading-anchor" href="#infrastructure-as-code" aria-hidden="true">#</a> Infrastructure as code</h3>
+<p>Decided (the review).</p>
+<p>OpenTofu or Terraform plus Ansible, in the same repository as the code. One module creates a client's deployment with the client as its input; staging is made the same way. Where the host has no provisioning API, OpenTofu keeps what has one (DNS, object storage) and Ansible configures the servers.</p>
+<h3 id="hono-and-sveltekit-in-one-node-server" tabindex="-1"><a class="heading-anchor" href="#hono-and-sveltekit-in-one-node-server" aria-hidden="true">#</a> Hono and SvelteKit in one Node server</h3>
+<p>Decided (Pablo, 2026-12-15).</p>
+<p>Hono serves the APIs: the public REST API at <code>/api/v1</code>, the internal API at <code>/rpc</code> and the channel webhooks. SvelteKit, with server-side rendering and progressive enhancement, serves the shell and every module's screens. Both run in one Node process. Both take a <code>Request</code> and return a <code>Response</code>, so the demos' handlers port with few changes, and the public API's OpenAPI documents are generated from its Zod schemas. Not taken: SvelteKit alone with <code>+server.ts</code> routes; Fastify with SvelteKit.</p>
+<h3 id="events-an-outbox-and-the-bus-over-https" tabindex="-1"><a class="heading-anchor" href="#events-an-outbox-and-the-bus-over-https" aria-hidden="true">#</a> Events: an outbox, and the bus over HTTPS</h3>
+<p>Decided (Pablo, 2026-12-15). This is Pablo's decision, not the review's: the review says nothing about the events transport.</p>
+<p>Inside a deployment, the event stream is an outbox table in its PostgreSQL, written in the same transaction as the change it records. Between deployments, the bus runs over HTTPS. The export filter turns the outbox into signed batches encrypted under the contract's keys; the receiver pulls them by cursor (<code>GET /bus/v1/exports/&lt;contract&gt;?after=&lt;cursor&gt;</code>) into its import landing. There is no NATS.</p>
+<p>Only the transport changes. Everything <a href="./024-event-bus-as-federation.html">ADR-024</a> decides stands: the export filter at the source, deny by default; the import landing that marks delivered events untrusted; the contract keys; schema versions declared per export; durable consumers. The <strong>Verify:</strong> marker on NATS's cross-account features is dropped, since NATS is no longer used. Not taken: NATS JetStream in every deployment from the start; the outbox now and NATS for the bus later.</p>
+<h3 id="inference-providers-behind-the-model-router" tabindex="-1"><a class="heading-anchor" href="#inference-providers-behind-the-model-router" aria-hidden="true">#</a> Inference providers behind the model router</h3>
+<p>Decided (Pablo, 2026-12-16). Beyond the review, which names no provider.</p>
+<p>The model router of <a href="../spec/harness.html">spec/harness.md</a> sends the platform's default model calls to <strong>OpenRouter</strong>, with zero data retention enforced, an allow-list of providers, and in-region routing in the EU. The EU routing comes with OpenRouter's Business plan, which is a spend Pablo approves; account and billing records may sit in the US. <strong>Nous Portal</strong> is added as a second provider once its data terms have been read. Each client keeps a <strong>BYOM</strong> slot: any OpenAI-compatible endpoint, a self-hosted one included, with its key in the deployment's key store. The client's provider policy by data class decides which data may go to which provider. The monitor's summarizer calls the router through the internal API, so its calls are metered and capped per client. Not taken: Nous Portal as the default; both providers from the start.</p>
+<h3 id="the-monitors-capture-as-a-central-service" tabindex="-1"><a class="heading-anchor" href="#the-monitors-capture-as-a-central-service" aria-hidden="true">#</a> The monitor's capture as a central service</h3>
+<p>Decided (Pablo, 2026-12-15). Beyond the review, which says only that capture keeps running separately and feeds its module.</p>
+<p>Capture of broadcast media (<code>ffmpeg</code> writing segments to object storage) runs once for every client, as a central service in <a href="./019-central-services-and-metered-billing.html">ADR-019</a>'s sense: built from public sources, shared across clients, feeding each client's deployment. Transcription and summaries stay on the Mac mini that runs them today, which pulls the segments and catches up after an outage, so an outage delays the Broadcast Monitor instead of leaving gaps. Its cost is split as the settings plan decided: the neutral summary to the organization, each lens to its principal. Moving transcription off that machine is a later, separate step. Where capture runs depends on the host, below.</p>
+<h3 id="hosting-and-residency" tabindex="-1"><a class="heading-anchor" href="#hosting-and-residency" aria-hidden="true">#</a> Hosting and residency</h3>
+<p>Residency: Decided (Pablo, 2026-12-16). The host: Open.</p>
+<p>A client's data is stored in a jurisdiction the client chooses, by default the EU. EU hosting is acceptable for Puerto Rican clients. Not taken: data in the client's own country by default; deciding per client.</p>
+<p>The host is open. Green Mini, which rents dedicated Mac hardware in two data centres in the Netherlands, is under evaluation on its own, in a trial that measures a staging deployment, a point-in-time PostgreSQL restore, renders, transcription and cost. Whether it passes, and whether the platform runs natively on macOS or in Linux virtual machines on each Mac, is open until the trial reports. DigitalOcean, chosen on 2026-12-15, was dropped as the default on 2026-12-16 and is not being compared. OpenTofu plus Ansible stands whichever host is chosen.</p>
+<h3 id="housekeeping-amendment-notes" tabindex="-1"><a class="heading-anchor" href="#housekeeping-amendment-notes" aria-hidden="true">#</a> Housekeeping: amendment notes</h3>
+<p>This ADR adds a dated <strong>Amended by</strong> note at the top of <a href="./001-platform-architecture.html">ADR-001</a>, <a href="./019-central-services-and-metered-billing.html">ADR-019</a>, <a href="./022-core-modules-and-lanes.html">ADR-022</a>, <a href="./024-event-bus-as-federation.html">ADR-024</a> and <a href="./025-identity-per-client.html">ADR-025</a>. Their text below the notes stands as the record. <a href="../design/architecture/system.html#system-topology">system.md § System Topology</a> and <a href="../design/architecture/system.html#technology-stack">§ Technology Stack</a> point here.</p>
+<h2 id="consequences" tabindex="-1"><a class="heading-anchor" href="#consequences" aria-hidden="true">#</a> Consequences</h2>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li>One place enforces tenant scoping, access rules and the audit log, and CI can check that nothing goes around it</li>
+<li>A client is added as data, without a repository or a developer</li>
+<li>PostgreSQL and object storage are the only stateful services to run, back up and secure</li>
+<li>The same code serves a shared deployment, a deployment per client and a self-hosted one</li>
+<li>The bus keeps every rule of ADR-024 and loses a dependency whose features were never confirmed</li>
+</ul>
+<p><strong>Costs:</strong></p>
+<ul>
+<li>With one deployment per client, every deploy, migration, backup and alert runs once per client</li>
+<li>A scoping or access bug in the persistence module would reach every tenant in a shared deployment; the beta avoids that by deploying per client, not by design</li>
+<li>PostgreSQL full-text search is less forgiving of typos than Meilisearch</li>
+<li>OpenRouter's EU routing needs its Business plan, and its account records may sit in the US</li>
+<li>Running the host ourselves, if Green Mini passes, means running PostgreSQL's backups and restores ourselves</li>
+</ul>
+<p><strong>Constraints:</strong></p>
+<ul>
+<li>No SQL outside the persistence module</li>
+<li>No request is served on a tenant or client the browser names without checking it against the signed-in user</li>
+<li>Every record carries its tenant, even while each client has its own deployment</li>
+<li>Cross-client flow is the bus and nothing else</li>
+<li>Model calls go through the router, under the client's provider policy</li>
+</ul>
+<p><strong>Related ADRs:</strong> <a href="./001-platform-architecture.html">ADR-001</a> (affiliation over monolithic multi-tenancy, superseded; tiers and residency amended), <a href="./016-cross-cutting-resolutions.html">ADR-016</a> (passkeys first; BYOM), <a href="./017-sharing-contract-trust-model.html">ADR-017</a> (the contract the bus carries), <a href="./018-ai-agent-posture.html">ADR-018</a> (the posture the router serves), <a href="./019-central-services-and-metered-billing.html">ADR-019</a> (capture as a central service), <a href="./022-core-modules-and-lanes.html">ADR-022</a> (modules; an instance per client, amended), <a href="./024-event-bus-as-federation.html">ADR-024</a> (the bus over HTTPS; NATS dropped), <a href="./025-identity-per-client.html">ADR-025</a> (identity in the accounts module)</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#context"># Context</a></li><li class="toc-3"><a href="#conflicts-this-adr-resolves"># Conflicts this ADR resolves</a></li><li class="toc-2"><a href="#decision"># Decision</a></li><li class="toc-3"><a href="#one-codebase-one-server-modules"># One codebase, one server, modules</a></li><li class="toc-3"><a href="#tenants-as-records-and-three-deployment-targets"># Tenants as records, and three deployment targets</a></li><li class="toc-3"><a href="#the-accounts-module"># The accounts module</a></li><li class="toc-3"><a href="#access-enforced-on-the-server"># Access enforced on the server</a></li><li class="toc-3"><a href="#the-persistence-module-and-the-internal-api"># The persistence module and the internal API</a></li><li class="toc-3"><a href="#postgresql-for-data-jobs-cache-search-and-settings"># PostgreSQL for data, jobs, cache, search and settings</a></li><li class="toc-3"><a href="#files-in-s3-compatible-storage"># Files in S3-compatible storage</a></li><li class="toc-3"><a href="#clients-as-data"># Clients as data</a></li><li class="toc-3"><a href="#three-processes"># Three processes</a></li><li class="toc-3"><a href="#infrastructure-as-code"># Infrastructure as code</a></li><li class="toc-3"><a href="#hono-and-sveltekit-in-one-node-server"># Hono and SvelteKit in one Node server</a></li><li class="toc-3"><a href="#events-an-outbox-and-the-bus-over-https"># Events: an outbox, and the bus over HTTPS</a></li><li class="toc-3"><a href="#inference-providers-behind-the-model-router"># Inference providers behind the model router</a></li><li class="toc-3"><a href="#the-monitors-capture-as-a-central-service"># The monitor's capture as a central service</a></li><li class="toc-3"><a href="#hosting-and-residency"># Hosting and residency</a></li><li class="toc-3"><a href="#housekeeping-amendment-notes"># Housekeeping: amendment notes</a></li><li class="toc-2"><a href="#consequences"># Consequences</a></li></ul></nav></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1472,3 +1472,35 @@ enmiendas que la revisión deja en los demás documentos.
 | chosen row | **fila elegida** | La que lleva `aria-current`; su contenido está en el detalle. |
 | group header | **encabezado de grupo** | Plegable; agrupa filas de la lista y dice cuántas tiene. |
 | coming soon | **Próximamente** | Etiqueta de un botón desactivado donde irá una acción futura. |
+
+# Términos añadidos para la ADR-029 (el monolito modular)
+
+## Reglas resueltas
+
+- `tenant` sigue siendo **organización**. *Tenants as records* es **las organizaciones como registros**; cuando la frase necesita la unidad de aislamiento, **organización cliente**, como ya fija la regla general.
+- `deployment` sigue siendo **despliegue**. Los tres *deployment targets* son **destinos de despliegue**: *un despliegue compartido*, *un despliegue por cliente*, *la infraestructura del propio cliente*.
+- Los nombres de los módulos del Core en el código (`accounts`, `persistence`, `jobs`, `events`) se quedan en inglés dentro de `código`; en prosa son *el módulo de cuentas*, *el módulo de persistencia*, *el módulo de cola de trabajos*.
+- Los productos y planes de terceros (OpenRouter, Nous Portal, Green Mini, Hono, SvelteKit, OpenTofu, Ansible, PGlite) no se traducen.
+- Las decisiones que Pablo tomó más allá de la revisión se marcan **más allá de la revisión**.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| modular monolith | **monolito modular** | Un solo código servido por un solo servidor web, cada herramienta un módulo dentro de él. |
+| codebase | **código** / **base de código** | *Un solo código* en prosa corriente; *base de código* cuando hace falta el sustantivo técnico. |
+| deployment target | **destino de despliegue** | Compartido, por cliente o en la infraestructura del propio cliente. |
+| tenant scoping | **acotación por organización** | Se apoya en `attribute scoping → acotación por atributos`. El verbo: *acotar por organización*. |
+| accounts module | **módulo de cuentas** | Dueño de las organizaciones, los usuarios, los roles y las sesiones. |
+| persistence module | **módulo de persistencia** | El único código que escribe SQL. |
+| internal API | **API interna** | JSON-RPC 2.0 en `/rpc`. Femenino, como *la API pública*. |
+| service credential | **credencial de servicio** | Una por proceso que llama a la API interna. |
+| outbox (table) | **bandeja de salida** (*outbox*) | Tabla de PostgreSQL escrita en la misma transacción que el cambio. Glosar *outbox* en la primera aparición. |
+| job queue | **cola de trabajos** | Sigue la regla de `queue → cola`. |
+| worker process | **proceso de trabajo** | Como `connector worker → proceso de conectores`: no *trabajador*. |
+| infrastructure as code | **infraestructura como código** | |
+| zero data retention | **retención cero de datos** | Término de OpenRouter. |
+| provider allow-list | **lista de proveedores permitidos** | |
+| in-region routing | **enrutado dentro de la región** | `routing → enrutado`, como en *reglas de enrutado*. |
+| bucket (object storage) | **bucket** | Se mantiene, masculino. |
+| beyond the review | **más allá de la revisión** | Marca de las decisiones de Pablo que la revisión no tomó. |
