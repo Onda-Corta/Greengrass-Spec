@@ -29,6 +29,8 @@ See [diary entry 17](diary/17-two-lanes.md) for what changed, what was reversed 
 
 [ADR-028](decisions/028-coaching.md) followed: Coaching, AI coaches for every role built on a context layer the organization sets, is part of the Core. That, the name *Coach* and the bounded coach are decided; the rest is proposed, and what a coach may do beyond the bounded form is permitted by the review and specified piece by piece.
 
+[ADR-029](decisions/029-modular-monolith.md) (accepted 2026-12-16) records the architecture review of 2026-12-11, which overrides the spec and the ADRs where they conflict: one codebase served by one web server, each tool a module inside it; tenants as records, with the same code deployable shared, per client or on a client's own infrastructure, and one deployment per client in the beta; PostgreSQL for data, jobs, cache and search; the bus over HTTPS instead of NATS. It supersedes ADR-001's affiliation over monolithic multi-tenancy and amends ADR-019, ADR-022, ADR-024 and ADR-025.
+
 The question that gated production is answered. The corpus had decided AI five times, feature by feature, and never asked what changes if AI agents operate throughout the product. [ADR-018](decisions/018-ai-agent-posture.md) recorded the question and held production for it; its review was held on 2026-11-26, and the ADR is accepted. The answer: **the Core is a per-tenant agent harness.** The harness acts only as a person's hands — the person's own scope, operations declared in module manifests, every write confirmed, nothing dispatched except through a person — and every model call goes through the tenant's own model router, under that tenant's provider policy: BYOM, self-hosted, or the platform default, with routing rules by data class. The mechanism is specified in [spec/harness.md](spec/harness.md); the review's record is [ADR-018 § The review](decisions/018-ai-agent-posture.md#the-review). What stays open is listed there: the pricing arithmetic, two coaching questions, and the owed screens.
 
 The first decision taken since that gate opened is [ADR-019](decisions/019-central-services-and-metered-billing.md): shared capabilities get a home as central services executed per tenant, and the flat pricing model gains a second plane that passes third-party costs through at cost, with no margin. It supplies mechanisms the ADR-018 review can use and resolves nothing that review must decide. See [diary entry 13](diary/13-services-a-la-carte.md). [ADR-020](decisions/020-central-service-line-up-and-builders.md) names the four central services (Capture, Analysis, Builders, channel transport) and sequences them into the comms intelligence roadmap: text builders are accepted, and the review accepted image and video builders on the same terms, with two conditions. [ADR-021](decisions/021-content-approval-pipeline.md) generalizes post approval into a content pipeline reviewed in rounds, each round kept and every revision request commented; a creator program it first specified was withdrawn the same day, because GreenGrass is not a tool for managing content creators. ADR-018 carried the board's per-tenant agent harness as the proposal under review, and a worked example in which a candidate approves the day's posts over WhatsApp — the flow the review passed as a bounded feature. See [diary entry 14](diary/14-the-proposal-under-review.md) and [diary entry 15](diary/15-not-a-creator-tool.md).
@@ -58,8 +60,8 @@ npm run serve    # serve docs/ on port 8000
 ### Languages
 
 The site is bilingual. Available in Spanish: the 18 specification documents, the system
-architecture, the 28 ADRs plus the UX decisions record, and the 15 UX documents
-that aren't wireframes — 63 documents in
+architecture, the 29 ADRs plus the UX decisions record, and the 15 UX documents
+that aren't wireframes — 64 documents in
 all. The 24 wireframe documents and the project diary are still English only. An
 **EN / ES** switch sits in the top-right of the header on every page; pages that aren't
 translated still show it, dimmed, pointing at the Spanish home page, so the Spanish
@@ -117,7 +119,7 @@ If you're new to the project, read the specs in this order:
 18. **[`spec/harness.md`](spec/harness.md)** — The agent harness: one per tenant, the model router and provider policy, the human gate, read scope, personas. Accepted in the ADR-018 review.
 19. **[`design/architecture/system.md`](design/architecture/system.md)** — System architecture, data model, infrastructure.
 20. **[`design/ux/00-overview.md`](design/ux/00-overview.md)** — UX design overview with reading order for all 38 UX documents.
-21. **[`decisions/`](decisions/)** — 28 Architecture Decision Records extracting and formalizing decisions from all spec and design documents. ADRs 022 to 027 record the November 2026 direction; read [ADR-022](decisions/022-core-modules-and-lanes.md) first. [ADR-018](decisions/018-ai-agent-posture.md) holds the agent posture and its review.
+21. **[`decisions/`](decisions/)** — 29 Architecture Decision Records extracting and formalizing decisions from all spec and design documents. ADRs 022 to 027 record the November 2026 direction; read [ADR-022](decisions/022-core-modules-and-lanes.md) first. [ADR-018](decisions/018-ai-agent-posture.md) holds the agent posture and its review.
 
 ## Project Structure
 
@@ -169,7 +171,8 @@ GreenGrass/
 │   ├── 025-identity-per-client.md  # Identity per client; supersedes platform identity
 │   ├── 026-two-lane-pricing.md    # Pricing as a lane rule; supersedes flat and no-margin
 │   ├── 027-third-party-crm-sync-and-connectors.md  # Proposed — NationBuilder sync, connectors
-│   └── 028-coaching.md            # Proposed — Coaching in the Core
+│   ├── 028-coaching.md            # Proposed — Coaching in the Core
+│   └── 029-modular-monolith.md    # Accepted — the modular monolith; supersedes affiliation over multi-tenancy
 ├── diary/                         # Project diary (20 entries)
 ├── scripts/
 │   ├── build.mjs                  # Documentation site generator

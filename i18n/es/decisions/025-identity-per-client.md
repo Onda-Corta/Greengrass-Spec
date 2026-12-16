@@ -3,6 +3,7 @@
 **Estado:** Aceptada
 **Fecha:** 2026-11-13
 **Fuentes:** `spec/users.md`, `spec/compliance.md`, `spec/workflows.md`, `design/architecture/system.md`, `decisions/001-platform-architecture.md`, `decisions/003-identity-access-organization.md`, `decisions/016-cross-cutting-resolutions.md`, `decisions/017-sharing-contract-trust-model.md`, `decisions/022-core-modules-and-lanes.md`
+**Enmendada por:** [ADR-029](029-modular-monolith.md) (Aceptada el 2026-12-16) — la identidad vive en el módulo de cuentas del Core, dueño de las organizaciones, los usuarios, los roles y las sesiones, que responde a todos los demás módulos quién pregunta. «Cada instancia corre su propio servicio de identidad», más abajo, pasa a ser ese módulo. Con un despliegue por cliente en la beta, una cuenta sigue viviendo en un solo despliegue, así que lo que esta ADR cede y elimina no cambia.
 
 ## Contexto
 

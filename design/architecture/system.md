@@ -27,6 +27,8 @@ These product decisions (from the specs) have the strongest influence on archite
 
 ## System Topology
 
+**Amended by [ADR-029](../../decisions/029-modular-monolith.md), 2026-12-16.** The architecture review of 2026-12-11, in force by Pablo's decision of 2026-12-15, changes the shape below. The product is one codebase served by one web server, each tool a module inside it. A tenant is a record, and every record is tied to a tenant. The same code runs as one shared deployment, as one deployment per client, or on a client's own infrastructure; the beta runs one deployment per client. Where this section says "instance", read a client's deployment. Each deployment runs three processes that scale separately: the web application, the workers and PostgreSQL. Identity is the Core's accounts module, and one persistence module is the only code that writes SQL. The diagram and the layers below stand as the record of the design before the review.
+
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                   PLATFORM LAYER                         │
@@ -109,7 +111,9 @@ Decided in [ADR-024](../../decisions/024-event-bus-as-federation.md), 2026-11-26
 
 **What has no replacement.** Cross-organization dedup — the old layer's promise to see that a person exists across member tenants — is gone with the layer. With no shared identity ([ADR-025](../../decisions/025-identity-per-client.md)), matching people across instances exists only as a contract term, and mutual suppression's contract-keyed blind index ([Cross-channel orchestration engine](#cross-channel-orchestration-engine)) is the only such term specified. Anything more is open; [ADR-025](../../decisions/025-identity-per-client.md) records the gap.
 
-**Verify:** that NATS supports exporting and importing streams across accounts and leaf nodes over separate clusters and separate clouds. This is not yet confirmed.
+**Transport, decided 2026-12-15 ([ADR-029](../../decisions/029-modular-monolith.md)).** Inside a deployment the event stream is an outbox table in its PostgreSQL, written in the same transaction as the change. Between deployments the bus runs over HTTPS: the export filter turns the outbox into signed, contract-encrypted batches, and the receiver pulls them by cursor (`GET /bus/v1/exports/<contract>?after=<cursor>`) into its import landing. This is Pablo's decision, not the review's. Everything else in this section stands.
+
+*Kept so the reversal is visible:* the transport was NATS, with this marker: "**Verify:** that NATS supports exporting and importing streams across accounts and leaf nodes over separate clusters and separate clouds. This is not yet confirmed." ADR-029 dropped NATS, and the marker with it.
 
 ---
 
@@ -1426,21 +1430,23 @@ These choices are deeply interrelated. The recommendation section below proposes
 
 ### Decided stack
 
+**Amended by [ADR-029](../../decisions/029-modular-monolith.md), 2026-12-16.** The rows for the backend framework, database, cache, job queue, event stream, search, container orchestration and IaC follow ADR-029; the earlier choices are kept in each row so the reversal is visible. The model router's default provider is OpenRouter (zero data retention, a provider allow-list, EU routing), with Nous Portal to follow and a BYOM slot per client. The host is open: Green Mini is under evaluation.
+
 | Layer | Technology | Rationale |
 |-------|-----------|-----------|
-| Backend | TypeScript (Node.js) with a framework TBD | Large talent pool, shared language with frontend, strong typing, good async I/O. Suitable for the integration-heavy workload. |
+| Backend | TypeScript (Node.js); Hono for the APIs (`/api/v1`, `/rpc`, webhooks) and SvelteKit for the screens, in one Node server ([ADR-029](../../decisions/029-modular-monolith.md)); was "a framework TBD" | Large talent pool, shared language with frontend, strong typing, good async I/O. Suitable for the integration-heavy workload. |
 | Frontend | SvelteKit | Smaller bundles critical for low-end devices and low-bandwidth. SSR for progressive enhancement. Less ecosystem than React but better performance profile for the target context. |
 | Mobile | Capacitor (SvelteKit → native wrapper) | Single codebase for launch. Web-first with native API access when needed (camera for QR check-in, biometrics for passkeys, offline storage). |
-| Database | PostgreSQL (per-tenant) | Feature-rich, PostGIS for geographic data, excellent JSON support, proven at scale. One instance per tenant. |
+| Database | PostgreSQL, one per deployment, every record tied to a tenant ([ADR-029](../../decisions/029-modular-monolith.md)); was one instance per tenant | Feature-rich, PostGIS for geographic data, excellent JSON support, proven at scale. One persistence module is the only code that writes SQL. |
 | Offline DB | SQLite (SQLCipher) via Capacitor | Encrypted offline storage on device. Lightweight, proven, no server dependency. |
-| Cache | Redis | Session management, rate limiting, real-time counters. Per-tenant instance or namespace. |
-| Job queue | BullMQ (Redis-backed) or PostgreSQL-based (Graphile Worker) | Async task processing: email sends, SMS dispatch, data imports, sync. |
-| Event stream | NATS JetStream | Lightweight, durable event streaming for real-time analytics. Simpler to operate per-tenant than Kafka. |
-| Search | Meilisearch or PostgreSQL full-text | Meilisearch for fast, typo-tolerant search. PostgreSQL FTS as a simpler alternative that avoids an extra service. |
+| Cache | PostgreSQL ([ADR-029](../../decisions/029-modular-monolith.md)); was Redis | Session management, rate limiting, real-time counters. No Redis. |
+| Job queue | A job-queue module on PostgreSQL ([ADR-029](../../decisions/029-modular-monolith.md)); was BullMQ (Redis-backed) or Graphile Worker | Async task processing: email sends, SMS dispatch, data imports, sync. |
+| Event stream | An outbox table in PostgreSQL; the bus over HTTPS ([ADR-029](../../decisions/029-modular-monolith.md)); was NATS JetStream | Written in the same transaction as the change. No NATS. |
+| Search | PostgreSQL full-text ([ADR-029](../../decisions/029-modular-monolith.md)); was Meilisearch or PostgreSQL full-text | Meilisearch for fast, typo-tolerant search. PostgreSQL FTS as a simpler alternative that avoids an extra service. |
 | Object storage | S3-compatible (MinIO for self-hosted) | File uploads, media, exports, backups. MinIO provides S3 API on any infrastructure. |
 | Secrets management | HashiCorp Vault | Per-tenant encryption keys, API credentials, secrets rotation. |
-| Container orchestration | Kubernetes (cloud-agnostic) | Per-tenant container deployment across countries. Managed K8s where available, self-managed where needed. No GKE. |
-| IaC | Terraform / OpenTofu | Infrastructure as code for provisioning tenant infrastructure across providers and countries. |
+| Container orchestration | Three processes that scale separately: web, workers, PostgreSQL ([ADR-029](../../decisions/029-modular-monolith.md)); was Kubernetes (cloud-agnostic) | Kubernetes waits for the self-hosted package, if it needs it. |
+| IaC | OpenTofu or Terraform plus Ansible, in the same repository ([ADR-029](../../decisions/029-modular-monolith.md)) | Infrastructure as code for provisioning tenant infrastructure across providers and countries. |
 | Connector worker (proposed, [ADR-027](../../decisions/027-third-party-crm-sync-and-connectors.md)) | Python, with Parsons | Not accepted. A separate container per tenant for third-party connectors, isolated behind the event stream so the TypeScript backend stays the only code that touches the database. Pending verification of Parsons' NationBuilder connector and licence. |
 
 ### Native iOS roadmap
@@ -1516,13 +1522,13 @@ For self-hosted tenants, GreenGrass provides:
 
 ## Open Questions — All Resolved
 
-1. ~~Container orchestration~~ → Kubernetes, cloud-agnostic, no GKE
+1. ~~Container orchestration~~ → ~~Kubernetes, cloud-agnostic, no GKE~~ → **Three processes that scale separately**, per [ADR-029](../../decisions/029-modular-monolith.md)
 2. ~~Identity service location~~ → ~~Centralized primary + per-country read replicas~~ → **One identity service per instance**, per [ADR-025](../../decisions/025-identity-per-client.md). Supersedes the centralized primary.
 3. ~~Geographic data~~ → Pre-loaded + import + community contribution
 4. ~~Searchable encryption~~ → Blind index for identifiers, decrypt-on-read for notes/scores
 5. ~~Key rotation~~ → Tenant decides with strong guidance
 6. ~~Sync protocol~~ → Event sourcing
-7. ~~Event streaming~~ → NATS JetStream
+7. ~~Event streaming~~ → ~~NATS JetStream~~ → **An outbox in PostgreSQL, the bus over HTTPS**, per [ADR-029](../../decisions/029-modular-monolith.md)
 8. ~~Email infrastructure~~ → Self-hosted, per-country
 9. ~~AI models~~ → ~~Hybrid (external API for managed-key, self-hosted for BYOK)~~ → **BYOM** (Bring Your Own Model) — orgs configure their own AI provider; platform provides default fallback. Supersedes the hybrid model per [ADR-016 §38](../../decisions/016-cross-cutting-resolutions.md).
 10. ~~Public API~~ → REST + webhooks, day one
@@ -1534,4 +1540,4 @@ For self-hosted tenants, GreenGrass provides:
 16. ~~Shared capabilities and usage-based cost~~ → Central services executed per tenant, with metered pass-through at cost and no margin, per [ADR-019](../../decisions/019-central-services-and-metered-billing.md). Amends the flat-only revenue model in ADR-007. The "no margin" part is superseded by item 17.
 17. ~~Pricing with a commercial lane~~ → Pricing is a lane rule on top of the metered cost: cost plus a commission in the political lane, cost plus a 30% margin plus a commission in the commercial lane, per [ADR-026](../../decisions/026-two-lane-pricing.md). Its definitions are open there.
 
-**Reopened by the November 2026 direction, and not resolved.** Two proposed ADRs carry open questions that touch this document: whether the voter file leaves the Core, and what the Core is called ([ADR-022](../../decisions/022-core-modules-and-lanes.md)); and Parsons as the connector layer ([ADR-027](../../decisions/027-third-party-crm-sync-and-connectors.md)). The chat surface, which waited on [ADR-018](../../decisions/018-ai-agent-posture.md), was decided in the review of 2026-11-26 as the harness's primary interface ([ADR-023](../../decisions/023-surfaces-chat-admin-field.md); [The harness and the model router](#the-harness-and-the-model-router)). The bus replacing the central layer was decided the same day ([ADR-024](../../decisions/024-event-bus-as-federation.md)); its NATS dependency stays marked *Verify* at [The event bus between instances](#the-event-bus-between-instances).
+**Reopened by the November 2026 direction, and not resolved.** Two proposed ADRs carry open questions that touch this document: whether the voter file leaves the Core, and what the Core is called ([ADR-022](../../decisions/022-core-modules-and-lanes.md)); and Parsons as the connector layer ([ADR-027](../../decisions/027-third-party-crm-sync-and-connectors.md)). The chat surface, which waited on [ADR-018](../../decisions/018-ai-agent-posture.md), was decided in the review of 2026-11-26 as the harness's primary interface ([ADR-023](../../decisions/023-surfaces-chat-admin-field.md); [The harness and the model router](#the-harness-and-the-model-router)). The bus replacing the central layer was decided the same day ([ADR-024](../../decisions/024-event-bus-as-federation.md)); its NATS dependency was dropped on 2026-12-15 for an outbox and HTTPS ([ADR-029](../../decisions/029-modular-monolith.md); [The event bus between instances](#the-event-bus-between-instances)).

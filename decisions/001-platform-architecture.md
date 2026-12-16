@@ -4,6 +4,7 @@
 **Date:** 2026-03-03
 **Sources:** `design/architecture/system.md`, `spec/users.md`, `spec/workflows.md`, `spec/product.md`
 **Amended by:** [ADR-024](024-event-bus-as-federation.md) (Accepted 2026-11-26) — the central federation layer that mediated cross-tenant flow is replaced by contract-filtered event exports between instances, and an alliance is a client like any other, with its own instance. The affiliation section below is rewritten accordingly. Single-tenant isolation is reaffirmed by [ADR-022](022-core-modules-and-lanes.md) and is not in question.
+**Amended by:** [ADR-029](029-modular-monolith.md) (Accepted 2026-12-16) — the architecture review of 2026-12-11, in force by Pablo's decision of 2026-12-15, makes tenants records in one codebase that runs as one shared deployment, as one deployment per client, or on a client's own infrastructure. "Affiliation over monolithic multi-tenancy" below is superseded as an architecture; the governance it describes, organizations joined only by voluntary contracts, stands. The beta runs one deployment per client. The isolation tiers are not yet mapped onto the three deployment targets (REVISIT: in ADR-029). Per-country residency is amended: data is stored in a jurisdiction the client chooses, by default the EU.
 
 ## Context
 

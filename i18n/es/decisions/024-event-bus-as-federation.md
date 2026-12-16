@@ -4,6 +4,7 @@
 **Fecha:** 2026-11-13
 **Aceptada:** 2026-11-26 — el bus reemplaza la capa central, la alianza es un cliente como cualquier otro («ligera» quiere decir con pocos módulos activados), y el filtro de exportación y el destino de importación se nombran como componentes del Core. Las funciones de NATS que el bus necesita siguen marcadas **Verificar:** hasta que se confirmen.
 **Fuentes:** `spec/users.md`, `spec/mvp.md`, `design/architecture/system.md`, `diary/13-services-a-la-carte.md`, `decisions/001-platform-architecture.md`, `decisions/017-sharing-contract-trust-model.md`, `decisions/019-central-services-and-metered-billing.md`, `decisions/022-core-modules-and-lanes.md`
+**Enmendada por:** [ADR-029](029-modular-monolith.md) (Aceptada el 2026-12-16) — por decisión de Pablo del 2026-12-15, no de la revisión de arquitectura: el flujo de eventos dentro de un despliegue es una tabla de bandeja de salida (*outbox*) en PostgreSQL, escrita en la misma transacción que el cambio, y el bus entre despliegues corre sobre HTTPS, con lotes firmados y cifrados por contrato que se traen por cursor. NATS queda fuera, y con él la marca **Verificar:** sobre sus funciones, más abajo. El filtro de exportación, el destino de importación, las llaves de contrato, el versionado de esquemas y los consumidores duraderos siguen en pie.
 
 ## Contexto
 

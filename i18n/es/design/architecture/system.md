@@ -27,6 +27,8 @@ Estas decisiones de producto (tomadas en las especificaciones) son las que más 
 
 ## Topología del sistema
 
+**Enmendada por la [ADR-029](../../decisions/029-modular-monolith.md), 2026-12-16.** La revisión de arquitectura del 2026-12-11, en vigor por la decisión de Pablo del 2026-12-15, cambia la forma de abajo. El producto es un solo código servido por un solo servidor web, cada herramienta un módulo dentro de él. Una organización es un registro, y todo registro va atado a una organización. El mismo código corre como un despliegue compartido, como un despliegue por cliente o en la infraestructura del propio cliente; la beta corre un despliegue por cliente. Donde esta sección dice «instancia», léase el despliegue de un cliente. Cada despliegue corre tres procesos que escalan por separado: la aplicación web, los procesos de trabajo y PostgreSQL. La identidad es el módulo de cuentas del Core, y un solo módulo de persistencia es el único código que escribe SQL. El diagrama y las capas de abajo quedan como registro del diseño anterior a la revisión.
+
 ```
 ┌──────────────────────────────────────────────────────────────────┐
 │                        CAPA DE PLATAFORMA                        │
@@ -109,7 +111,9 @@ Decidido en la [ADR-024](../../decisions/024-event-bus-as-federation.md), 2026-1
 
 **Lo que no tiene reemplazo.** La deduplicación entre organizaciones —la promesa de la capa anterior de ver que una persona existe en varias organizaciones miembro— se fue con la capa. Sin identidad compartida (la [ADR-025](../../decisions/025-identity-per-client.md)), hacer coincidir personas entre instancias existe solo como un término de contrato, y el índice ciego con llave de contrato de la supresión mutua ([Motor de orquestación entre canales](#motor-de-orquestación-entre-canales)) es el único término de ese tipo especificado. Todo lo demás queda abierto; la [ADR-025](../../decisions/025-identity-per-client.md) anota la brecha.
 
-**Verificar:** que NATS permite exportar e importar flujos entre cuentas y nodos hoja, sobre clústeres separados y nubes separadas. Todavía no está confirmado.
+**Transporte, decidido el 2026-12-15 ([ADR-029](../../decisions/029-modular-monolith.md)).** Dentro de un despliegue, el flujo de eventos es una tabla de bandeja de salida (*outbox*) en su PostgreSQL, escrita en la misma transacción que el cambio. Entre despliegues, el bus corre sobre HTTPS: el filtro de exportación convierte la bandeja de salida en lotes firmados y cifrados por contrato, y el receptor los trae por cursor (`GET /bus/v1/exports/<contract>?after=<cursor>`) a su destino de importación. Es decisión de Pablo, no de la revisión. Todo lo demás de esta sección sigue en pie.
+
+*Se conserva para que el cambio de criterio quede a la vista:* el transporte era NATS, con esta marca: «**Verificar:** que NATS permite exportar e importar flujos entre cuentas y nodos hoja, sobre clústeres separados y nubes separadas. Todavía no está confirmado.» La ADR-029 dejó fuera NATS, y la marca con él.
 
 ---
 
@@ -1431,21 +1435,23 @@ Estas decisiones están profundamente entrelazadas. La sección de recomendació
 
 ### Stack decidido
 
+**Enmendado por la [ADR-029](../../decisions/029-modular-monolith.md), 2026-12-16.** Las filas del framework del backend, la base de datos, la caché, la cola de trabajos, el flujo de eventos, la búsqueda, la orquestación de contenedores y la IaC siguen la ADR-029; cada fila conserva la elección anterior para que el cambio de criterio quede a la vista. El proveedor por defecto del enrutador de modelos es OpenRouter (retención cero de datos, una lista de proveedores permitidos, enrutado en la UE), con Nous Portal después y un espacio BYOM por cliente. El alojamiento está abierto: Green Mini está en evaluación.
+
 | Capa | Tecnología | Justificación |
 |-------|-----------|-----------|
-| Backend | TypeScript (Node.js) con un framework por definir | Bolsa de talento grande, mismo lenguaje que el frontend, tipado fuerte, buena E/S asíncrona. Adecuado para una carga de trabajo cargada de integraciones. |
+| Backend | TypeScript (Node.js); Hono para las API (`/api/v1`, `/rpc`, webhooks) y SvelteKit para las pantallas, en un solo servidor Node ([ADR-029](../../decisions/029-modular-monolith.md)); antes, «un framework por definir» | Bolsa de talento grande, mismo lenguaje que el frontend, tipado fuerte, buena E/S asíncrona. Adecuado para una carga de trabajo cargada de integraciones. |
 | Frontend | SvelteKit | Paquetes más chicos, algo crítico en dispositivos de gama baja y con bajo ancho de banda. SSR para la mejora progresiva. Menos ecosistema que React, pero mejor perfil de rendimiento para el contexto objetivo. |
 | Móvil | Capacitor (SvelteKit → envoltorio nativo) | Una sola base de código para el lanzamiento. Web primero, con acceso a las API nativas cuando hace falta (cámara para el registro de entrada por QR, biometría para los passkeys, almacenamiento sin conexión). |
-| Base de datos | PostgreSQL (por organización) | Rica en funcionalidades, PostGIS para datos geográficos, excelente soporte de JSON, probada a escala. Una instancia por organización. |
+| Base de datos | PostgreSQL, uno por despliegue, cada registro atado a una organización ([ADR-029](../../decisions/029-modular-monolith.md)); antes, una instancia por organización | Rica en funcionalidades, PostGIS para datos geográficos, excelente soporte de JSON, probada a escala. Un solo módulo de persistencia es el único código que escribe SQL. |
 | Base de datos sin conexión | SQLite (SQLCipher) vía Capacitor | Almacenamiento cifrado sin conexión en el dispositivo. Liviana, probada, sin dependencia del servidor. |
-| Caché | Redis | Gestión de sesiones, limitación de frecuencia, contadores en tiempo real. Una instancia o un espacio de nombres por organización. |
-| Cola de trabajos | BullMQ (sobre Redis) o basada en PostgreSQL (Graphile Worker) | Procesamiento de tareas asíncronas: envíos de correo, despacho de SMS, importaciones de datos, sincronización. |
-| Flujo de eventos | NATS JetStream | Transmisión de eventos liviana y duradera para la analítica en tiempo real. Más simple de operar por organización que Kafka. |
-| Búsqueda | Meilisearch o texto completo de PostgreSQL | Meilisearch para búsqueda rápida y tolerante a erratas. El FTS de PostgreSQL como alternativa más simple que evita un servicio extra. |
+| Caché | PostgreSQL ([ADR-029](../../decisions/029-modular-monolith.md)); antes, Redis | Gestión de sesiones, limitación de frecuencia, contadores en tiempo real. Sin Redis. |
+| Cola de trabajos | Un módulo de cola de trabajos sobre PostgreSQL ([ADR-029](../../decisions/029-modular-monolith.md)); antes, BullMQ (sobre Redis) o Graphile Worker | Procesamiento de tareas asíncronas: envíos de correo, despacho de SMS, importaciones de datos, sincronización. |
+| Flujo de eventos | Una tabla de bandeja de salida en PostgreSQL; el bus sobre HTTPS ([ADR-029](../../decisions/029-modular-monolith.md)); antes, NATS JetStream | Escrita en la misma transacción que el cambio. Sin NATS. |
+| Búsqueda | Texto completo de PostgreSQL ([ADR-029](../../decisions/029-modular-monolith.md)); antes, Meilisearch o texto completo de PostgreSQL | Meilisearch para búsqueda rápida y tolerante a erratas. El FTS de PostgreSQL como alternativa más simple que evita un servicio extra. |
 | Almacenamiento de objetos | Compatible con S3 (MinIO para el autoalojamiento) | Cargas de archivos, medios, exportaciones, copias de seguridad. MinIO da API de S3 sobre cualquier infraestructura. |
 | Gestión de secretos | HashiCorp Vault | Llaves de cifrado por organización, credenciales de API, rotación de secretos. |
-| Orquestación de contenedores | Kubernetes (independiente del proveedor de nube) | Despliegue de contenedores por organización en todos los países. K8s gestionado donde lo haya, autogestionado donde haga falta. GKE no. |
-| IaC | Terraform / OpenTofu | Infraestructura como código para aprovisionar la infraestructura de las organizaciones en distintos proveedores y países. |
+| Orquestación de contenedores | Tres procesos que escalan por separado: web, procesos de trabajo, PostgreSQL ([ADR-029](../../decisions/029-modular-monolith.md)); antes, Kubernetes (independiente del proveedor de nube) | Kubernetes queda a la espera del paquete autoalojado, si lo necesita. |
+| IaC | OpenTofu o Terraform más Ansible, en el mismo repositorio ([ADR-029](../../decisions/029-modular-monolith.md)) | Infraestructura como código para aprovisionar la infraestructura de las organizaciones en distintos proveedores y países. |
 | Proceso de conectores (propuesto, [ADR-027](../../decisions/027-third-party-crm-sync-and-connectors.md)) | Python, con Parsons | No aceptado. Un contenedor aparte por organización para los conectores con terceros, aislado detrás del flujo de eventos para que el backend en TypeScript siga siendo el único código que toca la base de datos. A la espera de verificar el conector de NationBuilder de Parsons y su licencia. |
 
 ### Hoja de ruta de iOS nativo
@@ -1522,13 +1528,13 @@ Para las organizaciones autoalojadas, GreenGrass entrega:
 
 ## Preguntas abiertas — todas resueltas
 
-1. ~~Orquestación de contenedores~~ → Kubernetes, independiente del proveedor de nube, sin GKE
+1. ~~Orquestación de contenedores~~ → ~~Kubernetes, independiente del proveedor de nube, sin GKE~~ → **Tres procesos que escalan por separado**, según la [ADR-029](../../decisions/029-modular-monolith.md)
 2. ~~Ubicación del servicio de identidad~~ → ~~Principal centralizado + réplicas de lectura por país~~ → **Un servicio de identidad por instancia**, según la [ADR-025](../../decisions/025-identity-per-client.md). Deja sin efecto el principal centralizado.
 3. ~~Datos geográficos~~ → Precargados + importación + aporte de la comunidad
 4. ~~Cifrado buscable~~ → Índice ciego para los identificadores, descifrado en lectura para notas y puntajes
 5. ~~Rotación de llaves~~ → Decide la organización, con orientación firme
 6. ~~Protocolo de sincronización~~ → Event sourcing
-7. ~~Transmisión de eventos~~ → NATS JetStream
+7. ~~Transmisión de eventos~~ → ~~NATS JetStream~~ → **Una bandeja de salida en PostgreSQL, el bus sobre HTTPS**, según la [ADR-029](../../decisions/029-modular-monolith.md)
 8. ~~Infraestructura de correo~~ → Autoalojada, por país
 9. ~~Modelos de IA~~ → ~~Híbrido (API externa con llave gestionada, autoalojado para BYOK)~~ → **BYOM** (Bring Your Own Model) — las organizaciones configuran su propio proveedor de IA; la plataforma ofrece un modelo por defecto como alternativa de reserva. Deja sin efecto el modelo híbrido, según la [ADR-016 §38](../../decisions/016-cross-cutting-resolutions.md).
 10. ~~API pública~~ → REST + webhooks, desde el primer día
@@ -1540,4 +1546,4 @@ Para las organizaciones autoalojadas, GreenGrass entrega:
 16. ~~Capacidades compartidas y costo por uso~~ → Servicios centrales ejecutados por organización, con traslado al costo medido por uso y sin margen, según la [ADR-019](../../decisions/019-central-services-and-metered-billing.md). Enmienda el modelo de ingresos solo fijo de la ADR-007. La parte de «sin margen» queda sin efecto por el punto 17.
 17. ~~Precios con un carril comercial~~ → El precio es una regla del carril encima del costo medido: al costo más una comisión en el carril político, al costo más un margen de 30 % más una comisión en el carril comercial, según la [ADR-026](../../decisions/026-two-lane-pricing.md). Sus definiciones quedan abiertas ahí.
 
-**Reabierto por la dirección de noviembre de 2026, y sin resolver.** Dos ADR propuestas traen preguntas abiertas que tocan este documento: si el padrón electoral sale del Core, y cómo se llama el Core (la [ADR-022](../../decisions/022-core-modules-and-lanes.md)); y Parsons como capa de conectores (la [ADR-027](../../decisions/027-third-party-crm-sync-and-connectors.md)). La superficie de chat, que esperaba por la [ADR-018](../../decisions/018-ai-agent-posture.md), quedó decidida en la revisión del 2026-11-26 como la interfaz principal del arnés (la [ADR-023](../../decisions/023-surfaces-chat-admin-field.md); [El arnés y el enrutador de modelos](#el-arnés-y-el-enrutador-de-modelos)). El bus en lugar de la capa central se decidió ese mismo día (la [ADR-024](../../decisions/024-event-bus-as-federation.md)); su dependencia de NATS sigue marcada *Verificar* en [El bus de eventos entre instancias](#el-bus-de-eventos-entre-instancias).
+**Reabierto por la dirección de noviembre de 2026, y sin resolver.** Dos ADR propuestas traen preguntas abiertas que tocan este documento: si el padrón electoral sale del Core, y cómo se llama el Core (la [ADR-022](../../decisions/022-core-modules-and-lanes.md)); y Parsons como capa de conectores (la [ADR-027](../../decisions/027-third-party-crm-sync-and-connectors.md)). La superficie de chat, que esperaba por la [ADR-018](../../decisions/018-ai-agent-posture.md), quedó decidida en la revisión del 2026-11-26 como la interfaz principal del arnés (la [ADR-023](../../decisions/023-surfaces-chat-admin-field.md); [El arnés y el enrutador de modelos](#el-arnés-y-el-enrutador-de-modelos)). El bus en lugar de la capa central se decidió ese mismo día (la [ADR-024](../../decisions/024-event-bus-as-federation.md)); su dependencia de NATS se dejó fuera el 2026-12-15 en favor de una bandeja de salida y HTTPS ([ADR-029](../../decisions/029-modular-monolith.md); [El bus de eventos entre instancias](#el-bus-de-eventos-entre-instancias)).

@@ -4,6 +4,7 @@
 **Date:** 2026-11-13
 **Accepted:** 2026-11-26 — the bus replaces the central layer, the alliance is a client like any other ("lightweight" means few modules enabled), and the export filter and the import landing are named Core components. The NATS features the bus needs stay marked **Verify:** until confirmed.
 **Sources:** `spec/users.md`, `spec/mvp.md`, `design/architecture/system.md`, `diary/13-services-a-la-carte.md`, `decisions/001-platform-architecture.md`, `decisions/017-sharing-contract-trust-model.md`, `decisions/019-central-services-and-metered-billing.md`, `decisions/022-core-modules-and-lanes.md`
+**Amended by:** [ADR-029](029-modular-monolith.md) (Accepted 2026-12-16) — by Pablo's decision of 2026-12-15, not the architecture review's: the event stream inside a deployment is an outbox table in PostgreSQL, written in the same transaction as the change, and the bus between deployments runs over HTTPS, with signed, contract-encrypted batches pulled by cursor. NATS is dropped, and with it the **Verify:** marker on its features below. The export filter, the import landing, the contract keys, schema versioning and durable consumers stand.
 
 ## Context
 
