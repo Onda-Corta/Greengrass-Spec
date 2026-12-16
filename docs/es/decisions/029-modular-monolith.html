@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-029: El monolito modular · GreenGrass</title>
+<meta name="description" content="ADR-029: El monolito modular — Documentación de especificación y diseño de GreenGrass.">
+<link rel="alternate" hreflang="en" href="../../decisions/029-modular-monolith.html">
+<link rel="alternate" hreflang="es" href="./029-modular-monolith.html">
+<link rel="alternate" hreflang="x-default" href="../../decisions/029-modular-monolith.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>GreenGrass</strong><small>Especificación y diseño</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../decisions/029-modular-monolith.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">GreenGrass</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../spec/pitch.html">Presentación pre-MVP</a></li><li><a href="../spec/demo.html">Especificación de la demostración de aprobación de campaña</a></li><li><a href="../spec/product.html">Proyecto: GreenGrass</a></li><li><a href="../spec/mvp.html">MVP de GreenGrass — plan de producto</a></li><li><a href="../spec/users.html">Usuarios y roles</a></li><li><a href="../spec/workflows.html">Flujos de trabajo principales</a></li><li><a href="../spec/geography.html">Geografía objetivo</a></li><li><a href="../spec/security.html">Seguridad y modelo de amenazas</a></li><li><a href="../spec/compliance.html">Cumplimiento y marco legal</a></li><li><a href="../spec/fundraising.html">Recaudación de fondos e infraestructura de pagos</a></li><li><a href="../spec/integrations.html">Integraciones externas</a></li><li><a href="../spec/support.html">Soporte y puesta en marcha de organizaciones</a></li><li><a href="../spec/gotv.html">GOTV y operaciones del día de elecciones</a></li><li><a href="../spec/messaging.html">Comunicaciones internas y notificaciones</a></li><li><a href="../spec/press.html">Prensa, medios y comunicaciones públicas</a></li><li><a href="../spec/comms-intelligence.html">Inteligencia de comunicaciones — hoja de ruta post-MVP</a></li><li><a href="../spec/coaching.html">Coaching</a></li><li><a href="../spec/harness.html">El arnés de agentes</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Arquitectura<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../design/architecture/system.html">Arquitectura del sistema</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Diseño UX<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../design/ux/00-overview.html">Resumen del diseño de UX</a></li><li><a href="../design/ux/01-information-architecture/navigation-model.html">Modelo de navegación</a></li><li><a href="../design/ux/01-information-architecture/screen-inventory.html">Inventario de pantallas</a></li><li><a href="../design/ux/01-information-architecture/persona-views.html">Vistas por arquetipo</a></li><li><a href="../design/ux/01-information-architecture/url-structure.html">Estructura de URL</a></li><li><a href="../design/ux/02-global-patterns/pattern-catalog.html">Catálogo de patrones</a></li><li><a href="../design/ux/02-global-patterns/offline-sync-patterns.html">Patrones sin conexión y de sincronización</a></li><li><a href="../design/ux/02-global-patterns/notification-patterns.html">Patrones de notificaciones</a></li><li><a href="../design/ux/02-global-patterns/search-patterns.html">Patrones de búsqueda</a></li><li><a href="../design/ux/02-global-patterns/settings-help-patterns.html">Patrones de ajustes y ayuda</a></li><li><a href="../design/ux/02-global-patterns/security-ux-patterns.html">Patrones de UX de seguridad</a></li><li><a href="../design/ux/03-design-system/foundations.html">Fundamentos del sistema de diseño</a></li><li><a href="../design/ux/03-design-system/theming-strategy.html">Estrategia de temas</a></li><li><a href="../design/ux/03-design-system/component-inventory.html">Inventario de componentes</a></li><li><a href="../design/ux/03-design-system/responsive-strategy.html">Estrategia de diseño adaptable</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Decisiones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./001-platform-architecture.html">ADR-001: Arquitectura y despliegue de la plataforma</a></li><li><a href="./002-security-threat-model.html">ADR-002: Seguridad y modelo de amenazas</a></li><li><a href="./003-identity-access-organization.html">ADR-003: Identidad, acceso y organización</a></li><li><a href="./004-data-model-integrity.html">ADR-004: Modelo de datos e integridad</a></li><li><a href="./005-offline-first-sync.html">ADR-005: Prioridad sin conexión y sincronización</a></li><li><a href="./006-field-operations-gotv.html">ADR-006: Operaciones de campo y GOTV</a></li><li><a href="./007-fundraising-payments.html">ADR-007: Recaudación de fondos y pagos</a></li><li><a href="./008-communications-messaging.html">ADR-008: Comunicaciones y mensajería</a></li><li><a href="./009-compliance-legal.html">ADR-009: Cumplimiento y marco legal</a></li><li><a href="./010-internationalization-localization.html">ADR-010: Internacionalización y localización</a></li><li><a href="./011-design-system-ux.html">ADR-011: Sistema de diseño y fundamentos de UX</a></li><li><a href="./012-external-integrations.html">ADR-012: Integraciones externas</a></li><li><a href="./013-analytics-ai.html">ADR-013: Analítica e IA</a></li><li><a href="./014-volunteer-onboarding.html">ADR-014: Voluntariado e incorporación</a></li><li><a href="./015-product-scope.html">ADR-015: Límites del alcance del producto</a></li><li><a href="./016-cross-cutting-resolutions.html">ADR-016: Resoluciones transversales</a></li><li><a href="./017-sharing-contract-trust-model.html">ADR-017: El contrato de intercambio como primitiva universal de confianza</a></li><li><a href="./018-ai-agent-posture.html">ADR-018: Postura ante los agentes de IA</a></li><li><a href="./019-central-services-and-metered-billing.html">ADR-019: Servicios centrales y facturación medida</a></li><li><a href="./020-central-service-line-up-and-builders.html">ADR-020: Los cuatro servicios centrales y los constructores</a></li><li><a href="./021-content-approval-pipeline.html">ADR-021: Flujo de aprobación de contenido</a></li><li><a href="./022-core-modules-and-lanes.html">ADR-022: Core, módulos y carriles</a></li><li><a href="./023-surfaces-chat-admin-field.html">ADR-023: Superficies — un Core headless, chat, administración y campo</a></li><li><a href="./024-event-bus-as-federation.html">ADR-024: El bus de eventos entre instancias</a></li><li><a href="./025-identity-per-client.html">ADR-025: Identidad por cliente</a></li><li><a href="./026-two-lane-pricing.html">ADR-026: Precios por carril</a></li><li><a href="./027-third-party-crm-sync-and-connectors.html">ADR-027: Sincronización del CRM con terceros y conectores</a></li><li><a href="./028-coaching.html">ADR-028: Coaching</a></li><li><a href="./029-modular-monolith.html" aria-current="page" class="active">ADR-029: El monolito modular</a></li><li><a href="./ux-decisions.html">Decisiones de UX — fase de wireframes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Decisiones</nav>
+    <article class="prose">
+<h1 id="adr-029-el-monolito-modular" tabindex="-1"><a class="heading-anchor" href="#adr-029-el-monolito-modular" aria-hidden="true">#</a> ADR-029: El monolito modular</h1>
+<p><strong>Estado:</strong> Aceptada
+<strong>Fecha:</strong> 2026-12-16
+<strong>Fuentes:</strong> la revisión de arquitectura del 2026-12-11 y su contraste con el código (2026-12-15), recogidos en <code>Onda-Corta/core-frame</code> <code>docs/plans/production-beta-v1.md</code> (§ What the review overrides, § Decisions); <code>design/architecture/system.md</code>; <code>decisions/001-platform-architecture.md</code>, <code>decisions/019-central-services-and-metered-billing.md</code>, <code>decisions/022-core-modules-and-lanes.md</code>, <code>decisions/024-event-bus-as-federation.md</code>, <code>decisions/025-identity-per-client.md</code>; la especificación del Core (<code>Onda-Corta/Greengrass-Core</code>) § 1, § 3, § 7, § 8, § 17</p>
+<h2 id="contexto" tabindex="-1"><a class="heading-anchor" href="#contexto" aria-hidden="true">#</a> Contexto</h2>
+<p>El 2026-12-11, una revisión de arquitectura externa leyó las demos que corren en <a href="http://core.ondacorta.net" target="_blank" rel="noopener noreferrer">core.ondacorta.net</a> y la especificación que las respalda. Sus hallazgos sobre las demos se contrastaron con el código el 2026-12-15: una sola contraseña compartida delante de todas las herramientas, ninguna autenticación propia en las herramientas, una API que le devuelve los datos de cualquier cliente a quien lo nombre, un cliente que se añade bifurcando un repositorio. Son problemas de las demos, y se corrigen en las demos.</p>
+<p>La revisión también dijo cómo debe construirse la plataforma de producción, y ahí discrepa del corpus. El corpus describe los módulos por sus manifiestos (<a href="./022-core-modules-and-lanes.html#el-contrato-de-m%C3%B3dulo">ADR-022 § El contrato de módulo</a>) y nunca dice qué forma tiene el código. Aísla a los clientes dándole a cada uno una instancia completa, con su propio servicio de identidad (<a href="./025-identity-per-client.html">ADR-025</a>), y elige una pila de servicios separados: Redis, Meilisearch, NATS JetStream, Kubernetes (<a href="../design/architecture/system.html#stack-tecnol%C3%B3gico">system.md § Stack tecnológico</a>). La revisión propone un solo código servido por un solo servidor web, cada herramienta un módulo dentro de él, con las organizaciones como registros en un solo PostgreSQL y el mismo código desplegable de tres maneras.</p>
+<p>El 2026-12-15, Pablo decidió que la revisión prevalece sobre la especificación del Core y las ADR donde chocan, y que donde la revisión no dice nada, la especificación sigue en pie. Ese mismo día decidió las preguntas que la revisión dejó abiertas: cuántos despliegues corre la beta, los frameworks, la API interna, el transporte de los eventos, la captura del monitor. El 2026-12-16 decidió el proveedor de inferencia y la regla de residencia, y puso el alojamiento en evaluación. Esta ADR recoge en el corpus la arquitectura de la revisión y esas decisiones, y enmienda las ADR con las que choca.</p>
+<p>Lo que la especificación sigue rigiendo, porque la revisión no dice nada de ello: TypeScript sobre Node.js; SvelteKit con renderizado en el servidor; un enrutador de modelos por despliegue, bajo la política de proveedores del cliente, con BYOM (<a href="../spec/harness.html">spec/harness.md</a>); las passkeys primero (<a href="./016-cross-cutting-resolutions.html">ADR-016</a>); el almacenamiento compatible con S3; las especificaciones de seguridad y cumplimiento; lo que contiene el MVP.</p>
+<table>
+<thead>
+<tr>
+<th>Punto</th>
+<th>Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un solo código, un solo servidor, las herramientas como módulos</td>
+<td>Decidido (la revisión, en vigor por la decisión de Pablo del 2026-12-15)</td>
+</tr>
+<tr>
+<td>Las organizaciones como registros; tres destinos de despliegue</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>Un despliegue por cliente en la beta</td>
+<td>Decidido (Pablo, 2026-12-15)</td>
+</tr>
+<tr>
+<td>El módulo de cuentas</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>El acceso, comprobado en el servidor</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>El módulo de persistencia</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>La API interna como JSON-RPC 2.0 en <code>/rpc</code></td>
+<td>Decidido (Pablo, 2026-12-15)</td>
+</tr>
+<tr>
+<td>PostgreSQL para los datos, los trabajos, la caché, la búsqueda y los ajustes; archivos compatibles con S3</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>Los clientes como datos</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>Tres procesos que escalan por separado</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>OpenTofu o Terraform más Ansible, en el mismo repositorio</td>
+<td>Decidido (la revisión)</td>
+</tr>
+<tr>
+<td>Hono para las API y SvelteKit para las pantallas, en un solo servidor Node</td>
+<td>Decidido (Pablo, 2026-12-15)</td>
+</tr>
+<tr>
+<td>Eventos: una bandeja de salida, y el bus sobre HTTPS; sin NATS</td>
+<td>Decidido (Pablo, 2026-12-15), más allá de la revisión</td>
+</tr>
+<tr>
+<td>Inferencia: OpenRouter ahora, Nous Portal después, BYOM por cliente</td>
+<td>Decidido (Pablo, 2026-12-16), más allá de la revisión</td>
+</tr>
+<tr>
+<td>La captura del monitor como servicio central</td>
+<td>Decidido (Pablo, 2026-12-15), más allá de la revisión</td>
+</tr>
+<tr>
+<td>Residencia: una jurisdicción que elige el cliente, por defecto la UE</td>
+<td>Decidido (Pablo, 2026-12-16), más allá de la revisión</td>
+</tr>
+<tr>
+<td>El alojamiento</td>
+<td>Abierto (Green Mini en evaluación)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conflictos-que-resuelve-esta-adr" tabindex="-1"><a class="heading-anchor" href="#conflictos-que-resuelve-esta-adr" aria-hidden="true">#</a> Conflictos que resuelve esta ADR</h3>
+<ol>
+<li><strong><a href="./001-platform-architecture.html#afiliaci%C3%B3n-en-vez-de-multiorganizaci%C3%B3n-monol%C3%ADtica">ADR-001 § Afiliación en vez de multiorganización monolítica</a></strong> rechaza un sistema compartido en el que las organizaciones son subdivisiones. La revisión hace de las organizaciones registros en un solo código que puede correr como un despliegue compartido. Resuelto: queda sin efecto. La soberanía descansa ahora en la acotación por organización en un solo lugar y en la elección del destino de despliegue, no en instancias separadas por diseño. La gobernanza que describe, organizaciones unidas solo por contratos voluntarios, sigue en pie.</li>
+<li><strong><a href="./001-platform-architecture.html#arquitectura-de-organizaci%C3%B3n-%C3%BAnica-con-aislamiento-por-niveles">ADR-001 § Arquitectura de organización única con aislamiento por niveles</a></strong> le da a cada organización su propia base de datos y su propia instancia de la aplicación, y rechazó el aislamiento lógico en una base de datos compartida. La revisión conserva las dos formas como destinos de despliegue, y la beta corre un despliegue por cliente. Se nombra, no se resuelve: los cuatro niveles de aislamiento y sus mecanismos (contenedores en un clúster compartido, un clúster aparte, una cuenta de nube aparte) no se han hecho corresponder con los tres destinos. REVISIT: hacer corresponder los niveles con los destinos de despliegue.</li>
+<li><strong><a href="./001-platform-architecture.html#residencia-de-datos-por-pa%C3%ADs">ADR-001 § Residencia de datos por país</a></strong> guarda los datos en un país que elige la organización, con GreenGrass operando infraestructura en cada país de destino. Resuelto por la decisión de Pablo del 2026-12-16: los datos se guardan en una jurisdicción que elige el cliente, por defecto la UE.</li>
+<li><strong><a href="./022-core-modules-and-lanes.html#dos-carriles-sobre-una-misma-infraestructura">ADR-022 § Dos carriles sobre una misma infraestructura</a></strong> dice que cada cliente corre su propia instancia. Resuelto: un cliente es una organización, y un despliegue por cliente es cómo corre la beta, no lo que exige la arquitectura.</li>
+<li><strong><a href="./024-event-bus-as-federation.html#dentro-de-una-organizaci%C3%B3n-el-flujo-de-eventos-se-vuelve-la-columna-vertebral-de-integraci%C3%B3n">ADR-024 § Dentro de una organización: el flujo de eventos se vuelve la columna vertebral de integración</a></strong> y su comprobación de NATS. Resuelto por decisión de Pablo: el flujo de eventos es una tabla de bandeja de salida en PostgreSQL, y el bus corre sobre HTTPS. NATS y su marca <strong>Verificar:</strong> desaparecen. Todo lo demás que decide la ADR-024 sigue en pie.</li>
+<li><strong><a href="./025-identity-per-client.html#cada-instancia-corre-su-propio-servicio-de-identidad-y-guarda-sus-propias-cuentas">ADR-025 § Cada instancia corre su propio servicio de identidad y guarda sus propias cuentas</a></strong>. Resuelto: la identidad es el módulo de cuentas. Mientras cada cliente tenga su propio despliegue, una cuenta sigue viviendo en un solo despliegue, así que lo que la ADR-025 cede y elimina no cambia en la beta.</li>
+<li><strong><a href="./019-central-services-and-metered-billing.html#los-servicios-centrales-se-ejecutan-por-organizaci%C3%B3n-y-no-conservan-nada">ADR-019 § Los servicios centrales se ejecutan por organización y no conservan nada</a></strong> ya permite un corpus compartido construido con fuentes públicas. La captura del monitor pasa a ser uno de esos servicios. Resuelto: no hay conflicto de fondo; la ADR-019 recibe una nota.</li>
+<li><strong><a href="../design/architecture/system.html#stack-tecnol%C3%B3gico">system.md § Stack tecnológico</a></strong> nombra Redis, BullMQ o Graphile Worker, Meilisearch, NATS JetStream, Kubernetes y Terraform/OpenTofu. Resuelto: la pila de abajo reemplaza esas filas; las demás siguen en pie.</li>
+</ol>
+<h2 id="decisión" tabindex="-1"><a class="heading-anchor" href="#decisión" aria-hidden="true">#</a> Decisión</h2>
+<h3 id="un-solo-código-un-solo-servidor-módulos" tabindex="-1"><a class="heading-anchor" href="#un-solo-código-un-solo-servidor-módulos" aria-hidden="true">#</a> Un solo código, un solo servidor, módulos</h3>
+<p>Decidido (la revisión).</p>
+<p>El producto es un solo proyecto en un solo repositorio, construido y desplegado por una sola cadena. Lo sirve un solo servidor web, y cada herramienta (el Constructor, Advocates, los monitores, el Fideicomiso de coalición y las demás) es un módulo dentro de él. Un módulo es código del mismo proyecto que llama a los módulos del Core por sus interfaces de TypeScript; no es un servicio aparte con su propio despliegue. El manifiesto de <a href="./022-core-modules-and-lanes.html#el-contrato-de-m%C3%B3dulo">ADR-022 § El contrato de módulo</a> sigue describiendo lo que añade un módulo, y activar un módulo para un cliente sigue siendo un ajuste.</p>
+<p>El repositorio es <code>Onda-Corta/Greengrass</code>. Pablo decidió el 2026-12-16 que el nombre es solo del repositorio: el código, la interfaz y los documentos siguen diciendo «Core», y el nombre del Core sigue abierto.</p>
+<h3 id="las-organizaciones-como-registros-y-tres-destinos-de-despliegue" tabindex="-1"><a class="heading-anchor" href="#las-organizaciones-como-registros-y-tres-destinos-de-despliegue" aria-hidden="true">#</a> Las organizaciones como registros, y tres destinos de despliegue</h3>
+<p>Decidido (la revisión). Un despliegue por cliente en la beta: Decidido (Pablo, 2026-12-15).</p>
+<p>Una organización es un registro, y todos los demás registros van atados a una organización. El mismo código corre de tres maneras:</p>
+<ul>
+<li><strong>Un despliegue compartido</strong> por varios clientes, con la acotación por organización separándolos.</li>
+<li><strong>Un despliegue por cliente:</strong> su propio servidor web, sus procesos de trabajo, su PostgreSQL y su bucket.</li>
+<li><strong>La infraestructura del propio cliente</strong>, el caso autoalojado.</li>
+</ul>
+<p>La beta corre un despliegue por cliente desde el principio. Así, un error de acotación no puede cruzar de un cliente a otro, y la base de datos y las llaves de cada cliente son suyas. El código sigue llevando la organización y acotando por ella en todas partes, de modo que un despliegue compartido sigue siendo posible más adelante. El costo es de operación: cada despliegue, migración, copia de seguridad y alerta corre una vez por cliente, así que el código de infraestructura y la CI tratan «todos los despliegues» como la unidad. Todo lo que cruza entre clientes, el Fideicomiso de coalición entre ello, cruza entre despliegues por el bus (abajo). Descartado: un solo despliegue compartido; una beta compartida con una prueba por cliente antes de la 1.0.</p>
+<h3 id="el-módulo-de-cuentas" tabindex="-1"><a class="heading-anchor" href="#el-módulo-de-cuentas" aria-hidden="true">#</a> El módulo de cuentas</h3>
+<p>Decidido (la revisión).</p>
+<p>Un módulo de cuentas en el Core es dueño de las organizaciones, los usuarios, los roles y las sesiones. Todos los demás módulos le preguntan quién pregunta y qué puede ver; ningún módulo guarda sus propios usuarios ni sus propias sesiones. Cómo entra una persona no cambia: las passkeys primero y las alternativas de la <a href="./016-cross-cutting-resolutions.html">ADR-016</a>, con la revocación de sesiones y la recuperación de cuentas a cargo de este módulo.</p>
+<h3 id="el-acceso-comprobado-en-el-servidor" tabindex="-1"><a class="heading-anchor" href="#el-acceso-comprobado-en-el-servidor" aria-hidden="true">#</a> El acceso, comprobado en el servidor</h3>
+<p>Decidido (la revisión).</p>
+<p>Cada solicitud se comprueba en el servidor contra el usuario que ha iniciado sesión y sus roles. El navegador nunca elige qué datos ve: una organización o un cliente nombrado en una solicitud se contrasta con lo que el usuario puede ver, nunca se da por bueno.</p>
+<h3 id="el-módulo-de-persistencia-y-la-api-interna" tabindex="-1"><a class="heading-anchor" href="#el-módulo-de-persistencia-y-la-api-interna" aria-hidden="true">#</a> El módulo de persistencia y la API interna</h3>
+<p>El módulo de persistencia: Decidido (la revisión). La API interna: Decidido (Pablo, 2026-12-15).</p>
+<p>Un solo módulo de persistencia es dueño de la conexión con PostgreSQL y es el único código que escribe SQL. Es el único lugar de la acotación por organización, las reglas de acceso y el registro de auditoría. Los módulos lo llaman por una interfaz asíncrona de TypeScript. La CI falla ante cualquier SQL escrito fuera de él.</p>
+<p>Los procesos de fuera del código llegan a las mismas operaciones por una API interna: <strong>JSON-RPC 2.0 sobre HTTP en <code>/rpc</code>, un método por cada llamada de la interfaz de persistencia, con el despachador generado a partir de la interfaz.</strong> Cada proceso que llama tiene su propia credencial de servicio, y cada llamada se audita bajo ella. Los procesos de trabajo son parte del código, así que importan el módulo de persistencia directamente, con su propia conexión del pool; el módulo sigue siendo el único dueño del SQL. La API interna sirve a la cadena de captura y resumen del monitor (Python) y a un renderizador aparte. Esto lee los «procesos separados» de la revisión como procesos de fuera del código. Descartado: una API REST interna con la forma de la pública; el RPC tipado de Hono.</p>
+<h3 id="postgresql-para-los-datos-los-trabajos-la-caché-la-búsqueda-y-los-ajustes" tabindex="-1"><a class="heading-anchor" href="#postgresql-para-los-datos-los-trabajos-la-caché-la-búsqueda-y-los-ajustes" aria-hidden="true">#</a> PostgreSQL para los datos, los trabajos, la caché, la búsqueda y los ajustes</h3>
+<p>Decidido (la revisión).</p>
+<p>Un PostgreSQL por despliegue guarda todos los registros, cada uno atado a una organización. También lleva lo que el corpus les daba a servicios separados:</p>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Antes</th>
+<th>Ahora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trabajos</td>
+<td>BullMQ sobre Redis, o Graphile Worker</td>
+<td>Un módulo de cola de trabajos en el Core, construido sobre PostgreSQL</td>
+</tr>
+<tr>
+<td>Caché</td>
+<td>Redis</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Búsqueda</td>
+<td>Meilisearch o la búsqueda de texto completo de PostgreSQL</td>
+<td>La búsqueda de texto completo de PostgreSQL</td>
+</tr>
+<tr>
+<td>Ajustes</td>
+<td>(las demos: el almacenamiento del navegador del visitante)</td>
+<td>PostgreSQL, por usuario y por organización</td>
+</tr>
+</tbody>
+</table>
+<p>No hay Redis ni Meilisearch.</p>
+<h3 id="archivos-en-almacenamiento-compatible-con-s3" tabindex="-1"><a class="heading-anchor" href="#archivos-en-almacenamiento-compatible-con-s3" aria-hidden="true">#</a> Archivos en almacenamiento compatible con S3</h3>
+<p>Decidido (la revisión; sin cambios respecto del corpus).</p>
+<p>Los archivos viven en almacenamiento de objetos compatible con S3, el único almacén que queda fuera de PostgreSQL. En un despliegue por cliente, cada cliente tiene su propio bucket.</p>
+<h3 id="los-clientes-como-datos" tabindex="-1"><a class="heading-anchor" href="#los-clientes-como-datos" aria-hidden="true">#</a> Los clientes como datos</h3>
+<p>Decidido (la revisión).</p>
+<p>La estrategia, la marca y los ajustes de un cliente son registros de su organización, que se añaden y se editan sin un desarrollador. En las demos, cada cliente es un repositorio y un sitio; en la plataforma, el formato del paquete del cliente pasa a ser las tablas de la organización, y el equipo de la organización las edita en el producto.</p>
+<h3 id="tres-procesos" tabindex="-1"><a class="heading-anchor" href="#tres-procesos" aria-hidden="true">#</a> Tres procesos</h3>
+<p>Decidido (la revisión).</p>
+<p>La aplicación web, los procesos de trabajo y la base de datos corren como tres procesos que escalan por separado, en cualquier nube o en infraestructura autoalojada. Los procesos de trabajo hacen la redacción, los renderizados, los resúmenes periódicos y las tareas programadas. Kubernetes no es necesario; queda a la espera del paquete autoalojado, si lo necesita.</p>
+<h3 id="infraestructura-como-código" tabindex="-1"><a class="heading-anchor" href="#infraestructura-como-código" aria-hidden="true">#</a> Infraestructura como código</h3>
+<p>Decidido (la revisión).</p>
+<p>OpenTofu o Terraform más Ansible, en el mismo repositorio que el código. Un solo módulo crea el despliegue de un cliente, con el cliente como entrada; el de pruebas (<em>staging</em>) se hace igual. Donde el alojamiento no tiene API de aprovisionamiento, OpenTofu se queda con lo que sí la tiene (DNS, almacenamiento de objetos) y Ansible configura los servidores.</p>
+<h3 id="hono-y-sveltekit-en-un-solo-servidor-node" tabindex="-1"><a class="heading-anchor" href="#hono-y-sveltekit-en-un-solo-servidor-node" aria-hidden="true">#</a> Hono y SvelteKit en un solo servidor Node</h3>
+<p>Decidido (Pablo, 2026-12-15).</p>
+<p>Hono sirve las API: la API REST pública en <code>/api/v1</code>, la API interna en <code>/rpc</code> y los webhooks de los canales. SvelteKit, con renderizado en el servidor y mejora progresiva, sirve el marco y las pantallas de cada módulo. Los dos corren en un solo proceso de Node. Los dos reciben un <code>Request</code> y devuelven un <code>Response</code>, así que los manejadores de las demos se portan con pocos cambios, y los documentos OpenAPI de la API pública se generan a partir de sus esquemas de Zod. Descartado: SvelteKit solo, con rutas <code>+server.ts</code>; Fastify con SvelteKit.</p>
+<h3 id="eventos-una-bandeja-de-salida-y-el-bus-sobre-https" tabindex="-1"><a class="heading-anchor" href="#eventos-una-bandeja-de-salida-y-el-bus-sobre-https" aria-hidden="true">#</a> Eventos: una bandeja de salida, y el bus sobre HTTPS</h3>
+<p>Decidido (Pablo, 2026-12-15). Es decisión de Pablo, no de la revisión: la revisión no dice nada del transporte de los eventos.</p>
+<p>Dentro de un despliegue, el flujo de eventos es una tabla de bandeja de salida (<em>outbox</em>) en su PostgreSQL, escrita en la misma transacción que el cambio que registra. Entre despliegues, el bus corre sobre HTTPS. El filtro de exportación convierte la bandeja de salida en lotes firmados y cifrados bajo las llaves del contrato; el receptor los trae por cursor (<code>GET /bus/v1/exports/&lt;contract&gt;?after=&lt;cursor&gt;</code>) a su destino de importación. No hay NATS.</p>
+<p>Solo cambia el transporte. Todo lo que decide la <a href="./024-event-bus-as-federation.html">ADR-024</a> sigue en pie: el filtro de exportación en el origen, denegar por defecto; el destino de importación que marca como no confiables los eventos entregados; las llaves de contrato; las versiones de esquema declaradas por exportación; los consumidores duraderos. La marca <strong>Verificar:</strong> sobre las funciones de NATS entre cuentas desaparece, porque NATS ya no se usa. Descartado: NATS JetStream en cada despliegue desde el principio; la bandeja de salida ahora y NATS para el bus más adelante.</p>
+<h3 id="proveedores-de-inferencia-detrás-del-enrutador-de-modelos" tabindex="-1"><a class="heading-anchor" href="#proveedores-de-inferencia-detrás-del-enrutador-de-modelos" aria-hidden="true">#</a> Proveedores de inferencia detrás del enrutador de modelos</h3>
+<p>Decidido (Pablo, 2026-12-16). Más allá de la revisión, que no nombra proveedor.</p>
+<p>El enrutador de modelos de <a href="../spec/harness.html">spec/harness.md</a> envía las llamadas a modelos por defecto de la plataforma a <strong>OpenRouter</strong>, con la retención cero de datos impuesta, una lista de proveedores permitidos y el enrutado dentro de la región en la UE. El enrutado en la UE viene con el plan Business de OpenRouter, que es un gasto que aprueba Pablo; los registros de cuenta y facturación pueden quedar en EE. UU. <strong>Nous Portal</strong> se añade como segundo proveedor cuando se hayan leído sus condiciones sobre datos. Cada cliente conserva un espacio <strong>BYOM</strong>: cualquier endpoint compatible con OpenAI, incluido uno autoalojado, con su llave en el almacén de llaves del despliegue. La política de proveedores del cliente por clase de datos decide qué datos pueden ir a qué proveedor. El resumidor del monitor llama al enrutador por la API interna, así que sus llamadas se miden y tienen tope por cliente. Descartado: Nous Portal por defecto; los dos proveedores desde el principio.</p>
+<h3 id="la-captura-del-monitor-como-servicio-central" tabindex="-1"><a class="heading-anchor" href="#la-captura-del-monitor-como-servicio-central" aria-hidden="true">#</a> La captura del monitor como servicio central</h3>
+<p>Decidido (Pablo, 2026-12-15). Más allá de la revisión, que solo dice que la captura sigue corriendo por separado y alimenta su módulo.</p>
+<p>La captura de medios de radio y televisión (<code>ffmpeg</code> escribiendo segmentos en el almacenamiento de objetos) corre una sola vez para todos los clientes, como servicio central en el sentido de la <a href="./019-central-services-and-metered-billing.html">ADR-019</a>: construida con fuentes públicas, compartida entre clientes, alimentando el despliegue de cada cliente. La transcripción y los resúmenes se quedan en el Mac mini que los corre hoy, que trae los segmentos y se pone al día después de una caída, de modo que una caída retrasa el Monitoreo de radio y TV en vez de dejar huecos. Su costo se reparte como decidió el plan de ajustes: el resumen neutral a la organización, cada lente a su principal. Sacar la transcripción de esa máquina es un paso posterior y aparte. Dónde corre la captura depende del alojamiento, abajo.</p>
+<h3 id="alojamiento-y-residencia" tabindex="-1"><a class="heading-anchor" href="#alojamiento-y-residencia" aria-hidden="true">#</a> Alojamiento y residencia</h3>
+<p>Residencia: Decidido (Pablo, 2026-12-16). El alojamiento: Abierto.</p>
+<p>Los datos de un cliente se guardan en una jurisdicción que elige el cliente, por defecto la UE. El alojamiento en la UE es aceptable para los clientes puertorriqueños. Descartado: los datos en el propio país del cliente por defecto; decidirlo cliente por cliente.</p>
+<p>El alojamiento está abierto. Green Mini, que alquila equipos Mac dedicados en dos centros de datos de los Países Bajos, está en evaluación por sí solo, en una prueba que mide un despliegue de pruebas, una restauración de PostgreSQL a un punto en el tiempo, los renderizados, la transcripción y el costo. Si pasa, y si la plataforma corre nativa en macOS o en máquinas virtuales Linux sobre cada Mac, queda abierto hasta que la prueba informe. DigitalOcean, elegido el 2026-12-15, dejó de ser la opción por defecto el 2026-12-16 y no se compara. OpenTofu más Ansible sigue en pie, sea cual sea el alojamiento.</p>
+<h3 id="orden-interno-avisos-de-enmienda" tabindex="-1"><a class="heading-anchor" href="#orden-interno-avisos-de-enmienda" aria-hidden="true">#</a> Orden interno: avisos de enmienda</h3>
+<p>Esta ADR añade una nota fechada <strong>Enmendada por</strong> al principio de la <a href="./001-platform-architecture.html">ADR-001</a>, la <a href="./019-central-services-and-metered-billing.html">ADR-019</a>, la <a href="./022-core-modules-and-lanes.html">ADR-022</a>, la <a href="./024-event-bus-as-federation.html">ADR-024</a> y la <a href="./025-identity-per-client.html">ADR-025</a>. Su texto bajo las notas queda como registro. <a href="../design/architecture/system.html#topolog%C3%ADa-del-sistema">system.md § Topología del sistema</a> y <a href="../design/architecture/system.html#stack-tecnol%C3%B3gico">§ Stack tecnológico</a> apuntan aquí.</p>
+<h2 id="consecuencias" tabindex="-1"><a class="heading-anchor" href="#consecuencias" aria-hidden="true">#</a> Consecuencias</h2>
+<p><strong>Beneficios:</strong></p>
+<ul>
+<li>Un solo lugar impone la acotación por organización, las reglas de acceso y el registro de auditoría, y la CI puede comprobar que nada lo rodea</li>
+<li>Un cliente se añade como datos, sin repositorio ni desarrollador</li>
+<li>PostgreSQL y el almacenamiento de objetos son los únicos servicios con estado que hay que operar, respaldar y proteger</li>
+<li>El mismo código sirve un despliegue compartido, uno por cliente y uno autoalojado</li>
+<li>El bus conserva todas las reglas de la ADR-024 y pierde una dependencia cuyas funciones nunca se confirmaron</li>
+</ul>
+<p><strong>Costos:</strong></p>
+<ul>
+<li>Con un despliegue por cliente, cada despliegue, migración, copia de seguridad y alerta corre una vez por cliente</li>
+<li>Un error de acotación o de acceso en el módulo de persistencia alcanzaría a todas las organizaciones de un despliegue compartido; la beta lo evita desplegando por cliente, no por diseño</li>
+<li>La búsqueda de texto completo de PostgreSQL perdona menos las erratas que Meilisearch</li>
+<li>El enrutado en la UE de OpenRouter necesita su plan Business, y sus registros de cuenta pueden quedar en EE. UU.</li>
+<li>Operar el alojamiento nosotros mismos, si Green Mini pasa, supone operar nosotros las copias de seguridad y las restauraciones de PostgreSQL</li>
+</ul>
+<p><strong>Restricciones:</strong></p>
+<ul>
+<li>Nada de SQL fuera del módulo de persistencia</li>
+<li>Ninguna solicitud se atiende sobre una organización o un cliente que nombra el navegador sin contrastarlo con el usuario que ha iniciado sesión</li>
+<li>Cada registro lleva su organización, aunque cada cliente tenga su propio despliegue</li>
+<li>El flujo entre clientes es el bus y nada más</li>
+<li>Las llamadas a modelos pasan por el enrutador, bajo la política de proveedores del cliente</li>
+</ul>
+<p><strong>ADR relacionadas:</strong> <a href="./001-platform-architecture.html">ADR-001</a> (afiliación en vez de multiorganización monolítica, sin efecto; niveles y residencia, enmendados), <a href="./016-cross-cutting-resolutions.html">ADR-016</a> (las passkeys primero; BYOM), <a href="./017-sharing-contract-trust-model.html">ADR-017</a> (el contrato que lleva el bus), <a href="./018-ai-agent-posture.html">ADR-018</a> (la postura a la que sirve el enrutador), <a href="./019-central-services-and-metered-billing.html">ADR-019</a> (la captura como servicio central), <a href="./022-core-modules-and-lanes.html">ADR-022</a> (los módulos; una instancia por cliente, enmendado), <a href="./024-event-bus-as-federation.html">ADR-024</a> (el bus sobre HTTPS; NATS fuera), <a href="./025-identity-per-client.html">ADR-025</a> (la identidad en el módulo de cuentas)</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#contexto"># Contexto</a></li><li class="toc-3"><a href="#conflictos-que-resuelve-esta-adr"># Conflictos que resuelve esta ADR</a></li><li class="toc-2"><a href="#decisión"># Decisión</a></li><li class="toc-3"><a href="#un-solo-código-un-solo-servidor-módulos"># Un solo código, un solo servidor, módulos</a></li><li class="toc-3"><a href="#las-organizaciones-como-registros-y-tres-destinos-de-despliegue"># Las organizaciones como registros, y tres destinos de despliegue</a></li><li class="toc-3"><a href="#el-módulo-de-cuentas"># El módulo de cuentas</a></li><li class="toc-3"><a href="#el-acceso-comprobado-en-el-servidor"># El acceso, comprobado en el servidor</a></li><li class="toc-3"><a href="#el-módulo-de-persistencia-y-la-api-interna"># El módulo de persistencia y la API interna</a></li><li class="toc-3"><a href="#postgresql-para-los-datos-los-trabajos-la-caché-la-búsqueda-y-los-ajustes"># PostgreSQL para los datos, los trabajos, la caché, la búsqueda y los ajustes</a></li><li class="toc-3"><a href="#archivos-en-almacenamiento-compatible-con-s3"># Archivos en almacenamiento compatible con S3</a></li><li class="toc-3"><a href="#los-clientes-como-datos"># Los clientes como datos</a></li><li class="toc-3"><a href="#tres-procesos"># Tres procesos</a></li><li class="toc-3"><a href="#infraestructura-como-código"># Infraestructura como código</a></li><li class="toc-3"><a href="#hono-y-sveltekit-en-un-solo-servidor-node"># Hono y SvelteKit en un solo servidor Node</a></li><li class="toc-3"><a href="#eventos-una-bandeja-de-salida-y-el-bus-sobre-https"># Eventos: una bandeja de salida, y el bus sobre HTTPS</a></li><li class="toc-3"><a href="#proveedores-de-inferencia-detrás-del-enrutador-de-modelos"># Proveedores de inferencia detrás del enrutador de modelos</a></li><li class="toc-3"><a href="#la-captura-del-monitor-como-servicio-central"># La captura del monitor como servicio central</a></li><li class="toc-3"><a href="#alojamiento-y-residencia"># Alojamiento y residencia</a></li><li class="toc-3"><a href="#orden-interno-avisos-de-enmienda"># Orden interno: avisos de enmienda</a></li><li class="toc-2"><a href="#consecuencias"># Consecuencias</a></li></ul></nav></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
