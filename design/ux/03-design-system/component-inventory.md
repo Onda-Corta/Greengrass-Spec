@@ -139,6 +139,7 @@ Structural components that organize page content.
 | `Layout/DetailPanel` | Slide-out right panel for contextual detail. | Dismissable, resizable. |
 | `Layout/ModuleHeader` | The header over a module of the app frame: the module's name and badges, the tool's address, and the frame's actions. The frame draws it, and the page under it draws no title of its own. | At the module's own address, the module draws it with no address or actions. On a phone: name and badges, icon-only actions. `.module-head` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
 | `Layout/ModuleToolbar` | A module's own controls, in one row under its header: its tabs at the start, its tools at the end. | The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. `.module-toolbar`. |
+| `Layout/ModuleFooter` | The signature at the foot of every page of the app frame, after the module's content: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Every module carries it, as every module carries its header, and so do the frame's own pages and the sign-in pages. | The rule: one line, verbatim and untranslated in every language, never fixed to the viewport, nothing drawn below it. A module framed inside another page draws none, since the frame already has one. The flag is the emoji, so it reads as "flag: Puerto Rico" to a screen reader. `.module-foot` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
 
 ### 6. Navigation
 
@@ -310,7 +311,7 @@ This composability means fewer specialized components and more flexible reuse.
 | Typography | 7 | Text rendering |
 | Buttons | 8 | Interactive triggers |
 | Forms | 16 | Data input |
-| Layout | 14 | Structure |
+| Layout | 15 | Structure |
 | Navigation | 10 | Movement |
 | Data Display | 12 | Data presentation |
 | Feedback | 7 | Status communication |
@@ -319,9 +320,9 @@ This composability means fewer specialized components and more flexible reuse.
 | Field Mode | 10 | Field-specific |
 | Dashboard | 7 | Dashboard-specific |
 | Specialized | 13 | Feature-specific |
-| **Total** | **~127** | |
+| **Total** | **~128** | |
 
-Approximately **127 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
+Approximately **128 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
 
 ---
 
