@@ -295,6 +295,12 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .module-toolbar > .tabs::-webkit-scrollbar { display: none; }
 .module-toolbar > .tabs .tab { display: inline-flex; align-items: center; margin-block-end: 0; white-space: nowrap; }
 .module-toolbar-tools { margin-inline-start: auto; align-self: center; display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-1); }
+/* Layout/ModuleFooter: the signature at the foot of every page of the app frame, after the module's content, as
+   common to every module as its header. One line, verbatim and untranslated in every language:
+   «Hecho en el archipiélago de Puerto Rico 🇵🇷». It scrolls with the page (never fixed), and a module draws
+   nothing below it. A module framed inside another page draws none: the page that frames it already has one. */
+.module-foot { flex: none; margin-block-start: auto; padding: var(--space-4) var(--space-6) var(--space-6); border-block-start: var(--border-width) solid var(--color-border); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); text-align: center; }
+.module-foot p { margin: 0; }
 /* On a phone the header is where the module's name shows: the name and badges stay (cut with an ellipsis), the
    address goes, and the actions become icon-only touch targets. The toolbar's tabs take their own line. */
 @media (max-width: 767.98px) {

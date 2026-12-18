@@ -453,6 +453,11 @@ Button/Danger
 <td>A module's own controls, in one row under its header: its tabs at the start, its tools at the end.</td>
 <td>The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. <code>.module-toolbar</code>.</td>
 </tr>
+<tr>
+<td><code>Layout/ModuleFooter</code></td>
+<td>The signature at the foot of every page of the app frame, after the module's content: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Every module carries it, as every module carries its header, and so do the frame's own pages and the sign-in pages.</td>
+<td>The rule: one line, verbatim and untranslated in every language, never fixed to the viewport, nothing drawn below it. A module framed inside another page draws none, since the frame already has one. The flag is the emoji, so it reads as &quot;flag: Puerto Rico&quot; to a screen reader. <code>.module-foot</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/module-header</code>.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="6-navigation" tabindex="-1"><a class="heading-anchor" href="#6-navigation" aria-hidden="true">#</a> 6. Navigation</h3>
@@ -1008,7 +1013,7 @@ Button/Danger
 </tr>
 <tr>
 <td>Layout</td>
-<td>14</td>
+<td>15</td>
 <td>Structure</td>
 </tr>
 <tr>
@@ -1053,12 +1058,12 @@ Button/Danger
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~127</strong></td>
+<td><strong>~128</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Approximately <strong>127 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
+<p>Approximately <strong>128 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
 <hr>
 <h2 id="open-questions" tabindex="-1"><a class="heading-anchor" href="#open-questions" aria-hidden="true">#</a> Open Questions</h2>
 <ol>
