@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Module header and module toolbar · GreenGrass wireframes</title>
+<title>Module header, toolbar and footer · GreenGrass wireframes</title>
 <script>
 // ?solo=<id> shows one specimen and nothing else (the phone and dark frames below load this page that way);
 // ?modo=dark draws it in dark mode.
@@ -18,7 +18,7 @@
  .doc { max-width: 72rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
  .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); }
  .doc > h2 { font-size: var(--text-xl); line-height: var(--text-xl-leading); margin-block-start: var(--space-6); }
- .doc p, .doc li { max-width: 75ch; }
+ .doc > p, .doc li { max-width: 75ch; }
  .doc code { font-family: var(--font-mono); font-size: var(--text-xs); }
  .spec { display: flex; flex-direction: column; gap: var(--space-2); }
  .spec > .label { font-size: var(--text-sm); color: var(--color-text-secondary); }
@@ -34,14 +34,14 @@
  :root[data-solo] .doc { padding: 0; max-width: none; gap: 0; }
  :root[data-solo] .doc > :not(.spec), :root[data-solo] .spec > .label { display: none; }
  :root[data-solo] .spec { display: none; }
- :root[data-solo="frame"] #frame, :root[data-solo="tabs"] #tabs, :root[data-solo="tools"] #tools, :root[data-solo="own"] #own { display: flex; }
+ :root[data-solo="frame"] #frame, :root[data-solo="tabs"] #tabs, :root[data-solo="tools"] #tools, :root[data-solo="own"] #own, :root[data-solo="foot"] #foot { display: flex; }
  :root[data-solo] .frame { border: 0; border-radius: 0; min-height: 100vh; }
 </style>
 </head>
 <body>
 <main class="doc">
-<h1>Module header and module toolbar</h1>
-<p class="muted"><code>Layout/ModuleHeader</code> and <code>Layout/ModuleToolbar</code> in <code>design/ux/03-design-system/component-inventory.md</code>, styled by <code>.module-head</code> and <code>.module-toolbar</code> in <a href="../assets/wf.css">assets/wf.css</a>. The app frame (<code>core.ondacorta.net</code>) draws the module header above the tool it frames: the module's name and badges, the tool's address, and the frame's actions. The framed page draws no title of its own. Its own controls (its tabs, a date, a refresh) go in the module toolbar, one row under the header with the same surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws no toolbar. Narrow the window under 768 px for the phone rules, or see the phone frames below.</p>
+<h1>Module header, module toolbar and module footer</h1>
+<p class="muted"><code>Layout/ModuleHeader</code> and <code>Layout/ModuleToolbar</code> in <code>design/ux/03-design-system/component-inventory.md</code>, styled by <code>.module-head</code> and <code>.module-toolbar</code> in <a href="../assets/wf.css">assets/wf.css</a>. The app frame (<code>core.ondacorta.net</code>) draws the module header above the tool it frames: the module's name and badges, the tool's address, and the frame's actions. The framed page draws no title of its own. Its own controls (its tabs, a date, a refresh) go in the module toolbar, one row under the header with the same surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws no toolbar. Every page of the frame ends with the module footer (<code>Layout/ModuleFooter</code>, <code>.module-foot</code>): the signature «Hecho en el archipiélago de Puerto Rico 🇵🇷», one line, verbatim in every language, after the content and never fixed to the window. Narrow the window under 768 px for the phone rules, or see the phone frames below.</p>
 
 <section class="spec" id="frame">
  <span class="label">Header only: a module with no controls of its own</span>
@@ -85,17 +85,28 @@
  </div>
 </section>
 
+<section class="spec" id="foot">
+ <span class="label">Module footer: the signature after the module's content, on every page of the frame</span>
+ <div class="frame">
+  <header class="module-head"><div class="module-head-id"><div class="module-head-title"><h1>Constructor</h1></div></div></header>
+  <div class="content"><div class="bar w2"></div><div class="bar w1"></div><div class="bar w3"></div></div>
+  <footer class="module-foot"><p>Hecho en el archipiélago de Puerto Rico 🇵🇷</p></footer>
+ </div>
+</section>
+
 <h2>Phone (390 px)</h2>
 <div class="row">
  <iframe src="?solo=frame" width="390" height="260" title="Header only, phone"></iframe>
  <iframe src="?solo=tabs" width="390" height="260" title="Toolbar with tabs and tools, phone"></iframe>
  <iframe src="?solo=tools" width="390" height="260" title="Toolbar with tools only, phone"></iframe>
+ <iframe src="?solo=foot" width="390" height="260" title="Module footer, phone"></iframe>
 </div>
 
 <h2>Dark mode</h2>
 <div class="row">
  <iframe src="?solo=tabs&amp;modo=dark" width="760" height="240" title="Toolbar with tabs and tools, dark"></iframe>
  <iframe src="?solo=tools&amp;modo=dark" width="760" height="240" title="Toolbar with tools only, dark"></iframe>
+ <iframe src="?solo=foot&amp;modo=dark" width="760" height="240" title="Module footer, dark"></iframe>
 </div>
 </main>
 <script src="../assets/icons.js"></script>

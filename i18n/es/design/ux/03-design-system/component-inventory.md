@@ -139,6 +139,7 @@ Componentes estructurales que organizan el contenido de la página.
 | `Layout/DetailPanel` | Panel de detalle que se despliega desde la derecha. | Se puede cerrar y redimensionar. |
 | `Layout/ModuleHeader` | El encabezado sobre un módulo del marco de la aplicación: el nombre del módulo y sus distintivos, la dirección de la herramienta y las acciones del marco. Lo dibuja el marco, y la página debajo no dibuja un título propio. | En la dirección propia del módulo, el módulo lo dibuja sin dirección ni acciones. En el teléfono: nombre y distintivos, acciones solo con icono. `.module-head` en `site-wf/assets/wf.css`; ver `/wf/shell/module-header`. |
 | `Layout/ModuleToolbar` | Los controles propios de un módulo, en una fila bajo su encabezado: sus pestañas al principio, sus herramientas al final. | La superficie y el margen lateral del encabezado, para que las pestañas queden alineadas bajo el nombre del módulo. Un módulo sin controles propios no la dibuja. `.module-toolbar`. |
+| `Layout/ModuleFooter` | La firma al pie de cada página del marco de la aplicación, después del contenido del módulo: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Cada módulo la lleva, como lleva su encabezado, y también las páginas propias del marco y las de inicio de sesión. | La regla: una línea, literal y sin traducir en todos los idiomas, nunca fija a la ventana, nada dibujado debajo. Un módulo enmarcado dentro de otra página no la dibuja, porque el marco ya tiene una. La bandera es el emoji, así que un lector de pantalla la lee como «bandera: Puerto Rico». `.module-foot` en `site-wf/assets/wf.css`; ver `/wf/shell/module-header`. |
 
 ### 6. Navegación
 
@@ -310,7 +311,7 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Tipografía | 7 | Renderizado de texto |
 | Botones | 8 | Disparadores interactivos |
 | Formularios | 16 | Entrada de datos |
-| Maquetación | 14 | Estructura |
+| Maquetación | 15 | Estructura |
 | Navegación | 10 | Movimiento |
 | Presentación de datos | 12 | Presentación de datos |
 | Retroalimentación | 7 | Comunicación de estado |
@@ -319,9 +320,9 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Modo de campo | 10 | Propios del campo |
 | Panel | 7 | Propios del panel |
 | Especializados | 13 | Propios de una funcionalidad |
-| **Total** | **~127** | |
+| **Total** | **~128** | |
 
-Unos **127 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
+Unos **128 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
 
 ---
 
