@@ -87,7 +87,7 @@ The color system has three layers:
 | **Text** | | | |
 | `--color-text` | Primary text | `#0f172a` | |
 | `--color-text-secondary` | Secondary/helper text | `#475569` | |
-| `--color-text-tertiary` | Placeholder, disabled text | `#94a3b8` | |
+| `--color-text-tertiary` | Placeholder, disabled text | `#64748b` | Was `#94a3b8` until 2026-12-19 (2.56:1); now 4.5:1 or more on every surface |
 | `--color-text-inverse` | Text on dark backgrounds | `#ffffff` | |
 | `--color-text-link` | Links | `--color-primary` | |
 | **Primary** | | | |
@@ -97,19 +97,19 @@ The color system has three layers:
 | `--color-primary-subtle` | Primary backgrounds, badges | `#eff6ff` | |
 | `--color-on-primary` | Text on primary | `#ffffff` | Auto-calculated for contrast |
 | **Status** | | | |
-| `--color-success` | Success states, confirmations | `#16a34a` | |
+| `--color-success` | Success states, confirmations | `#15803d` | Was `#16a34a` until 2026-12-19 (3.3:1); now 4.5:1 or more as text |
 | `--color-success-subtle` | Success backgrounds | `#f0fdf4` | |
-| `--color-warning` | Warnings, attention needed | `#d97706` | |
+| `--color-warning` | Warnings, attention needed | `#b45309` | Was `#d97706` until 2026-12-19 (3.2:1); now 4.5:1 or more as text |
 | `--color-warning-subtle` | Warning backgrounds | `#fffbeb` | |
-| `--color-error` | Errors, destructive actions | `#dc2626` | |
+| `--color-error` | Errors, destructive actions | `#d42525` | Was `#dc2626` until 2026-12-19 (4.4:1 on its subtle background) |
 | `--color-error-subtle` | Error backgrounds | `#fef2f2` | |
 | `--color-info` | Informational | `#2563eb` | |
 | `--color-info-subtle` | Info backgrounds | `#eff6ff` | |
 | **Interactive** | | | |
 | `--color-border` | Default borders | `#e2e8f0` | |
-| `--color-border-strong` | Emphasized borders | `#cbd5e1` | |
+| `--color-border-strong` | Emphasized borders | `#8391a6` | Was `#cbd5e1` until 2026-12-19 (1.5:1); now 3:1 on every surface |
 | `--color-border-focus` | Focus rings | `--color-primary` | |
-| `--color-input-border` | Form input borders | `#cbd5e1` | |
+| `--color-input-border` | Form input borders | `#8391a6` | Was `#cbd5e1` until 2026-12-19 (1.5:1); now 3:1 on every surface |
 | `--color-disabled` | Disabled backgrounds | `#f1f5f9` | |
 | `--color-disabled-text` | Disabled text | `#94a3b8` | |
 | **Sync/Connectivity** | | | |
