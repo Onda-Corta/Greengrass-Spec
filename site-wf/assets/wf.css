@@ -87,6 +87,11 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .input .kbd { margin-inline-start: auto; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-secondary); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); padding: 0 var(--space-1); background: var(--color-surface-raised); }
 .select { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--space-8); padding: 0 var(--space-3); border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-md); background: var(--color-surface-raised); color: var(--color-text); font-size: var(--text-sm); font-weight: var(--font-medium); }
 .textarea { min-height: calc(var(--space-24) - var(--space-4)); padding: var(--space-3); border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-md); background: var(--color-surface-sunken); color: var(--color-text); font-size: var(--text-base); line-height: var(--text-base-leading); }
+/* Placeholder text (WCAG 1.4.3): the browser default (#757575) is 4.4:1 on surface-sunken.
+   Tertiary text is 4.55:1 there in light mode and 6.31:1 in dark; opacity 1 stops
+   Firefox fading it further. Covers a native field styled as .input/.textarea and
+   one nested inside an .input wrapper. */
+.input::placeholder, .input input::placeholder, .textarea::placeholder { color: var(--color-text-tertiary); opacity: 1; }
 .checkrow { display: flex; align-items: center; gap: var(--space-3); min-height: var(--touch-target-min); font-size: var(--text-lg); }
 .checkbox { width: var(--space-6); height: var(--space-6); border: 2px solid var(--color-input-border); border-radius: var(--radius-sm); display: grid; place-items: center; flex: none; background: var(--color-surface-raised); }
 .checkbox.on { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }

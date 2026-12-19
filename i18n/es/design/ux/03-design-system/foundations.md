@@ -87,7 +87,7 @@ El sistema de color tiene tres capas:
 | **Texto** | | | |
 | `--color-text` | Texto principal | `#0f172a` | |
 | `--color-text-secondary` | Texto secundario o de ayuda | `#475569` | |
-| `--color-text-tertiary` | Texto de ejemplo, texto deshabilitado | `#94a3b8` | |
+| `--color-text-tertiary` | Texto de ejemplo, texto deshabilitado | `#64748b` | Era `#94a3b8` hasta el 2026-12-19 (2.56:1); ahora 4.5:1 o más sobre toda superficie |
 | `--color-text-inverse` | Texto sobre fondos oscuros | `#ffffff` | |
 | `--color-text-link` | Enlaces | `--color-primary` | |
 | **Principal** | | | |
@@ -97,19 +97,19 @@ El sistema de color tiene tres capas:
 | `--color-primary-subtle` | Fondos del principal, distintivos | `#eff6ff` | |
 | `--color-on-primary` | Texto sobre el principal | `#ffffff` | Se calcula solo para el contraste |
 | **Estado** | | | |
-| `--color-success` | Estados de éxito, confirmaciones | `#16a34a` | |
+| `--color-success` | Estados de éxito, confirmaciones | `#15803d` | Era `#16a34a` hasta el 2026-12-19 (3.3:1); ahora 4.5:1 o más como texto |
 | `--color-success-subtle` | Fondos de éxito | `#f0fdf4` | |
-| `--color-warning` | Advertencias, requiere atención | `#d97706` | |
+| `--color-warning` | Advertencias, requiere atención | `#b45309` | Era `#d97706` hasta el 2026-12-19 (3.2:1); ahora 4.5:1 o más como texto |
 | `--color-warning-subtle` | Fondos de advertencia | `#fffbeb` | |
-| `--color-error` | Errores, acciones destructivas | `#dc2626` | |
+| `--color-error` | Errores, acciones destructivas | `#d42525` | Era `#dc2626` hasta el 2026-12-19 (4.4:1 sobre su fondo suave) |
 | `--color-error-subtle` | Fondos de error | `#fef2f2` | |
 | `--color-info` | Informativo | `#2563eb` | |
 | `--color-info-subtle` | Fondos informativos | `#eff6ff` | |
 | **Interactivo** | | | |
 | `--color-border` | Bordes por defecto | `#e2e8f0` | |
-| `--color-border-strong` | Bordes enfatizados | `#cbd5e1` | |
+| `--color-border-strong` | Bordes enfatizados | `#8391a6` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1); ahora 3:1 sobre toda superficie |
 | `--color-border-focus` | Anillos de foco | `--color-primary` | |
-| `--color-input-border` | Bordes de los campos de formulario | `#cbd5e1` | |
+| `--color-input-border` | Bordes de los campos de formulario | `#8391a6` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1); ahora 3:1 sobre toda superficie |
 | `--color-disabled` | Fondos deshabilitados | `#f1f5f9` | |
 | `--color-disabled-text` | Texto deshabilitado | `#94a3b8` | |
 | **Sincronización y conectividad** | | | |

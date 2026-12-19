@@ -35,7 +35,9 @@
 
   --color-text: #0f172a;
   --color-text-secondary: #475569;
-  --color-text-tertiary: #94a3b8;
+  /* AA (foundations.md § Color Accessibility, 2026-12-19): tertiary text was #94a3b8
+     (2.56:1 on surface); slate-500 is 4.76:1, 4.55:1 on surface-sunken. */
+  --color-text-tertiary: #64748b;
   --color-text-inverse: #ffffff;
 
   --color-primary: #2563eb;
@@ -45,19 +47,25 @@
   --color-on-primary: #ffffff;
   --color-text-link: var(--color-primary);
 
-  --color-success: #16a34a;
+  /* AA for status text (2026-12-19): success and warning go one step darker (were
+     #16a34a, #d97706: 3.30 and 3.19:1); error moves just enough to pass on its
+     subtle background (was #dc2626, 4.41:1). The sync dots keep their own values. */
+  --color-success: #15803d;
   --color-success-subtle: #f0fdf4;
-  --color-warning: #d97706;
+  --color-warning: #b45309;
   --color-warning-subtle: #fffbeb;
-  --color-error: #dc2626;
+  --color-error: #d42525;
   --color-error-subtle: #fef2f2;
   --color-info: #2563eb;
   --color-info-subtle: #eff6ff;
 
   --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
+  /* AA non-text contrast (WCAG 1.4.11, 2026-12-19): control outlines need 3:1 on
+     every surface. Was #cbd5e1 (1.48:1); now 3.20:1 on surface, 3.06:1 on sunken.
+     --color-border stays light for dividers and card edges. */
+  --color-border-strong: #8391a6;
   --color-border-focus: var(--color-primary);
-  --color-input-border: #cbd5e1;
+  --color-input-border: #8391a6;
   --color-disabled: #f1f5f9;
   --color-disabled-text: #94a3b8;
 
@@ -198,10 +206,12 @@
   --color-surface-sunken: #020617;
   --color-text: #f1f5f9;
   --color-text-secondary: #94a3b8;
-  --color-text-tertiary: #64748b;
+  /* AA (2026-12-19): tertiary was #64748b (3.07:1 on surface-raised), now 4.57:1;
+     control outlines were #475569 (1.93:1 on raised), now slate-500 at 3.07:1. */
+  --color-text-tertiary: #8391a6;
   --color-border: #334155;
-  --color-border-strong: #475569;
-  --color-input-border: #475569;
+  --color-border-strong: #64748b;
+  --color-input-border: #64748b;
   --color-disabled: #1e293b;
   /* CHOICE: the spec says the primary "auto-lightens", status colours go "slightly
      lighter", and primary-subtle becomes a near-black tint; these are our values. */
