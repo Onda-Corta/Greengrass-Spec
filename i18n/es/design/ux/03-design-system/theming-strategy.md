@@ -212,10 +212,10 @@ El modo oscuro reasigna todos los tokens de superficie, texto y borde:
 | `--color-surface-sunken` | `#f8fafc` | `#020617` |
 | `--color-text` | `#0f172a` | `#f1f5f9` |
 | `--color-text-secondary` | `#475569` | `#94a3b8` |
-| `--color-text-tertiary` | `#94a3b8` | `#64748b` |
+| `--color-text-tertiary` | `#64748b` | `#8391a6` |
 | `--color-border` | `#e2e8f0` | `#334155` |
-| `--color-border-strong` | `#cbd5e1` | `#475569` |
-| `--color-input-border` | `#cbd5e1` | `#475569` |
+| `--color-border-strong` | `#8391a6` | `#64748b` |
+| `--color-input-border` | `#8391a6` | `#64748b` |
 | `--color-disabled` | `#f1f5f9` | `#1e293b` |
 
 ### El color principal en modo oscuro
