@@ -59,7 +59,7 @@ The lowest-level building blocks. Used inside other components, rarely used dire
 | Component | Description | States |
 |-----------|-------------|--------|
 | `Icon` | Renders Lucide icons at standard sizes. Handles RTL mirroring for directional icons. | default |
-| `Badge` | Small label for counts, statuses, tags. | default, variants: status (success/warning/error/info), count, tag |
+| `Badge` | Small label for counts, statuses, tags. | default, variants: status (success/warning/error/info), count, tag, live (`.badge-live`: two dots in the primary colour and the word, no status colour; 2026-12-20) |
 | `Avatar` | User/org photo or initials. Circular. | default, sizes: sm/md/lg/xl |
 | `Divider` | Horizontal or vertical separator line. | default, with-label |
 | `Spinner` | Loading indicator. Respects reduced-motion. | default |
@@ -131,7 +131,7 @@ Structural components that organize page content.
 | `Layout/WizardShell` | Wizard shell (progress header + step content + nav). | Replaces sidebar with steps. |
 | `Layout/Page` | Page wrapper with title, breadcrumbs, and action area. | |
 | `Layout/Section` | Content section with optional heading and divider. | |
-| `Layout/Card` | Raised content container. | elevation-1, hover: elevation-2 |
+| `Layout/Card` | Raised content container. | elevation-1 (none in the Onda Corta base: the card is edged by its border), hover: elevation-2 |
 | `Layout/Grid` | CSS grid wrapper with responsive column count. | 4/8/12 columns |
 | `Layout/Stack` | Vertical stack with consistent gap. | gap: space-2 through space-8 |
 | `Layout/Cluster` | Horizontal flex with wrapping and consistent gap. | |
@@ -140,6 +140,7 @@ Structural components that organize page content.
 | `Layout/ModuleHeader` | The header over a module of the app frame: the module's name and badges, the tool's address, and the frame's actions. The frame draws it, and the page under it draws no title of its own. | At the module's own address, the module draws it with no address or actions. On a phone: name and badges, icon-only actions. `.module-head` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
 | `Layout/ModuleToolbar` | A module's own controls, in one row under its header: its tabs at the start, its tools at the end. | The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. `.module-toolbar`. |
 | `Layout/ModuleFooter` | The signature at the foot of every page of the app frame, after the module's content: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Every module carries it, as every module carries its header, and so do the frame's own pages and the sign-in pages. | The rule: one line, verbatim and untranslated in every language, never fixed to the viewport, nothing drawn below it. A module framed inside another page draws none, since the frame already has one. The flag is the emoji, so it reads as "flag: Puerto Rico" to a screen reader. `.module-foot` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
+| `Layout/BrandStrip` | The strip at the top of the sidebar in the client's colours: the Onda Corta round mark (the button that switches pack within the client), the organization's logo, its name in two lines, and the collapse button. Added with the Onda Corta base (2026-12-20). | Reads `--brand-field`, `--brand-on-field` and `--brand-mark`, which the client's skin sets. As tall as the module header beside it and never under `--header-height`, so their bottom edges share one line; on a phone, `--header-height`. The logo box is 36 px: a one-colour SVG drawn as a mask in the name's colour with no tile (`.is-mark`, address in `--brand-logo`), or else the initial in neutral ink on a white tile, never in the strip's colour. The mark is drawn at 14 px; its button runs the strip's full height and widens to `--touch-target-min` under a coarse pointer. `.brand-strip` in `site-wf/assets/wf.css`; see `/wf/shell/brand-strip`. |
 
 ### 6. Navigation
 
@@ -311,7 +312,7 @@ This composability means fewer specialized components and more flexible reuse.
 | Typography | 7 | Text rendering |
 | Buttons | 8 | Interactive triggers |
 | Forms | 16 | Data input |
-| Layout | 15 | Structure |
+| Layout | 16 | Structure |
 | Navigation | 10 | Movement |
 | Data Display | 12 | Data presentation |
 | Feedback | 7 | Status communication |
@@ -320,9 +321,9 @@ This composability means fewer specialized components and more flexible reuse.
 | Field Mode | 10 | Field-specific |
 | Dashboard | 7 | Dashboard-specific |
 | Specialized | 13 | Feature-specific |
-| **Total** | **~128** | |
+| **Total** | **~129** | |
 
-Approximately **128 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
+Approximately **129 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
 
 ---
 

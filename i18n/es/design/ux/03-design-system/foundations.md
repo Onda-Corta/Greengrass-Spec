@@ -4,7 +4,7 @@
 
 Este documento define las primitivas visuales y espaciales del sistema de diseño de GreenGrass: espaciado, color, tipografía, cuadrícula, elevación, iconografía y movimiento. De estos fundamentos salen todos los componentes y todas las pantallas de la plataforma.
 
-Todavía no hay marca. Este sistema de diseño está hecho para que se le apliquen temas: cada organización pone su propia identidad visual encima de estos fundamentos estructurales. Los fundamentos definen las *reglas*; el tema define el *aspecto*. En `theming-strategy.md` está cómo funciona la identidad visual por organización.
+Desde el 2026-12-20 los fundamentos llevan un solo aspecto, la base de Onda Corta: neutros cálidos, la familia tipográfica Red Hat, esquinas más duras y tarjetas planas. Es la misma para todos los clientes. Cada cliente la pinta con sus colores mediante una *piel*, que fija el color principal, la franja de marca arriba de la barra lateral y nada más. Los fundamentos definen las *reglas* y la base; la piel define los colores del cliente. En `theming-strategy.md` está cómo funcionan las pieles. Las decisiones detrás de la base (Pablo, 2026-12-20) están en el plan de la plataforma, `Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`.
 
 ## Tokens de diseño
 
@@ -21,6 +21,10 @@ color: var(--color-primary);
 ```
 
 Esa indirección es lo que permite aplicar temas por organización sin tocar el código de los componentes.
+
+### Añadir un token
+
+Cuando un diseño necesita un valor que los tokens no expresan, el token se añade aquí, en la fuente, y nunca como valor crudo en un componente, en la hoja de estilos de un módulo o en una copia del sistema de diseño (Pablo, 2026-12-19). Primero se mira la escala: un token nuevo es para un valor que ningún paso existente alcanza. Se nombra en la escala, como el paso siguiente de su familia y en la unidad de la familia (`--radius-2xl` después de `--radius-xl`), o como token de rol (`--brand-field`) cuando el valor tiene un solo oficio. Se añade a `site-wf/assets/tokens.css` con sus valores de modo oscuro, alto contraste y movimiento reducido donde la familia los tiene, se muestra en una muestra de `site-wf` y se añade su línea a la tabla de la familia en este documento. Un componente lo lee solo después de que la plataforma vuelva a copiar el sistema de diseño. La piel de un cliente no puede añadir tokens.
 
 ---
 
@@ -71,31 +75,56 @@ En el modo de campo, las áreas táctiles suben a **48x48px** como mínimo. El m
 
 El sistema de color tiene tres capas:
 
-1. **Paleta primitiva:** valores de color crudos (códigos hex). No se usan directamente en los componentes.
+1. **Paleta primitiva:** valores de color crudos (códigos hex). No se usan directamente en los componentes. Los neutros son tokens propios (abajo); los colores de estado y de las gráficas se escriben en hex en los tokens semánticos.
 2. **Tokens semánticos:** colores con nombre que describen su *propósito*, no su *matiz*. Son los que referencian los componentes.
-3. **Sobrescrituras de tema:** personalizaciones por organización que reasignan los tokens semánticos a otros valores primitivos.
+3. **Pieles:** los colores de un cliente, que fijan los tokens del principal y los de marca para el modo claro y el oscuro (`theming-strategy.md`).
+
+### Neutros cálidos
+
+Doce pasos cálidos, del blanco a un casi negro cálido. Los leen las superficies, el texto, los bordes, los estados deshabilitados y la información. El modo oscuro es carbón cálido (`--neutral-900`), nunca negro puro.
+
+| Token | Valor | Lo leen |
+|-------|-------|---------|
+| `--neutral-0` | `#FFFFFF` | Superficie, superficie elevada (claro); texto inverso (claro) |
+| `--neutral-50` | `#F7F5F1` | Superficie hundida (claro) |
+| `--neutral-100` | `#EFECE6` | Fondos deshabilitados e informativos (claro); texto (oscuro) |
+| `--neutral-200` | `#E3DFD7` | Bordes (claro) |
+| `--neutral-300` | `#C2BCB4` | Texto secundario e información (oscuro) |
+| `--neutral-400` | `#A39B93` | — (el matiz del que salen los contornos de los controles en claro) |
+| `--neutral-500` | `#91867B` | Texto deshabilitado, el punto de sincronización sin conexión |
+| `--neutral-600` | `#6A615A` | Texto secundario e información (claro) |
+| `--neutral-700` | `#3D352F` | Bordes (oscuro) |
+| `--neutral-800` | `#28231F` | Superficie elevada, fondos deshabilitados e informativos (oscuro) |
+| `--neutral-900` | `#1E1A17` | Superficie (oscuro) |
+| `--neutral-950` | `#151210` | Texto (claro); superficie hundida y texto inverso (oscuro) |
+
+Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ellos sobre toda superficie: el texto terciario en claro (`#786E64`), los contornos de los controles en claro (`#958B82`) y el texto terciario y los contornos en oscuro (`#948A7F`, `#776D65`). Cada uno es el matiz de su paso más cercano, oscurecido o aclarado lo justo para cumplir (Accesibilidad del color, abajo).
 
 ### Tokens de color semánticos
 
 | Token | Propósito | Valor predeterminado | Notas |
 |-------|---------|--------------|-------|
 | **Superficie** | | | |
-| `--color-surface` | Fondo de la página o la aplicación | `#ffffff` | |
-| `--color-surface-raised` | Tarjetas, paneles, modales | `#ffffff` | Se diferencia por la sombra de elevación |
-| `--color-surface-sunken` | Áreas hundidas, fondos de campos | `#f8fafc` | |
+| `--color-surface` | Fondo de la página o la aplicación | `#FFFFFF` (`--neutral-0`) | |
+| `--color-surface-raised` | Tarjetas, paneles, modales | `#FFFFFF` (`--neutral-0`) | Se diferencia por su borde (`--elevation-1` es ninguna desde el 2026-12-20) |
+| `--color-surface-sunken` | Áreas hundidas, fondos de campos | `#F7F5F1` (`--neutral-50`) | Era `#f8fafc` hasta el 2026-12-20 |
 | `--color-surface-overlay` | Fondos de superposición de modales y paneles laterales | `rgba(0,0,0,0.5)` | |
 | **Texto** | | | |
-| `--color-text` | Texto principal | `#0f172a` | |
-| `--color-text-secondary` | Texto secundario o de ayuda | `#475569` | |
-| `--color-text-tertiary` | Texto de ejemplo, texto deshabilitado | `#64748b` | Era `#94a3b8` hasta el 2026-12-19 (2.56:1); ahora 4.5:1 o más sobre toda superficie |
-| `--color-text-inverse` | Texto sobre fondos oscuros | `#ffffff` | |
+| `--color-text` | Texto principal | `#151210` (`--neutral-950`) | Era `#0f172a` hasta el 2026-12-20 |
+| `--color-text-secondary` | Texto secundario o de ayuda | `#6A615A` (`--neutral-600`) | Era `#475569` hasta el 2026-12-20 |
+| `--color-text-tertiary` | Texto de ejemplo, texto deshabilitado | `#786E64` | Era `#94a3b8` hasta el 2026-12-19 (2.56:1), luego `#64748b`; desde el 2026-12-20 cálido, 4.58:1 o más sobre toda superficie |
+| `--color-text-inverse` | Texto sobre fondos oscuros | `#FFFFFF` (`--neutral-0`) | |
 | `--color-text-link` | Enlaces | `--color-primary` | |
 | **Principal** | | | |
-| `--color-primary` | Acciones principales, estados activos | `#2563eb` | La organización puede aplicarle su marca |
-| `--color-primary-hover` | Estado del principal al pasar el cursor | `#1d4ed8` | |
-| `--color-primary-active` | Estado del principal al presionarlo | `#1e40af` | |
-| `--color-primary-subtle` | Fondos del principal, distintivos | `#eff6ff` | |
-| `--color-on-primary` | Texto sobre el principal | `#ffffff` | Se calcula solo para el contraste |
+| `--color-primary` | Acciones principales, estados activos | `#C81E28` | Lo fija la piel del cliente. El predeterminado es el Rojo Demo de la piel Demo (era `#2563eb` hasta el 2026-12-20) |
+| `--color-primary-hover` | Estado del principal al pasar el cursor | `#9A0B18` | Piel |
+| `--color-primary-active` | Estado del principal al presionarlo; el texto del elemento de navegación actual (claro) | `#6D020C` | Piel |
+| `--color-primary-subtle` | Fondos del principal, distintivos, el relleno del elemento de navegación actual | `#FFF4F3` | Piel |
+| `--color-on-primary` | Texto sobre el principal | `#FFFFFF` | Piel; la piel debe sostener 4.5:1 sobre el principal, su estado al pasar el cursor y al presionarlo |
+| **Franja de marca** | | | |
+| `--brand-field` | El fondo de la franja de marca (`Layout/BrandStrip`) | `#C81E28` | Nuevo el 2026-12-20. Piel (`field`) |
+| `--brand-on-field` | El nombre de la organización y su logo de una tinta sobre la franja | `#FFFFFF` | Nuevo el 2026-12-20. Piel (`on-field`); 4.5:1 sobre el fondo |
+| `--brand-mark` | La redonda de Onda Corta sobre la franja | `#FFFFFF` | Nuevo el 2026-12-20. Piel (`mark`); 3:1 sobre el fondo |
 | **Estado** | | | |
 | `--color-success` | Estados de éxito, confirmaciones | `#15803d` | Era `#16a34a` hasta el 2026-12-19 (3.3:1); ahora 4.5:1 o más como texto |
 | `--color-success-subtle` | Fondos de éxito | `#f0fdf4` | |
@@ -103,19 +132,19 @@ El sistema de color tiene tres capas:
 | `--color-warning-subtle` | Fondos de advertencia | `#fffbeb` | |
 | `--color-error` | Errores, acciones destructivas | `#d42525` | Era `#dc2626` hasta el 2026-12-19 (4.4:1 sobre su fondo suave) |
 | `--color-error-subtle` | Fondos de error | `#fef2f2` | |
-| `--color-info` | Informativo | `#2563eb` | |
-| `--color-info-subtle` | Fondos informativos | `#eff6ff` | |
+| `--color-info` | Informativo | `#6A615A` (`--neutral-600`) | Neutro desde el 2026-12-20, porque el azul es el color de un partido (era `#2563eb`) |
+| `--color-info-subtle` | Fondos informativos | `#EFECE6` (`--neutral-100`) | Era `#eff6ff` hasta el 2026-12-20 |
 | **Interactivo** | | | |
-| `--color-border` | Bordes por defecto | `#e2e8f0` | |
-| `--color-border-strong` | Bordes enfatizados | `#8391a6` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1); ahora 3:1 sobre toda superficie |
+| `--color-border` | Bordes por defecto | `#E3DFD7` (`--neutral-200`) | Era `#e2e8f0` hasta el 2026-12-20 |
+| `--color-border-strong` | Bordes enfatizados | `#958B82` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1), luego `#8391a6`; desde el 2026-12-20 cálido, 3.06:1 o más sobre toda superficie |
 | `--color-border-focus` | Anillos de foco | `--color-primary` | |
-| `--color-input-border` | Bordes de los campos de formulario | `#8391a6` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1); ahora 3:1 sobre toda superficie |
-| `--color-disabled` | Fondos deshabilitados | `#f1f5f9` | |
-| `--color-disabled-text` | Texto deshabilitado | `#94a3b8` | |
+| `--color-input-border` | Bordes de los campos de formulario | `#958B82` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1), luego `#8391a6`; desde el 2026-12-20 cálido, 3.06:1 o más sobre toda superficie |
+| `--color-disabled` | Fondos deshabilitados | `#EFECE6` (`--neutral-100`) | |
+| `--color-disabled-text` | Texto deshabilitado | `#91867B` (`--neutral-500`) | Los controles deshabilitados están exentos de WCAG 1.4.3 |
 | **Sincronización y conectividad** | | | |
 | `--color-sync-connected` | En línea o sincronizado | `#16a34a` | Punto verde |
 | `--color-sync-stale` | Conectado pero desactualizado | `#d97706` | Ámbar |
-| `--color-sync-offline` | Sin conexión | `#94a3b8` | Gris |
+| `--color-sync-offline` | Sin conexión | `#91867B` (`--neutral-500`) | Gris |
 | `--color-sync-error` | Error de sincronización | `#dc2626` | Rojo |
 | **Visualización de datos** | | | |
 | De `--color-chart-1` a `--color-chart-8` | Series de gráficas | Paleta secuencial | Se distinguen en simulaciones de daltonismo |
@@ -127,6 +156,7 @@ El sistema de color tiene tres capas:
 - **Nada codificado solo con color:** toda información que transmite el color se transmite además con texto, icono o patrón. Un distintivo rojo dice además "Error". Un punto verde dice además "Conectado" (o lo dice su globo de ayuda).
 - **Seguridad para el daltonismo:** la paleta de visualización de datos se prueba contra simulaciones de deuteranopía, protanopía y tritanopía. Los colores de estado (éxito, advertencia, error) se diferencian por matiz y luminancia, no solo por matiz.
 - **Modo oscuro:** todos los tokens tienen equivalente en modo oscuro. Ver `theming-strategy.md`.
+- **Comprobado con un script:** cada token de texto y de contorno se mide contra las tres superficies en ambos modos (luminancia relativa de WCAG 2.x) cada vez que cambia su valor. El 2026-12-20, con los neutros cálidos, los pares más justos fueron el texto terciario en claro sobre la superficie hundida (4.58:1), el texto terciario en oscuro sobre la superficie elevada (4.59:1) y los contornos de los controles en claro sobre la superficie hundida (3.06:1).
 
 ### Modo de alto contraste
 
@@ -144,12 +174,21 @@ Para quienes necesitan el máximo contraste (ajuste en las preferencias de acces
 ### Pila de fuentes
 
 ```css
---font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+--font-sans: 'Red Hat Text', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
              'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
              'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
---font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+--font-display: 'Red Hat Display', var(--font-sans);
+--font-mono: 'Red Hat Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
              'DejaVu Sans Mono', monospace;
 ```
+
+**La familia Red Hat (Pablo, 2026-12-20).** Red Hat Text compone la interfaz, Red Hat Display los encabezados (está dibujada para 20 px o más; `wf.css` se la da a los encabezados de página, de módulo y de widget, a las métricas y de `.t-xl` en adelante, con un espaciado de −0.02em) y Red Hat Mono el código y las direcciones. Los archivos son las fuentes variables tal como las publica Red Hat, sin modificar, alojadas junto a `tokens.css` en `site-wf/assets/fonts/` con su licencia (SIL Open Font License 1.1, con el nombre reservado "Red Hat"). Recortarlas las haría más livianas, pero modificaría archivos cuyo nombre está reservado, así que van completas. Ninguna solicitud de fuente sale del origen. Los tres archivos rectos pesan unos 108 KB entre todos; las cursivas se cargan solo donde se dibuja texto en cursiva. `font-display: swap` muestra la fuente del sistema hasta que llegan.
+
+La pila del sistema queda detrás. Red Hat cubre el latino, así que el texto en tailandés, devanagari o árabe sigue cayendo en las fuentes del sistema, como explican los párrafos de abajo.
+
+REVISIT: la ADR-011 (§ System font stack, no custom fonts) y los párrafos de abajo siguen dando las razones para no cargar ninguna fuente web. La base sustituye esa decisión en el sistema de diseño; la ADR-011 no cambia.
+
+*Se conserva para que el cambio de criterio quede a la vista:*
 
 **Por qué fuentes del sistema:** cero carga de fuentes. Ninguna solicitud de red, nada de FOIT/FOUT, ningún salto de maquetación. El texto se dibuja al instante con la fuente que el dispositivo ya tiene, algo crítico en celulares de gama baja con conexiones lentas, donde descargar una fuente propia añade segundos al first contentful paint. Las fuentes del sistema también tienen el mejor soporte nativo de escrituras: San Francisco en Apple, Segoe UI en Windows, Roboto en Android y Noto Sans como alternativa de reserva amplia de Unicode, que cubre de forma nativa el latino, el tailandés, el hindi, el árabe y los diacríticos del portugués.
 
@@ -172,6 +211,9 @@ Una escala modular con razón 1.25 (tercera mayor), anclada en el texto de cuerp
 | `--text-3xl` | 30px | 36px | 700 | Encabezados mayores |
 | `--text-4xl` | 36px | 40px | 700 | Métricas destacadas del panel |
 | `--text-5xl` | 48px | 48px | 700 | Total del termómetro de recaudación, resultados de la noche electoral |
+| `--text-6xl` | 60px | 60px | 700 | Exhibición (nuevo el 2026-12-20) |
+| `--text-7xl` | 72px | 72px | 700 | Exhibición (nuevo el 2026-12-20) |
+| `--text-8xl` | 96px | 96px | 700 | Exhibición (nuevo el 2026-12-20) |
 
 ### Pesos tipográficos
 
@@ -259,7 +301,7 @@ La elevación (la profundidad de la sombra) comunica el apilamiento: qué está 
 | Token | Sombra | Uso |
 |-------|--------|-----|
 | `--elevation-0` | ninguna | Elementos planos, filas de tabla |
-| `--elevation-1` | `0 1px 2px rgba(0,0,0,0.05)` | Tarjetas, superficies elevadas |
+| `--elevation-1` | ninguna | Tarjetas, superficies elevadas. Era `0 1px 2px rgba(0,0,0,0.05)` hasta el 2026-12-20: en la base, las tarjetas y la barra lateral quedan planas, delimitadas por `--color-border`, en ambos modos |
 | `--elevation-2` | `0 2px 4px rgba(0,0,0,0.1)` | Desplegables, globos contextuales |
 | `--elevation-3` | `0 4px 8px rgba(0,0,0,0.1)` | Modales, paneles laterales, paneles flotantes |
 | `--elevation-4` | `0 8px 16px rgba(0,0,0,0.15)` | Avisos emergentes, snackbars |
@@ -280,10 +322,11 @@ La elevación (la profundidad de la sombra) comunica el apilamiento: qué está 
 | Token | Valor | Uso |
 |-------|-------|-----|
 | `--radius-none` | 0px | Sin redondeo (celdas de tabla, algunos campos) |
-| `--radius-sm` | 4px | Distintivos, etiquetas, elementos pequeños |
-| `--radius-md` | 6px | Botones, campos, tarjetas |
-| `--radius-lg` | 8px | Tarjetas grandes, modales, paneles laterales |
-| `--radius-xl` | 12px | Cuadros de diálogo, paneles flotantes |
+| `--radius-sm` | 2px | Distintivos, etiquetas, elementos pequeños (4px hasta el 2026-12-20) |
+| `--radius-md` | 4px | Botones, campos, tarjetas (6px hasta el 2026-12-20) |
+| `--radius-lg` | 6px | Tarjetas grandes, modales, paneles laterales (8px hasta el 2026-12-20) |
+| `--radius-xl` | 8px | Cuadros de diálogo, paneles flotantes (12px hasta el 2026-12-20) |
+| `--radius-2xl` | 16px | Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24) |
 | `--radius-full` | 9999px | Avatares, distintivos en forma de píldora, botones circulares |
 
 ### Reglas
@@ -387,5 +430,5 @@ La densidad no la configura quien usa el sistema: la determinan el dispositivo y
 
 2. **Estilos de impresión.** ¿Debería el sistema de diseño incluir tokens específicos para impresión? Algunas pantallas se imprimirán (informes de cumplimiento, estados de fin de año, hojas de registro de entrada a los eventos). Los tokens de impresión quitarían el color, ajustarían el espaciado al papel y usarían fuentes serif para la legibilidad.
 
-<!-- REVISIT: Los valores por defecto de la paleta de color son deliberadamente genéricos (azul principal, neutros pizarra). Cuando GreenGrass establezca una identidad de marca, hay que actualizar la paleta por defecto para reflejarla. El sistema de tokens hace que ese cambio se propague sin tocar el código de los componentes. -->
+<!-- Resuelto el 2026-12-20: la paleta por defecto era genérica (azul principal, neutros pizarra) hasta que la base de Onda Corta la sustituyó por neutros cálidos y el rojo de la piel Demo. -->
 <!-- REVISIT: La paleta de color para visualización de datos (chart-1 a chart-8) necesita cerrarse con una paleta secuencial y otra categórica seguras para el daltonismo. Considerar paletas ya establecidas como ColorBrewer o las de Tableau. -->

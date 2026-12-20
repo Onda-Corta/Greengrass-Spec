@@ -44,6 +44,10 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .t-4xl { font-size: var(--text-4xl); line-height: var(--text-4xl-leading); font-weight: var(--font-bold); }
 .t-5xl { font-size: var(--text-5xl); line-height: var(--text-5xl-leading); font-weight: var(--font-bold); }
 .semibold { font-weight: var(--font-semibold); } .medium { font-weight: var(--font-medium); }
+/* Headings in --font-display (Onda Corta base): Red Hat Display is drawn for 20 px and up, Red Hat Text for the
+   interface, so headings and the larger steps take the display face, tracked in slightly. */
+.module-head-title h1, .page-head h1, .widget-head h2, .metric-value,
+.t-xl, .t-2xl, .t-3xl, .t-4xl, .t-5xl { font-family: var(--font-display); letter-spacing: -0.02em; }
 
 /* Primitives/Badge */
 .badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-0\.5) var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-xs); line-height: var(--text-xs-leading); font-weight: var(--font-medium); background: var(--color-surface-sunken); color: var(--color-text); border: var(--border-width) solid var(--color-border); white-space: nowrap; }
@@ -55,6 +59,10 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .badge-count { background: var(--color-error); color: var(--color-text-inverse); border: 0; border-radius: var(--radius-full); padding: 0 var(--space-1); min-width: var(--space-4); height: var(--space-4); justify-content: center; font-size: var(--text-xs); line-height: var(--space-4); font-weight: var(--font-semibold); }
 :root[data-color-mode="dark"] .badge-count { color: #0f172a; }
 .badge-pill { border-radius: var(--radius-full); }
+/* Primitives/Badge, live: two dots (the C's in the Onda Corta mark) and the word, with no status colour. */
+.badge-live { background: none; border-color: transparent; padding-inline: 0; font-weight: var(--font-bold); }
+.badge-live::before { content: ""; width: 20px; height: 6px; flex: none;
+  background: radial-gradient(circle at 3px 3px, var(--color-primary) 3px, transparent 3.5px) 0 0 / 11px 6px repeat-x; }
 
 /* Primitives/Avatar */
 .avatar { display: inline-grid; place-items: center; width: var(--space-8); height: var(--space-8); border-radius: var(--radius-full); background: var(--color-primary-subtle); color: var(--color-primary-active); font-size: var(--text-sm); font-weight: var(--font-semibold); flex: none; }
@@ -229,6 +237,35 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 /* Nav/Sidebar */
 .sb { width: var(--sidebar-width); flex: none; background: var(--color-surface-raised); border-inline-end: var(--border-width) solid var(--color-border); box-shadow: var(--elevation-1); display: flex; flex-direction: column; padding: var(--space-3) var(--space-3) var(--space-4); gap: var(--space-1); position: relative; z-index: var(--z-base); transition: width var(--duration-normal) var(--easing-fast); }
 .sb-toggle { align-self: flex-end; }
+
+/* Layout/BrandStrip: the strip at the top of the sidebar, in the client's colours (its skin's field, on-field and mark).
+   It is as tall as the module header beside it and never shorter than --header-height, so their bottom edges share
+   one line; the strip grows to the header, never the other way round (the frame puts both in one row of its layout).
+   With no header beside it (a phone) it is --header-height tall. It holds the Onda Corta round mark (drawn at 14 px;
+   the button that switches pack within the client), the organization's logo in a 36 px box, and its name in two
+   lines. Without a logo, the initial in neutral ink on a white tile, never in the strip's colour (lime on white is
+   1.5:1). Reads three tokens: --brand-field, --brand-on-field, --brand-mark. */
+.brand-strip { min-height: var(--header-height); flex: none; display: flex; align-items: center;
+  padding-inline: 0 var(--space-3); background: var(--brand-field); color: var(--brand-on-field); }
+/* The mark is drawn at 14 px, 16 px from the edge; its button runs from the strip's edge to the logo at the strip's
+   full height (38 px wide). Under a coarse pointer it is Core's --touch-target-min wide (48 px) and the logo moves 10 px right. */
+.brand-mark { flex: none; align-self: stretch; display: flex; align-items: center; padding-inline: var(--space-4) var(--space-2);
+  border: 0; background: none; color: var(--brand-mark); cursor: pointer; }
+.brand-mark svg { display: block; width: var(--icon-xs); height: var(--icon-xs); overflow: visible; }
+@media (pointer: coarse) { .brand-mark { min-width: var(--touch-target-min); } }
+.brand-org-logo { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-lg);
+  background: #fff; color: var(--neutral-950); font-family: var(--font-display); font-weight: var(--font-bold); font-size: var(--text-base); }
+/* The logo as a one-colour mark: an SVG the pack publishes (the skin's `logo`), painted as a mask in the name's
+   colour, straight on the strip, with no tile. Only its shape counts: its own fills never show, and it changes
+   ink with the colour mode. The box stays 36 px, so the name doesn't move; the drawing takes up to 32 px.
+   The shell sets --brand-logo to the file's address. Without one, the tile above. */
+.brand-org-logo.is-mark { background: none; border-radius: 0; color: inherit; }
+.brand-org-logo.is-mark::before { content: ""; width: var(--space-8); height: var(--space-8); background: currentColor;
+  -webkit-mask: var(--brand-logo) center / contain no-repeat; mask: var(--brand-logo) center / contain no-repeat; }
+.brand-org-name { flex: 1; min-width: 0; margin-inline-start: var(--space-2); font-family: var(--font-display); font-weight: var(--font-bold);
+  font-size: var(--text-sm); line-height: 18px; }
+.brand-strip .btn-icon { color: inherit; width: var(--space-8); min-height: var(--space-8); }
+.brand-strip .btn-icon:hover { background: color-mix(in srgb, currentColor 14%, transparent); color: inherit; }
 .sb-sec { display: flex; flex-direction: column; gap: var(--space-0\.5); margin-block-end: var(--space-3); }
 .sb-sec-head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-2); font-size: var(--text-xs); line-height: var(--text-xs-leading); font-weight: var(--font-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-secondary); background: none; border: 0; width: 100%; cursor: pointer; border-radius: var(--radius-sm); }
 .sb-sec-head .icon { width: var(--icon-sm); height: var(--icon-sm); }

@@ -182,7 +182,7 @@
         '<div class="card widget"><span class="semibold">' + t.rec + ': <span class="num">$100' + t.per + '</span></span><span class="t-sm muted">' + t.next + ': ' + t.nextDate.replace(', 2026', '').replace(' 2026', '') + '</span><button class="btn btn-secondary" type="button" style="min-height:var(--touch-target-min)">' + t.manage + '</button></div></main>' +
         '<footer class="pt-foot" style="padding-block-end:var(--space-8)"><a href="#">' + t.priv + '</a><a href="#">' + t.terms + '</a></footer></div>';
     }
-    S['shell/portal'] = { title: 'Supporter Portal Shell', theme: 'partido-verde', html: function () { return portal('en'); } };
-    S['shell/portal-es'] = { title: 'Portal de simpatizantes', theme: 'partido-verde', lang: 'es', html: function () { return portal('es'); } };
-    S['shell/portal-mobile'] = { title: 'Supporter Portal — Mobile', theme: 'partido-verde', html: function () { return portalMobile('en'); } };
+    S['shell/portal'] = { title: 'Supporter Portal Shell', html: function () { return portal('en'); } };
+    S['shell/portal-es'] = { title: 'Portal de simpatizantes', lang: 'es', html: function () { return portal('es'); } };
+    S['shell/portal-mobile'] = { title: 'Supporter Portal — Mobile', html: function () { return portalMobile('en'); } };
   })();

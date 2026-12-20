@@ -142,7 +142,7 @@ Button/Danger
 <tr>
 <td><code>Badge</code></td>
 <td>Rótulo pequeño para contadores, estados y etiquetas.</td>
-<td>default, variantes: status (success/warning/error/info), count, tag</td>
+<td>default, variantes: status (success/warning/error/info), count, tag, live (<code>.badge-live</code>: dos puntos en el color principal y la palabra, sin color de estado; 2026-12-20)</td>
 </tr>
 <tr>
 <td><code>Avatar</code></td>
@@ -414,7 +414,7 @@ Button/Danger
 <tr>
 <td><code>Layout/Card</code></td>
 <td>Contenedor de contenido elevado.</td>
-<td>elevation-1, hover: elevation-2</td>
+<td>elevation-1 (ninguna en la base de Onda Corta: a la tarjeta la delimita su borde), hover: elevation-2</td>
 </tr>
 <tr>
 <td><code>Layout/Grid</code></td>
@@ -455,6 +455,11 @@ Button/Danger
 <td><code>Layout/ModuleFooter</code></td>
 <td>La firma al pie de cada página del marco de la aplicación, después del contenido del módulo: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Cada módulo la lleva, como lleva su encabezado, y también las páginas propias del marco y las de inicio de sesión.</td>
 <td>La regla: una línea, literal y sin traducir en todos los idiomas, nunca fija a la ventana, nada dibujado debajo. Un módulo enmarcado dentro de otra página no la dibuja, porque el marco ya tiene una. La bandera es el emoji, así que un lector de pantalla la lee como «bandera: Puerto Rico». <code>.module-foot</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/module-header</code>.</td>
+</tr>
+<tr>
+<td><code>Layout/BrandStrip</code></td>
+<td>La franja arriba de la barra lateral, en los colores del cliente: la redonda de Onda Corta (el botón que cambia de pack dentro del cliente), el logo de la organización, su nombre en dos líneas y el botón de contraer. Llegó con la base de Onda Corta (2026-12-20).</td>
+<td>Lee <code>--brand-field</code>, <code>--brand-on-field</code> y <code>--brand-mark</code>, que fija la piel del cliente. Mide lo mismo que la cabecera del módulo que tiene al lado y nunca menos de <code>--header-height</code>, así que sus bordes de abajo caen en la misma línea; en el teléfono, <code>--header-height</code>. La caja del logo mide 36 px: un SVG de una tinta dibujado como máscara en el color del nombre, sin recuadro (<code>.is-mark</code>, la dirección en <code>--brand-logo</code>), o si no la inicial en tinta neutra sobre un recuadro blanco, nunca en el color de la franja. La redonda se dibuja a 14 px; su botón ocupa todo el alto de la franja y se ensancha a <code>--touch-target-min</code> con un puntero grueso. <code>.brand-strip</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/brand-strip</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1011,7 +1016,7 @@ Button/Danger
 </tr>
 <tr>
 <td>Maquetación</td>
-<td>15</td>
+<td>16</td>
 <td>Estructura</td>
 </tr>
 <tr>
@@ -1056,12 +1061,12 @@ Button/Danger
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~128</strong></td>
+<td><strong>~129</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Unos <strong>128 componentes</strong> componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.</p>
+<p>Unos <strong>129 componentes</strong> componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.</p>
 <hr>
 <h2 id="preguntas-abiertas" tabindex="-1"><a class="heading-anchor" href="#preguntas-abiertas" aria-hidden="true">#</a> Preguntas abiertas</h2>
 <ol>

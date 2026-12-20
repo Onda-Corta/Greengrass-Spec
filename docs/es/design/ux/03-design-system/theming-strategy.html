@@ -61,12 +61,17 @@
 <tr>
 <td><strong>Color principal</strong></td>
 <td>Sí</td>
-<td>Se asigna a <code>--color-primary</code> y sus derivados</td>
+<td>La piel del cliente fija <code>--color-primary</code> y sus derivados, para el modo claro y el oscuro</td>
+</tr>
+<tr>
+<td><strong>Franja de marca</strong></td>
+<td>Sí</td>
+<td>La piel fija el fondo de la franja, el color del nombre y el de la redonda (<code>--brand-field</code>, <code>--brand-on-field</code>, <code>--brand-mark</code>) y el nombre de la organización en dos líneas (desde el 2026-12-20)</td>
 </tr>
 <tr>
 <td><strong>Logo</strong></td>
 <td>Sí</td>
-<td>Se sube en los ajustes de la organización; aparece en la barra superior y en las páginas públicas</td>
+<td>Se sube en los ajustes de la organización; aparece en la barra superior y en las páginas públicas. En la franja de marca, un SVG de una tinta pintado en el color del nombre</td>
 </tr>
 <tr>
 <td><strong>Favicon</strong></td>
@@ -86,7 +91,7 @@
 <tr>
 <td><strong>Fuente</strong></td>
 <td>No</td>
-<td>Pila de fuentes del sistema. Las organizaciones no la pueden cambiar.</td>
+<td>La familia Red Hat, la de la base de Onda Corta (pila de fuentes del sistema hasta el 2026-12-20). Las organizaciones no la pueden cambiar.</td>
 </tr>
 <tr>
 <td><strong>Maquetación</strong></td>
@@ -115,24 +120,31 @@
 </ul>
 <p>El intercambio es deliberado: las organizaciones consiguen personalizar color y logo (lo que cubre el 90 % de sus necesidades de expresión de marca) sin el costo de ingeniería de una personalización más profunda.</p>
 <h3 id="sobrescritura-de-tokens-de-tema" tabindex="-1"><a class="heading-anchor" href="#sobrescritura-de-tokens-de-tema" aria-hidden="true">#</a> Sobrescritura de tokens de tema</h3>
-<p>El tema de una organización se expresa como un conjunto de sobrescrituras de propiedades personalizadas de CSS:</p>
-<pre><code class="language-css">/* Tema por defecto (los valores por defecto de GreenGrass) */
+<p>El tema de una organización es su <em>piel</em> (desde el 2026-12-20): un archivo pequeño por client pack con ocho roles de color para el modo claro, ocho para el oscuro y el nombre de la organización en dos líneas. Llega a la página como un conjunto de sobrescrituras de propiedades personalizadas de CSS encima de la base. Una piel no puede cambiar los neutros, la tipografía, los colores de estado, las esquinas ni ningún componente, ni añadir tokens. El archivo de la piel, su importación y el marco que la carga están especificados en el plan de la plataforma (<code>Onda-Corta/Greengrass</code> → <code>docs/plans/onda-corta-skin-v1.md</code>); <code>tokens.css</code> guarda solo los valores predeterminados, que son los de la piel Demo. El tema de muestra <code>partido-verde</code> que <code>tokens.css</code> traía hasta entonces ya no está.</p>
+<pre><code class="language-css">/* Los valores predeterminados de la base, la piel Demo (tokens.css) */
 :root {
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-active: #1e40af;
-  --color-primary-subtle: #eff6ff;
-  --color-on-primary: #ffffff;
+  --color-primary: #C81E28;
+  --color-primary-hover: #9A0B18;
+  --color-primary-active: #6D020C;
+  --color-primary-subtle: #FFF4F3;
+  --color-on-primary: #FFFFFF;
+  --brand-field: #C81E28;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
 }
 
-/* Override de la organización (por ejemplo, Partido Verde: marca verde) */
-:root[data-theme=&quot;partido-verde&quot;] {
-  --color-primary: #16a34a;
-  --color-primary-hover: #15803d;
-  --color-primary-active: #166534;
-  --color-primary-subtle: #f0fdf4;
-  --color-on-primary: #ffffff;
+/* La piel de un cliente (por ejemplo, el PIP: Verde PIP), modo claro; su bloque oscuro va después */
+:root[data-skin=&quot;pip-demo&quot;] {
+  --color-primary: #1F6F44;
+  --color-primary-hover: #0C5631;
+  --color-primary-active: #023E21;
+  --color-primary-subtle: #F3F8F5;
+  --color-on-primary: #FFFFFF;
+  --brand-field: #1F6F44;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
 }
+:root[data-skin=&quot;pip-demo&quot;][data-color-mode=&quot;dark&quot;] { --color-primary: #91B79D; /* … */ }
 </code></pre>
 <h3 id="colores-derivados-automáticos" tabindex="-1"><a class="heading-anchor" href="#colores-derivados-automáticos" aria-hidden="true">#</a> Colores derivados automáticos</h3>
 <p>Cuando una organización fija su color principal, el sistema genera automáticamente:</p>
@@ -178,6 +190,7 @@
 <li>Si el color elegido no tiene suficiente contraste con el texto blanco, <code>--color-on-primary</code> cambia solo a texto oscuro.</li>
 <li>Si el color elegido es demasiado claro para usarse como texto de enlace sobre fondos blancos, <code>--color-text-link</code> usa una variante oscurecida.</li>
 <li>Aparece una advertencia si el color se parece a los colores de estado (rojo, ámbar, verde): &quot;Este color se parece a los indicadores de error, advertencia y éxito, y puede causar confusión.&quot;</li>
+<li>Una piel que no alcanza un mínimo se rechaza al importarla (Pablo, 2026-12-20). Se mide contra las superficies de la base en cada modo: el texto sobre el principal contra el principal, su estado al pasar el cursor y al presionarlo, el principal como texto sobre la superficie y la superficie elevada, el enlace sobre la superficie y la superficie hundida, y el texto del elemento de navegación actual sobre el fondo sutil del principal, 4.5:1; el nombre sobre el fondo de la franja, 4.5:1; el principal sobre su fondo sutil (el icono de navegación) y la redonda sobre el fondo de la franja, 3:1.</li>
 </ul>
 <h3 id="temas-en-las-páginas-públicas" tabindex="-1"><a class="heading-anchor" href="#temas-en-las-páginas-públicas" aria-hidden="true">#</a> Temas en las páginas públicas</h3>
 <p>Las páginas públicas (formularios de donación, páginas de eventos, perfiles de candidatura) heredan el tema de la organización de forma más agresiva:</p>
@@ -366,56 +379,62 @@ text-align: start;
 <tbody>
 <tr>
 <td><code>--color-surface</code></td>
-<td><code>#ffffff</code></td>
-<td><code>#0f172a</code></td>
+<td><code>#FFFFFF</code></td>
+<td><code>#1E1A17</code></td>
 </tr>
 <tr>
 <td><code>--color-surface-raised</code></td>
-<td><code>#ffffff</code></td>
-<td><code>#1e293b</code></td>
+<td><code>#FFFFFF</code></td>
+<td><code>#28231F</code></td>
 </tr>
 <tr>
 <td><code>--color-surface-sunken</code></td>
-<td><code>#f8fafc</code></td>
-<td><code>#020617</code></td>
+<td><code>#F7F5F1</code></td>
+<td><code>#151210</code></td>
 </tr>
 <tr>
 <td><code>--color-text</code></td>
-<td><code>#0f172a</code></td>
-<td><code>#f1f5f9</code></td>
+<td><code>#151210</code></td>
+<td><code>#EFECE6</code></td>
 </tr>
 <tr>
 <td><code>--color-text-secondary</code></td>
-<td><code>#475569</code></td>
-<td><code>#94a3b8</code></td>
+<td><code>#6A615A</code></td>
+<td><code>#C2BCB4</code></td>
 </tr>
 <tr>
 <td><code>--color-text-tertiary</code></td>
-<td><code>#64748b</code></td>
-<td><code>#8391a6</code></td>
+<td><code>#786E64</code></td>
+<td><code>#948A7F</code></td>
 </tr>
 <tr>
 <td><code>--color-border</code></td>
-<td><code>#e2e8f0</code></td>
-<td><code>#334155</code></td>
+<td><code>#E3DFD7</code></td>
+<td><code>#3D352F</code></td>
 </tr>
 <tr>
 <td><code>--color-border-strong</code></td>
-<td><code>#8391a6</code></td>
-<td><code>#64748b</code></td>
+<td><code>#958B82</code></td>
+<td><code>#776D65</code></td>
 </tr>
 <tr>
 <td><code>--color-input-border</code></td>
-<td><code>#8391a6</code></td>
-<td><code>#64748b</code></td>
+<td><code>#958B82</code></td>
+<td><code>#776D65</code></td>
 </tr>
 <tr>
 <td><code>--color-disabled</code></td>
-<td><code>#f1f5f9</code></td>
-<td><code>#1e293b</code></td>
+<td><code>#EFECE6</code></td>
+<td><code>#28231F</code></td>
+</tr>
+<tr>
+<td><code>--color-info</code></td>
+<td><code>#6A615A</code></td>
+<td><code>#C2BCB4</code></td>
 </tr>
 </tbody>
 </table>
+<p>Los neutros cálidos desde el 2026-12-20; el modo oscuro es carbón cálido, nunca negro puro. Todo par de texto y de contorno cumple WCAG AA sobre toda superficie en ambos modos (<code>foundations.md</code> § Accesibilidad del color).</p>
 <h3 id="el-color-principal-en-modo-oscuro" tabindex="-1"><a class="heading-anchor" href="#el-color-principal-en-modo-oscuro" aria-hidden="true">#</a> El color principal en modo oscuro</h3>
 <p>El color principal de la organización puede necesitar ajustes en modo oscuro:</p>
 <ul>
@@ -525,15 +544,16 @@ text-align: start;
 <h2 id="composición-de-temas" tabindex="-1"><a class="heading-anchor" href="#composición-de-temas" aria-hidden="true">#</a> Composición de temas</h2>
 <p>Los temas se componen: varios aspectos se aplican a la vez:</p>
 <pre><code>Tokens base (foundations.md)
-  └── Override de marca de la organización (color principal, logo)
+  └── Piel del cliente (color principal, franja de marca, logo)
       └── Modo de color (claro / oscuro)
           └── Sobrescrituras de accesibilidad (alto contraste, texto grande)
               └── Sobrescrituras de contexto (densidad del modo de campo, centro de mando en oscuro)
 </code></pre>
 <p>Cada capa sobrescribe solo lo que necesita. El tema de alto contraste en modo oscuro de una organización = tokens base + marca de la organización + paleta oscura + ajustes de alto contraste. La cascada de CSS lo resuelve de forma natural por especificidad:</p>
 <pre><code class="language-css">:root { /* base */ }
-:root[data-theme=&quot;partido-verde&quot;] { /* organización */ }
 :root[data-color-mode=&quot;dark&quot;] { /* modo oscuro */ }
+:root[data-skin=&quot;pip-demo&quot;] { /* piel del cliente, claro */ }
+:root[data-skin=&quot;pip-demo&quot;][data-color-mode=&quot;dark&quot;] { /* piel del cliente, oscuro */ }
 :root[data-high-contrast=&quot;true&quot;] { /* accesibilidad */ }
 :root[data-context=&quot;field-mode&quot;] { /* contexto */ }
 </code></pre>

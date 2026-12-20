@@ -10,12 +10,13 @@ Este documento define cómo GreenGrass admite la identidad visual por organizaci
 
 | Elemento | ¿Personalizable? | Cómo |
 |---------|-------------|-----|
-| **Color principal** | Sí | Se asigna a `--color-primary` y sus derivados |
-| **Logo** | Sí | Se sube en los ajustes de la organización; aparece en la barra superior y en las páginas públicas |
+| **Color principal** | Sí | La piel del cliente fija `--color-primary` y sus derivados, para el modo claro y el oscuro |
+| **Franja de marca** | Sí | La piel fija el fondo de la franja, el color del nombre y el de la redonda (`--brand-field`, `--brand-on-field`, `--brand-mark`) y el nombre de la organización en dos líneas (desde el 2026-12-20) |
+| **Logo** | Sí | Se sube en los ajustes de la organización; aparece en la barra superior y en las páginas públicas. En la franja de marca, un SVG de una tinta pintado en el color del nombre |
 | **Favicon** | Sí | Se sube; reemplaza al predeterminado en la pestaña del navegador |
 | **Nombre de marca** | Sí | Texto de la barra superior, títulos de documento, plantillas de correo |
 | **Color de acento** | Opcional | Color de marca secundario para la visualización de datos y las gráficas |
-| **Fuente** | No | Pila de fuentes del sistema. Las organizaciones no la pueden cambiar. |
+| **Fuente** | No | La familia Red Hat, la de la base de Onda Corta (pila de fuentes del sistema hasta el 2026-12-20). Las organizaciones no la pueden cambiar. |
 | **Maquetación** | No | La estructura de navegación, el espaciado y la cuadrícula son fijos. |
 | **Estilos de los componentes** | No | Las formas de los botones, los estilos de tarjeta y los estilos de campo son fijos. |
 | **Iconos** | No | El juego de iconos de Lucide es fijo. |
@@ -32,26 +33,33 @@ El intercambio es deliberado: las organizaciones consiguen personalizar color y 
 
 ### Sobrescritura de tokens de tema
 
-El tema de una organización se expresa como un conjunto de sobrescrituras de propiedades personalizadas de CSS:
+El tema de una organización es su *piel* (desde el 2026-12-20): un archivo pequeño por client pack con ocho roles de color para el modo claro, ocho para el oscuro y el nombre de la organización en dos líneas. Llega a la página como un conjunto de sobrescrituras de propiedades personalizadas de CSS encima de la base. Una piel no puede cambiar los neutros, la tipografía, los colores de estado, las esquinas ni ningún componente, ni añadir tokens. El archivo de la piel, su importación y el marco que la carga están especificados en el plan de la plataforma (`Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`); `tokens.css` guarda solo los valores predeterminados, que son los de la piel Demo. El tema de muestra `partido-verde` que `tokens.css` traía hasta entonces ya no está.
 
 ```css
-/* Tema por defecto (los valores por defecto de GreenGrass) */
+/* Los valores predeterminados de la base, la piel Demo (tokens.css) */
 :root {
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-active: #1e40af;
-  --color-primary-subtle: #eff6ff;
-  --color-on-primary: #ffffff;
+  --color-primary: #C81E28;
+  --color-primary-hover: #9A0B18;
+  --color-primary-active: #6D020C;
+  --color-primary-subtle: #FFF4F3;
+  --color-on-primary: #FFFFFF;
+  --brand-field: #C81E28;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
 }
 
-/* Override de la organización (por ejemplo, Partido Verde: marca verde) */
-:root[data-theme="partido-verde"] {
-  --color-primary: #16a34a;
-  --color-primary-hover: #15803d;
-  --color-primary-active: #166534;
-  --color-primary-subtle: #f0fdf4;
-  --color-on-primary: #ffffff;
+/* La piel de un cliente (por ejemplo, el PIP: Verde PIP), modo claro; su bloque oscuro va después */
+:root[data-skin="pip-demo"] {
+  --color-primary: #1F6F44;
+  --color-primary-hover: #0C5631;
+  --color-primary-active: #023E21;
+  --color-primary-subtle: #F3F8F5;
+  --color-on-primary: #FFFFFF;
+  --brand-field: #1F6F44;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
 }
+:root[data-skin="pip-demo"][data-color-mode="dark"] { --color-primary: #91B79D; /* … */ }
 ```
 
 ### Colores derivados automáticos
@@ -103,6 +111,7 @@ El Administrador de la organización puede elegir cualquier color de marca, pero
 - Si el color elegido no tiene suficiente contraste con el texto blanco, `--color-on-primary` cambia solo a texto oscuro.
 - Si el color elegido es demasiado claro para usarse como texto de enlace sobre fondos blancos, `--color-text-link` usa una variante oscurecida.
 - Aparece una advertencia si el color se parece a los colores de estado (rojo, ámbar, verde): "Este color se parece a los indicadores de error, advertencia y éxito, y puede causar confusión."
+- Una piel que no alcanza un mínimo se rechaza al importarla (Pablo, 2026-12-20). Se mide contra las superficies de la base en cada modo: el texto sobre el principal contra el principal, su estado al pasar el cursor y al presionarlo, el principal como texto sobre la superficie y la superficie elevada, el enlace sobre la superficie y la superficie hundida, y el texto del elemento de navegación actual sobre el fondo sutil del principal, 4.5:1; el nombre sobre el fondo de la franja, 4.5:1; el principal sobre su fondo sutil (el icono de navegación) y la redonda sobre el fondo de la franja, 3:1.
 
 ### Temas en las páginas públicas
 
@@ -207,16 +216,19 @@ El modo oscuro reasigna todos los tokens de superficie, texto y borde:
 
 | Token | Claro | Oscuro |
 |-------|-------|------|
-| `--color-surface` | `#ffffff` | `#0f172a` |
-| `--color-surface-raised` | `#ffffff` | `#1e293b` |
-| `--color-surface-sunken` | `#f8fafc` | `#020617` |
-| `--color-text` | `#0f172a` | `#f1f5f9` |
-| `--color-text-secondary` | `#475569` | `#94a3b8` |
-| `--color-text-tertiary` | `#64748b` | `#8391a6` |
-| `--color-border` | `#e2e8f0` | `#334155` |
-| `--color-border-strong` | `#8391a6` | `#64748b` |
-| `--color-input-border` | `#8391a6` | `#64748b` |
-| `--color-disabled` | `#f1f5f9` | `#1e293b` |
+| `--color-surface` | `#FFFFFF` | `#1E1A17` |
+| `--color-surface-raised` | `#FFFFFF` | `#28231F` |
+| `--color-surface-sunken` | `#F7F5F1` | `#151210` |
+| `--color-text` | `#151210` | `#EFECE6` |
+| `--color-text-secondary` | `#6A615A` | `#C2BCB4` |
+| `--color-text-tertiary` | `#786E64` | `#948A7F` |
+| `--color-border` | `#E3DFD7` | `#3D352F` |
+| `--color-border-strong` | `#958B82` | `#776D65` |
+| `--color-input-border` | `#958B82` | `#776D65` |
+| `--color-disabled` | `#EFECE6` | `#28231F` |
+| `--color-info` | `#6A615A` | `#C2BCB4` |
+
+Los neutros cálidos desde el 2026-12-20; el modo oscuro es carbón cálido, nunca negro puro. Todo par de texto y de contorno cumple WCAG AA sobre toda superficie en ambos modos (`foundations.md` § Accesibilidad del color).
 
 ### El color principal en modo oscuro
 
@@ -296,7 +308,7 @@ Los temas se componen: varios aspectos se aplican a la vez:
 
 ```
 Tokens base (foundations.md)
-  └── Override de marca de la organización (color principal, logo)
+  └── Piel del cliente (color principal, franja de marca, logo)
       └── Modo de color (claro / oscuro)
           └── Sobrescrituras de accesibilidad (alto contraste, texto grande)
               └── Sobrescrituras de contexto (densidad del modo de campo, centro de mando en oscuro)
@@ -306,8 +318,9 @@ Cada capa sobrescribe solo lo que necesita. El tema de alto contraste en modo os
 
 ```css
 :root { /* base */ }
-:root[data-theme="partido-verde"] { /* organización */ }
 :root[data-color-mode="dark"] { /* modo oscuro */ }
+:root[data-skin="pip-demo"] { /* piel del cliente, claro */ }
+:root[data-skin="pip-demo"][data-color-mode="dark"] { /* piel del cliente, oscuro */ }
 :root[data-high-contrast="true"] { /* accesibilidad */ }
 :root[data-context="field-mode"] { /* contexto */ }
 ```

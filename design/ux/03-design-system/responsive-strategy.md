@@ -230,7 +230,7 @@ Performance is a core constraint — the target user is on a low-end Android pho
 | First contentful paint | < 2s on 3G | Server-side rendering critical |
 | Time to interactive | < 4s on 3G | Hydration must be fast |
 | Per-route chunk | < 50KB gzipped | Aggressive code splitting |
-| Fonts | 0KB | System font stack — no network loading |
+| Fonts | ~108KB | The three upright Red Hat variable files (Text, Display, Mono), self-hosted on the same origin and cached; italics load only where used. 0KB with the system font stack until 2026-12-20 |
 
 ### Image Strategy
 
