@@ -1,7 +1,24 @@
 /* GreenGrass design tokens — built from design/ux/03-design-system/foundations.md
    and theming-strategy.md. Names and values are the spec's; values the spec leaves
    open are marked "CHOICE:" and listed in site-wf/README.md. Never use raw values in
-   components: reference these custom properties. */
+   components: reference these custom properties.
+
+   The Onda Corta base (2026-12-20; Onda-Corta/Greengrass docs/plans/onda-corta-skin-v1.md,
+   decisions 1 and 10): warm neutrals as primitives, the Red Hat family, harder corners,
+   info in neutral ink, and the brand strip's three tokens. The defaults for primary and
+   the brand tokens are the Demo skin's; a client's skin sets them over these. */
+
+/* ---------- Fonts: Red Hat Text, Display and Mono, self-hosted ----------
+   The upstream variable files, unmodified (RedHatOfficial/RedHatFont, commit 6bb1048,
+   the -VF.woff2 files in fonts/<family>/webfonts), under the SIL Open Font License 1.1 with the Reserved
+   Font Name "Red Hat": the licence is fonts/LICENSE. Addresses are relative to this file,
+   so a copy of assets/ keeps fonts/ beside tokens.css and no request leaves the origin. */
+@font-face { font-family: 'Red Hat Text'; src: url('fonts/RedHatText-VF.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Red Hat Text'; src: url('fonts/RedHatText-Italic-VF.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Red Hat Display'; src: url('fonts/RedHatDisplay-VF.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Red Hat Display'; src: url('fonts/RedHatDisplay-Italic-VF.woff2') format('woff2'); font-weight: 300 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Red Hat Mono'; src: url('fonts/RedHatMono-VF.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Red Hat Mono'; src: url('fonts/RedHatMono-Italic-VF.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
 
 :root {
   /* ---------- Spacing (foundations.md § Spacing) ---------- */
@@ -27,25 +44,49 @@
   --touch-target-min: 48px;
   --touch-target-field: 56px;
 
+  /* ---------- Color: warm neutrals, the primitives (Onda Corta base) ----------
+     Twelve steps. Surfaces, text, borders, disabled and info read them; components
+     read the semantic tokens below, never these. */
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F7F5F1;
+  --neutral-100: #EFECE6;
+  --neutral-200: #E3DFD7;
+  --neutral-300: #C2BCB4;
+  --neutral-400: #A39B93;
+  --neutral-500: #91867B;
+  --neutral-600: #6A615A;
+  --neutral-700: #3D352F;
+  --neutral-800: #28231F;
+  --neutral-900: #1E1A17;
+  --neutral-950: #151210;
+
   /* ---------- Color: semantic tokens (foundations.md § Color) ---------- */
-  --color-surface: #ffffff;
-  --color-surface-raised: #ffffff;
-  --color-surface-sunken: #f8fafc;
+  --color-surface: var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+  --color-surface-sunken: var(--neutral-50);
   --color-surface-overlay: rgba(0,0,0,0.5);
 
-  --color-text: #0f172a;
-  --color-text-secondary: #475569;
-  /* AA (foundations.md § Color Accessibility, 2026-12-19): tertiary text was #94a3b8
-     (2.56:1 on surface); slate-500 is 4.76:1, 4.55:1 on surface-sunken. */
-  --color-text-tertiary: #64748b;
-  --color-text-inverse: #ffffff;
+  --color-text: var(--neutral-950);
+  --color-text-secondary: var(--neutral-600);
+  /* AA (foundations.md § Color Accessibility): tertiary text and placeholders need
+     4.5:1 on every surface. The base's neutral-500 gives 3.56:1 on surface and 3.27:1
+     on sunken, so tertiary is neutral-500's hue darkened just enough: 4.98 / 4.58:1. */
+  --color-text-tertiary: #786E64;
+  --color-text-inverse: var(--neutral-0);
 
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-active: #1e40af;
-  --color-primary-subtle: #eff6ff;
-  --color-on-primary: #ffffff;
+  /* The Demo skin's values (Rojo Demo). A client's skin sets these five. */
+  --color-primary: #C81E28;
+  --color-primary-hover: #9A0B18;
+  --color-primary-active: #6D020C;
+  --color-primary-subtle: #FFF4F3;
+  --color-on-primary: #FFFFFF;
   --color-text-link: var(--color-primary);
+
+  /* Brand strip (Layout/BrandStrip in wf.css): its ground, the organization's name on
+     it, and the round mark. Demo skin defaults; a skin's field / on-field / mark set them. */
+  --brand-field: #C81E28;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
 
   /* AA for status text (2026-12-19): success and warning go one step darker (were
      #16a34a, #d97706: 3.30 and 3.19:1); error moves just enough to pass on its
@@ -56,26 +97,28 @@
   --color-warning-subtle: #fffbeb;
   --color-error: #d42525;
   --color-error-subtle: #fef2f2;
-  --color-info: #2563eb;
-  --color-info-subtle: #eff6ff;
+  /* Info is neutral ink: blue is a party's colour (Onda Corta base). */
+  --color-info: var(--neutral-600);
+  --color-info-subtle: var(--neutral-100);
 
-  --color-border: #e2e8f0;
-  /* AA non-text contrast (WCAG 1.4.11, 2026-12-19): control outlines need 3:1 on
-     every surface. Was #cbd5e1 (1.48:1); now 3.20:1 on surface, 3.06:1 on sunken.
-     --color-border stays light for dividers and card edges. */
-  --color-border-strong: #8391a6;
+  --color-border: var(--neutral-200);
+  /* AA non-text contrast (WCAG 1.4.11): control outlines need 3:1 on every surface.
+     The base's neutral-400 gives 2.74:1 on surface, so outlines take its hue darkened
+     just enough: 3.34:1 on surface, 3.06:1 on sunken. --color-border stays light for
+     dividers and card edges. */
+  --color-border-strong: #958B82;
   --color-border-focus: var(--color-primary);
-  --color-input-border: #8391a6;
-  --color-disabled: #f1f5f9;
-  --color-disabled-text: #94a3b8;
+  --color-input-border: #958B82;
+  --color-disabled: var(--neutral-100);
+  --color-disabled-text: var(--neutral-500);
 
   --color-sync-connected: #16a34a;
   --color-sync-stale: #d97706;
-  --color-sync-offline: #94a3b8;
+  --color-sync-offline: var(--neutral-500);
   --color-sync-error: #dc2626;
 
   /* CHOICE: the spec names chart-1..8 but leaves the palette open (REVISIT in
-     foundations.md). Okabe–Ito categorical palette, colourblind-safe, last slot slate. */
+     foundations.md). Okabe–Ito categorical palette, colourblind-safe, last slot neutral. */
   --color-chart-1: #0072b2;
   --color-chart-2: #e69f00;
   --color-chart-3: #009e73;
@@ -83,13 +126,16 @@
   --color-chart-5: #56b4e9;
   --color-chart-6: #d55e00;
   --color-chart-7: #f0e442;
-  --color-chart-8: #475569;
+  --color-chart-8: var(--neutral-600);
 
-  /* ---------- Typography (foundations.md § Typography) ---------- */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  /* ---------- Typography (foundations.md § Typography) ----------
+     Red Hat Text for the interface, Red Hat Display for headings (it is drawn for
+     20 px and up), Red Hat Mono for code; system fonts behind them while they load. */
+  --font-sans: 'Red Hat Text', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
                'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
                'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
-  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+  --font-display: 'Red Hat Display', var(--font-sans);
+  --font-mono: 'Red Hat Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
                'DejaVu Sans Mono', monospace;
 
   --text-xs: 12px;   --text-xs-leading: 16px;
@@ -101,6 +147,10 @@
   --text-3xl: 30px;  --text-3xl-leading: 36px;
   --text-4xl: 36px;  --text-4xl-leading: 40px;
   --text-5xl: 48px;  --text-5xl-leading: 48px;
+  /* Display steps (Onda Corta base). */
+  --text-6xl: 60px;  --text-6xl-leading: 60px;
+  --text-7xl: 72px;  --text-7xl-leading: 72px;
+  --text-8xl: 96px;  --text-8xl-leading: 96px;
   /* CHOICE: the spec gives each step a line height but no token name for it;
      "--text-*-leading" is ours. */
 
@@ -122,17 +172,21 @@
 
   /* ---------- Elevation ---------- */
   --elevation-0: none;
-  --elevation-1: 0 1px 2px rgba(0,0,0,0.05);
+  --elevation-1: none; /* Onda Corta base: cards and the sidebar sit flat, edged by --color-border */
   --elevation-2: 0 2px 4px rgba(0,0,0,0.1);
   --elevation-3: 0 4px 8px rgba(0,0,0,0.1);
   --elevation-4: 0 8px 16px rgba(0,0,0,0.15);
 
   /* ---------- Borders & radius ---------- */
   --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
+  /* Onda Corta base: harder corners (were 4 / 6 / 8 / 12). */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  /* A panel that stands free of its container, the module's ground showing around it
+     (Pablo, 2026-12-19: 16, not 24). The first token added under "Adding a token". */
+  --radius-2xl: 16px;
   --radius-full: 9999px;
   --border-width: 1px;          /* high contrast: 2px */
   --focus-ring-width: 2px;      /* theming-strategy.md: 2px → 3px in high contrast */
@@ -187,51 +241,50 @@
   }
 }
 
-/* ---------- Tenant brand override (theming-strategy.md § Theme Token Override) ---------- */
-:root[data-theme="partido-verde"] {
-  --color-primary: #16a34a;
-  --color-primary-hover: #15803d;
-  --color-primary-active: #166534;
-  --color-primary-subtle: #f0fdf4;
-  /* REVISIT: the spec's example sets #ffffff, but white on #16a34a is 3.3:1 and the
-     spec's own rule switches on-primary to dark text below 4.5:1. The rule wins. */
-  --color-on-primary: #0f172a;
-  --color-text-link: #15803d; /* "darkened variant" rule for low-contrast link text */
-}
+/* A client's colours come from its skin (theming-strategy.md § Theme Token Override): a
+   stylesheet that sets primary, primary-hover, primary-active, primary-subtle, on-primary,
+   the three brand tokens and, optionally, text-link, for light and for dark. The sample
+   theme that stood here (partido-verde) went with the Onda Corta base. */
 
 /* ---------- Dark mode (theming-strategy.md § Dark Mode) ---------- */
 :root[data-color-mode="dark"] {
-  --color-surface: #0f172a;
-  --color-surface-raised: #1e293b;
-  --color-surface-sunken: #020617;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  /* AA (2026-12-19): tertiary was #64748b (3.07:1 on surface-raised), now 4.57:1;
-     control outlines were #475569 (1.93:1 on raised), now slate-500 at 3.07:1. */
-  --color-text-tertiary: #8391a6;
-  --color-border: #334155;
-  --color-border-strong: #64748b;
-  --color-input-border: #64748b;
-  --color-disabled: #1e293b;
-  /* CHOICE: the spec says the primary "auto-lightens", status colours go "slightly
-     lighter", and primary-subtle becomes a near-black tint; these are our values. */
-  --color-primary: #60a5fa;
-  --color-primary-hover: #93c5fd;
-  --color-primary-active: #bfdbfe;
-  --color-primary-subtle: #172554;
-  --color-on-primary: #0f172a;
-  --color-text-inverse: #0f172a;
+  /* Warm charcoal, never pure black. */
+  --color-surface: var(--neutral-900);
+  --color-surface-raised: var(--neutral-800);
+  --color-surface-sunken: var(--neutral-950);
+  --color-text: var(--neutral-100);
+  --color-text-secondary: var(--neutral-300);
+  /* AA: tertiary needs 4.5:1 on every surface. neutral-500 gives 4.37:1 on raised, so
+     it is lifted one notch in its own hue: 5.10 / 4.59 / 5.51:1. Control outlines need
+     3:1; neutral-600 gives 2.57:1 on raised, so they are lifted to 3.42 / 3.08 / 3.69:1. */
+  --color-text-tertiary: #948A7F;
+  --color-border: var(--neutral-700);
+  --color-border-strong: #776D65;
+  --color-input-border: #776D65;
+  --color-disabled: var(--neutral-800);
+  --color-disabled-text: var(--neutral-500);
+  /* The Demo skin's dark values. on-primary is Negro Eco, the one place Core uses it
+     (decision 5b, Open: its use stays as it is). */
+  --color-primary: #E5766E;
+  --color-primary-hover: #F19991;
+  --color-primary-active: #F9B9B2;
+  --color-primary-subtle: #480004;
+  --color-on-primary: #142814;
+  --color-text-inverse: var(--neutral-950);
+  --brand-field: #C81E28;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
+  /* CHOICE: the spec says status colours go "slightly lighter"; these are our values. */
   --color-success: #22c55e;  --color-success-subtle: #052e16;
   --color-warning: #f59e0b;  --color-warning-subtle: #451a03;
   --color-error: #f87171;    --color-error-subtle: #450a0a;
-  --color-info: #60a5fa;     --color-info-subtle: #172554;
+  --color-info: var(--neutral-300); --color-info-subtle: var(--neutral-800);
   --color-sync-connected: #22c55e;
   --color-sync-stale: #f59e0b;
-  --color-sync-offline: #64748b;
+  --color-sync-offline: var(--neutral-500);
   --color-sync-error: #f87171;
   --color-chart-1: #56b4e9;
-  --color-chart-8: #94a3b8;
-  --elevation-1: 0 1px 2px rgba(0,0,0,0.4);
+  --color-chart-8: var(--neutral-300);
   --elevation-3: 0 4px 8px rgba(0,0,0,0.5);
 }
 

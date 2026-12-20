@@ -1504,3 +1504,26 @@ enmiendas que la revisión deja en los demás documentos.
 | in-region routing | **enrutado dentro de la región** | `routing → enrutado`, como en *reglas de enrutado*. |
 | bucket (object storage) | **bucket** | Se mantiene, masculino. |
 | beyond the review | **más allá de la revisión** | Marca de las decisiones de Pablo que la revisión no tomó. |
+
+# Términos añadidos para la base de Onda Corta (tokens, pieles y la franja de marca)
+
+## Reglas resueltas
+
+- `skin` es **piel** (femenino): el archivo de colores de un client pack. *Theme* sigue siendo **tema** donde el texto habla del mecanismo general.
+- Los nombres de los roles de una piel (`primary`, `on-primary`, `field`, `on-field`, `mark`, `link`) y de los tokens se quedan en inglés dentro de `código`.
+- `heading` es **encabezado**, nunca *titular*: *titular* ya traduce `principal`. Los pasos `--text-6xl` a `--text-8xl` son de **exhibición**.
+- Los nombres de las fuentes (Red Hat Text, Red Hat Display, Red Hat Mono) y de los colores de marca (Rojo Demo, Negro Eco, Verde PIP, Dorado Victoria) no se traducen.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| Onda Corta base | **la base de Onda Corta** | El aspecto de Core, el mismo para todo cliente: neutros cálidos, Red Hat, esquinas más duras. |
+| skin | **piel** | Los colores de un cliente sobre la base: ocho roles por modo y el nombre en dos líneas. |
+| warm neutrals | **neutros cálidos** | Los doce pasos `--neutral-0` a `--neutral-950`. |
+| brand strip | **franja de marca** | `Layout/BrandStrip`, arriba de la barra lateral. |
+| round mark | **la redonda** (de Onda Corta) | El botón que cambia de pack dentro del cliente. |
+| one-colour logo | **logo de una tinta** | Un SVG pintado como máscara en el color del nombre. |
+| tile (logo) | **recuadro** | El cuadro blanco de 36 px donde va el logo cuando no es de una tinta. |
+| live badge | **distintivo «en vivo»** | `.badge-live`. |
+| display (type step) | **exhibición** | `--text-6xl` a `--text-8xl`; la fuente es *Red Hat Display*. |

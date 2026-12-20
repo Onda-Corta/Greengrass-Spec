@@ -230,7 +230,7 @@ El rendimiento es una restricción central: la persona objetivo usa un Android d
 | First contentful paint | < 2s en 3G | El renderizado en el servidor es crítico |
 | Time to interactive | < 4s en 3G | La hidratación tiene que ser rápida |
 | Fragmento por ruta | < 50KB comprimidos con gzip | División de código agresiva |
-| Fuentes | 0KB | Pila de fuentes del sistema: no se cargan por red |
+| Fuentes | ~108KB | Los tres archivos variables rectos de Red Hat (Text, Display, Mono), alojados en el mismo origen y guardados en caché; las cursivas se cargan solo donde se usan. 0KB con la pila de fuentes del sistema hasta el 2026-12-20 |
 
 ### Estrategia de imágenes
 

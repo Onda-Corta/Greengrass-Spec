@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brand strip, display headings and the live badge · GreenGrass wireframes</title>
+<script>
+// ?solo=<id> shows one specimen and nothing else (the phone and dark frames below load this page that way);
+// ?modo=dark draws it in dark mode.
+(function () { var q = new URLSearchParams(location.search), d = document.documentElement;
+  if (q.get('modo') === 'dark') d.setAttribute('data-color-mode', 'dark');
+  if (q.get('solo')) d.setAttribute('data-solo', q.get('solo')); })();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+ body { background: var(--color-surface-sunken); color: var(--color-text); }
+ .doc { max-width: 72rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+ .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); font-family: var(--font-display); letter-spacing: -0.02em; }
+ .doc > h2 { font-size: var(--text-xl); line-height: var(--text-xl-leading); margin-block-start: var(--space-6); font-family: var(--font-display); }
+ .doc > p, .doc li { max-width: 75ch; }
+ .doc code { font-family: var(--font-mono); font-size: var(--text-xs); }
+ .spec { display: flex; flex-direction: column; gap: var(--space-2); }
+ .spec > .label { font-size: var(--text-sm); color: var(--color-text-secondary); }
+ .row { display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: flex-start; }
+ iframe { border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); }
+ /* A sidebar head only: the strip at the sidebar's width, with a few nav rows under it. */
+ .sbox { width: var(--sidebar-width); max-width: 100%; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-raised); }
+ .sbox .nav { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-0\.5); }
+ /* The strip beside a module header, in one row: the strip grows to the header's height. */
+ .shell { display: grid; grid-template-columns: var(--sidebar-width) 1fr; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+ .shell > .side { background: var(--color-surface-raised); border-inline-end: var(--border-width) solid var(--color-border); display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+ .shell > .module-head { grid-column: 2; }
+ .shell > .main { grid-column: 2; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); min-height: 9rem; }
+ .shell .nav { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-0\.5); }
+ .bar { height: var(--space-3); border-radius: var(--radius-sm); background: var(--color-surface-sunken); }
+ .bar.w1 { width: 60%; } .bar.w2 { width: 85%; } .bar.w3 { width: 40%; }
+ .type { display: flex; flex-direction: column; gap: var(--space-3); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); }
+ .type .t-6xl { font-family: var(--font-display); letter-spacing: -0.02em; font-weight: var(--font-bold); font-size: var(--text-6xl); line-height: var(--text-6xl-leading); }
+ .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: var(--space-2); }
+ .sw { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; font-size: var(--text-xs); line-height: var(--text-xs-leading); background: var(--color-surface); }
+ .sw i { display: block; height: var(--space-10); }
+ .sw span { display: block; padding: var(--space-1) var(--space-2); font-family: var(--font-mono); }
+ /* Three of the client packs' skins, as the platform would load them (onda-corta-skin-v1, skins/*.skin.json).
+    Here they are scoped to a specimen, so each sets text-link and border-focus itself (at :root they would follow primary); the platform sets them on :root. */
+ [data-skin="pip-demo"] { --color-text-link: #1F6F44; --color-border-focus: #1F6F44; --color-primary: #1F6F44; --color-primary-hover: #0C5631; --color-primary-active: #023E21; --color-primary-subtle: #F3F8F5; --color-on-primary: #FFFFFF; --brand-field: #1F6F44; --brand-on-field: #FFFFFF; --brand-mark: #FFFFFF; }
+ :root[data-color-mode="dark"] [data-skin="pip-demo"] { --color-text-link: #91B79D; --color-border-focus: #91B79D; --color-primary: #91B79D; --color-primary-hover: #B3CEBB; --color-primary-active: #CFE1D5; --color-primary-subtle: #002A14; --color-on-primary: #151210; }
+ [data-skin="mvc-demo"] { --color-text-link: #231F20; --color-border-focus: #231F20; --color-primary: #231F20; --color-primary-hover: #3D352F; --color-primary-active: #000000; --color-primary-subtle: #FBE9D1; --color-on-primary: #FFFFFF; --brand-field: #231F20; --brand-on-field: #FFFFFF; --brand-mark: #DD971A; }
+ :root[data-color-mode="dark"] [data-skin="mvc-demo"] { --color-text-link: #DD971A; --color-border-focus: #DD971A; --color-primary: #DD971A; --color-primary-hover: #EBB974; --color-primary-active: #F5D4A9; --color-primary-subtle: #311D00; --color-on-primary: #231F20; --brand-field: #DD971A; --brand-on-field: #231F20; --brand-mark: #231F20; }
+ [data-skin="juan-dalmau-demo"] { --color-text-link: #4B5102; --color-border-focus: #4B5102; --color-primary: #4B5102; --color-primary-hover: #343900; --color-primary-active: #212400; --color-primary-subtle: #ECF5BF; --color-on-primary: #FFFFFF; --brand-field: #CCDB2A; --brand-on-field: #151210; --brand-mark: #151210; }
+ :root[data-color-mode="dark"] [data-skin="juan-dalmau-demo"] { --color-text-link: #CCDB2A; --color-border-focus: #CCDB2A; --color-primary: #CCDB2A; --color-primary-hover: #DEEA8B; --color-primary-active: #ECF5BF; --color-primary-subtle: #212400; --color-on-primary: #151210; }
+ [data-skin] { color: var(--color-text); }
+ /* A stand-in one-colour logo (a star), so the corpus carries no client's artwork. The shell sets --brand-logo to the pack's file. */
+ .logo-standin { --brand-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C81E28' d='M12 1.5l3.1 6.9 7.4.7-5.6 5 1.7 7.4L12 17.6l-6.6 3.9 1.7-7.4-5.6-5 7.4-.7z'/%3E%3C/svg%3E"); }
+ /* Under 768 px there is no header beside the strip: the sidebar's head stacks over the module. */
+ @media (max-width: 767.98px) {
+  .doc { padding: var(--space-6) var(--space-4); }
+  .shell { grid-template-columns: 1fr; }
+  .shell > .side { grid-row: auto; grid-template-rows: none; border-inline-end: 0; border-block-end: var(--border-width) solid var(--color-border); }
+  .shell > .module-head, .shell > .main { grid-column: 1; }
+  .type .t-6xl { font-size: var(--text-5xl); line-height: var(--text-5xl-leading); }
+  iframe { max-width: 100%; }
+ }
+ /* One specimen alone, edge to edge. */
+ :root[data-solo] body { background: var(--color-surface); overflow: hidden; }
+ :root[data-solo] .doc { padding: 0; max-width: none; gap: 0; }
+ :root[data-solo] .doc > :not(.spec), :root[data-solo] .spec > .label { display: none; }
+ :root[data-solo] .spec { display: none; }
+ :root[data-solo="strips"] #strips, :root[data-solo="shell"] #shell, :root[data-solo="type"] #type { display: flex; }
+ :root[data-solo] .sbox, :root[data-solo] .shell, :root[data-solo] .type { border: 0; border-radius: 0; }
+ :root[data-solo="strips"] #strips .row { gap: 0; flex-direction: column; }
+ :root[data-solo="strips"] #strips .sbox { width: 100%; }
+ :root[data-solo="shell"] .shell { grid-template-columns: 1fr; }
+ :root[data-solo="shell"] .shell > .side { grid-row: auto; grid-template-rows: none; }
+ :root[data-solo="shell"] .shell > .side .nav, :root[data-solo="shell"] .shell > .module-head { display: none; }
+ :root[data-solo="shell"] .shell > .main { grid-column: 1; }
+</style>
+</head>
+<body>
+<main class="doc">
+<h1>Brand strip, display headings and the live badge</h1>
+<p class="muted">The Onda Corta base (2026-12-20). <code>Layout/BrandStrip</code> in <code>design/ux/03-design-system/component-inventory.md</code>, styled by <code>.brand-strip</code>, <code>.brand-mark</code>, <code>.brand-org-logo</code> and <code>.brand-org-name</code> in <a href="../assets/wf.css">assets/wf.css</a>. The strip sits at the top of the sidebar in the client's colours: the Onda Corta round mark (the button that switches pack within the client), the organization's logo in a 36 px box, its name in two lines, and the collapse button. It reads three tokens, <code>--brand-field</code>, <code>--brand-on-field</code> and <code>--brand-mark</code>, whose defaults in <a href="../assets/tokens.css">assets/tokens.css</a> are the Demo skin's; a client's skin sets them, and the five primary tokens, over the base. A logo the pack publishes as a one-colour SVG is drawn as a mask in the name's colour with no tile (<code>.brand-org-logo.is-mark</code>, address in <code>--brand-logo</code>); without one, the initial in neutral ink on a white tile. The strip is as tall as the module header beside it and never shorter than <code>--header-height</code>. Under a coarse pointer the mark's button widens to <code>--touch-target-min</code> and the logo moves 10 px right.</p>
+
+<section class="spec" id="strips">
+ <span class="label">The strip in four skins: Demo (Core's default, no skin), the PIP (no one-colour logo yet: the tile), Victoria Ciudadana and Juan Dalmau (a one-colour logo; here a stand-in star)</span>
+ <div class="row">
+  <div class="sbox">
+   <div class="brand-strip"><button class="brand-mark" type="button" aria-label="Cambiar de pack"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor"/></svg></button><span class="brand-org-logo" aria-hidden="true">D</span><span class="brand-org-name">Demo</span><button class="btn btn-icon btn-sm" type="button" aria-label="Contraer la barra lateral"><i data-ic="chevrons-left"></i></button></div>
+   <nav class="nav"><a class="sb-item" href="#" aria-current="page"><i data-ic="layout-dashboard"></i>Inicio</a><a class="sb-item" href="#"><i data-ic="users"></i>Personas</a></nav>
+  </div>
+  <div class="sbox" data-skin="pip-demo">
+   <div class="brand-strip"><button class="brand-mark" type="button" aria-label="Cambiar de pack"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor"/></svg></button><span class="brand-org-logo" aria-hidden="true">P</span><span class="brand-org-name">Partido<br>Independentista</span><button class="btn btn-icon btn-sm" type="button" aria-label="Contraer la barra lateral"><i data-ic="chevrons-left"></i></button></div>
+   <nav class="nav"><a class="sb-item" href="#" aria-current="page"><i data-ic="layout-dashboard"></i>Inicio</a><a class="sb-item" href="#"><i data-ic="users"></i>Personas</a></nav>
+  </div>
+  <div class="sbox" data-skin="mvc-demo">
+   <div class="brand-strip"><button class="brand-mark" type="button" aria-label="Cambiar de pack"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor"/></svg></button><span class="brand-org-logo is-mark logo-standin" aria-hidden="true"></span><span class="brand-org-name">Victoria<br>Ciudadana</span><button class="btn btn-icon btn-sm" type="button" aria-label="Contraer la barra lateral"><i data-ic="chevrons-left"></i></button></div>
+   <nav class="nav"><a class="sb-item" href="#" aria-current="page"><i data-ic="layout-dashboard"></i>Inicio</a><a class="sb-item" href="#"><i data-ic="users"></i>Personas</a></nav>
+  </div>
+  <div class="sbox" data-skin="juan-dalmau-demo">
+   <div class="brand-strip"><button class="brand-mark" type="button" aria-label="Cambiar de pack"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor"/></svg></button><span class="brand-org-logo is-mark logo-standin" aria-hidden="true"></span><span class="brand-org-name">Juan<br>Dalmau</span><button class="btn btn-icon btn-sm" type="button" aria-label="Contraer la barra lateral"><i data-ic="chevrons-left"></i></button></div>
+   <nav class="nav"><a class="sb-item" href="#" aria-current="page"><i data-ic="layout-dashboard"></i>Inicio</a><a class="sb-item" href="#"><i data-ic="users"></i>Personas</a></nav>
+  </div>
+ </div>
+</section>
+
+<section class="spec" id="shell">
+ <span class="label">Beside a module header: the strip and the header share one row, so the strip grows to the header's height and their bottom edges meet; a primary button and a link in the skin's colour</span>
+ <div class="shell" data-skin="pip-demo">
+  <div class="side">
+   <div class="brand-strip"><button class="brand-mark" type="button" aria-label="Cambiar de pack"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor"/></svg></button><span class="brand-org-logo" aria-hidden="true">P</span><span class="brand-org-name">Partido<br>Independentista</span><button class="btn btn-icon btn-sm" type="button" aria-label="Contraer la barra lateral"><i data-ic="chevrons-left"></i></button></div>
+   <nav class="nav"><a class="sb-item" href="#"><i data-ic="layout-dashboard"></i>Inicio</a><a class="sb-item" href="#" aria-current="page"><i data-ic="radio"></i>Monitor de difusión</a><a class="sb-item" href="#"><i data-ic="users"></i>Personas</a></nav>
+  </div>
+  <header class="module-head"><div class="module-head-id"><div class="module-head-title"><h1>Monitor de difusión</h1><span class="badge badge-live">En vivo</span></div><span class="module-head-addr">https://monitor.ondacorta.net/</span></div>
+   <div class="btn-group module-head-actions"><button class="btn btn-secondary btn-sm" type="button" title="Recargar"><i data-ic="refresh-cw"></i><span class="btn-label">Recargar</span></button></div></header>
+  <div class="main"><p class="t-sm">Resumen de la mañana listo. <a href="#">Ver el informe</a></p><div><button class="btn btn-primary" type="button">Publicar</button></div><div class="input"><input type="text" placeholder="Buscar en la parrilla" style="border:0;background:none;font:inherit;color:inherit;flex:1;min-width:0;outline:0"></div><div class="bar w2"></div></div>
+ </div>
+</section>
+
+<section class="spec" id="type">
+ <span class="label">The base itself: Red Hat Display for headings, Red Hat Text for the interface, Red Hat Mono for code; the warm neutrals; the status colours, with info in neutral ink</span>
+ <div class="type">
+  <p class="t-6xl">Onda Corta</p>
+  <p class="t-3xl">Encabezado en Red Hat Display</p>
+  <p class="t-xl">Subtítulo, también en Display</p>
+  <p>Texto de interfaz en Red Hat Text: la parrilla de hoy tiene <span class="num">42</span> menciones y <span class="medium">tres</span> alertas. <em>Cursiva para los títulos de obras.</em></p>
+  <p><code>--font-mono</code>: Red Hat Mono, <code>monitor.ondacorta.net</code></p>
+  <p class="t-sm"><span class="ok">Publicado</span> · <span class="warn">Pendiente</span> · <span class="err">Rechazado</span> · <span class="inf">Información</span> · <span class="muted">Secundario</span> · <span style="color:var(--color-text-tertiary)">Terciario</span></p>
+  <div class="row" style="gap:var(--space-2)"><span class="badge">Borrador</span><span class="badge badge-success"><i data-ic="check"></i>Aprobado</span><span class="badge badge-warning"><i data-ic="clock"></i>En revisión</span><span class="badge badge-error"><i data-ic="x"></i>Rechazado</span><span class="badge badge-info"><i data-ic="info"></i>Beta</span><span class="badge badge-live">En vivo</span></div>
+  <div class="swatches">
+   <div class="sw"><i style="background:var(--neutral-0)"></i><span>0</span></div><div class="sw"><i style="background:var(--neutral-50)"></i><span>50</span></div><div class="sw"><i style="background:var(--neutral-100)"></i><span>100</span></div><div class="sw"><i style="background:var(--neutral-200)"></i><span>200</span></div><div class="sw"><i style="background:var(--neutral-300)"></i><span>300</span></div><div class="sw"><i style="background:var(--neutral-400)"></i><span>400</span></div><div class="sw"><i style="background:var(--neutral-500)"></i><span>500</span></div><div class="sw"><i style="background:var(--neutral-600)"></i><span>600</span></div><div class="sw"><i style="background:var(--neutral-700)"></i><span>700</span></div><div class="sw"><i style="background:var(--neutral-800)"></i><span>800</span></div><div class="sw"><i style="background:var(--neutral-900)"></i><span>900</span></div><div class="sw"><i style="background:var(--neutral-950)"></i><span>950</span></div>
+  </div>
+ </div>
+</section>
+
+<h2>Phone (390 px)</h2>
+<div class="row">
+ <iframe data-src="?solo=strips" width="390" height="620" title="The strip in four skins, phone"></iframe>
+ <iframe data-src="?solo=shell" width="390" height="300" title="The strip on a phone, with no header beside it"></iframe>
+</div>
+
+<h2>Dark mode</h2>
+<div class="row">
+ <iframe data-src="?solo=strips&amp;modo=dark" width="390" height="620" title="The strip in four skins, dark"></iframe>
+ <iframe data-src="?solo=type&amp;modo=dark" width="640" height="560" title="The base, dark"></iframe>
+</div>
+</main>
+<script src="../assets/icons.js"></script>
+<script>
+// The framed specimens load only on the full page: a solo frame that loaded its own frames would nest without end.
+if (!document.documentElement.hasAttribute('data-solo')) document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); });
+document.querySelectorAll('i[data-ic]').forEach(function (el) { el.outerHTML = window.ic(el.getAttribute('data-ic'), 'sm'); });</script>
+</body>
+</html>

@@ -59,7 +59,7 @@ Los bloques de construcción de más bajo nivel. Se usan dentro de otros compone
 | Componente | Descripción | Estados |
 |-----------|-------------|--------|
 | `Icon` | Dibuja los iconos de Lucide en los tamaños estándar. Maneja el reflejo en RTL de los iconos direccionales. | default |
-| `Badge` | Rótulo pequeño para contadores, estados y etiquetas. | default, variantes: status (success/warning/error/info), count, tag |
+| `Badge` | Rótulo pequeño para contadores, estados y etiquetas. | default, variantes: status (success/warning/error/info), count, tag, live (`.badge-live`: dos puntos en el color principal y la palabra, sin color de estado; 2026-12-20) |
 | `Avatar` | Foto o iniciales de la persona o la organización. Circular. | default, tamaños: sm/md/lg/xl |
 | `Divider` | Línea separadora horizontal o vertical. | default, with-label |
 | `Spinner` | Indicador de carga. Respeta el movimiento reducido. | default |
@@ -131,7 +131,7 @@ Componentes estructurales que organizan el contenido de la página.
 | `Layout/WizardShell` | Marco del asistente (encabezado de progreso + contenido del paso + navegación). | Reemplaza la barra lateral por los pasos. |
 | `Layout/Page` | Envoltorio de página con título, ruta de navegación y área de acciones. | |
 | `Layout/Section` | Sección de contenido con encabezado y separador opcionales. | |
-| `Layout/Card` | Contenedor de contenido elevado. | elevation-1, hover: elevation-2 |
+| `Layout/Card` | Contenedor de contenido elevado. | elevation-1 (ninguna en la base de Onda Corta: a la tarjeta la delimita su borde), hover: elevation-2 |
 | `Layout/Grid` | Envoltorio de CSS grid con número de columnas adaptable. | 4/8/12 columnas |
 | `Layout/Stack` | Pila vertical con separación consistente. | gap: de space-2 a space-8 |
 | `Layout/Cluster` | Flex horizontal con ajuste de línea y separación consistente. | |
@@ -140,6 +140,7 @@ Componentes estructurales que organizan el contenido de la página.
 | `Layout/ModuleHeader` | El encabezado sobre un módulo del marco de la aplicación: el nombre del módulo y sus distintivos, la dirección de la herramienta y las acciones del marco. Lo dibuja el marco, y la página debajo no dibuja un título propio. | En la dirección propia del módulo, el módulo lo dibuja sin dirección ni acciones. En el teléfono: nombre y distintivos, acciones solo con icono. `.module-head` en `site-wf/assets/wf.css`; ver `/wf/shell/module-header`. |
 | `Layout/ModuleToolbar` | Los controles propios de un módulo, en una fila bajo su encabezado: sus pestañas al principio, sus herramientas al final. | La superficie y el margen lateral del encabezado, para que las pestañas queden alineadas bajo el nombre del módulo. Un módulo sin controles propios no la dibuja. `.module-toolbar`. |
 | `Layout/ModuleFooter` | La firma al pie de cada página del marco de la aplicación, después del contenido del módulo: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Cada módulo la lleva, como lleva su encabezado, y también las páginas propias del marco y las de inicio de sesión. | La regla: una línea, literal y sin traducir en todos los idiomas, nunca fija a la ventana, nada dibujado debajo. Un módulo enmarcado dentro de otra página no la dibuja, porque el marco ya tiene una. La bandera es el emoji, así que un lector de pantalla la lee como «bandera: Puerto Rico». `.module-foot` en `site-wf/assets/wf.css`; ver `/wf/shell/module-header`. |
+| `Layout/BrandStrip` | La franja arriba de la barra lateral, en los colores del cliente: la redonda de Onda Corta (el botón que cambia de pack dentro del cliente), el logo de la organización, su nombre en dos líneas y el botón de contraer. Llegó con la base de Onda Corta (2026-12-20). | Lee `--brand-field`, `--brand-on-field` y `--brand-mark`, que fija la piel del cliente. Mide lo mismo que la cabecera del módulo que tiene al lado y nunca menos de `--header-height`, así que sus bordes de abajo caen en la misma línea; en el teléfono, `--header-height`. La caja del logo mide 36 px: un SVG de una tinta dibujado como máscara en el color del nombre, sin recuadro (`.is-mark`, la dirección en `--brand-logo`), o si no la inicial en tinta neutra sobre un recuadro blanco, nunca en el color de la franja. La redonda se dibuja a 14 px; su botón ocupa todo el alto de la franja y se ensancha a `--touch-target-min` con un puntero grueso. `.brand-strip` en `site-wf/assets/wf.css`; ver `/wf/shell/brand-strip`. |
 
 ### 6. Navegación
 
@@ -311,7 +312,7 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Tipografía | 7 | Renderizado de texto |
 | Botones | 8 | Disparadores interactivos |
 | Formularios | 16 | Entrada de datos |
-| Maquetación | 15 | Estructura |
+| Maquetación | 16 | Estructura |
 | Navegación | 10 | Movimiento |
 | Presentación de datos | 12 | Presentación de datos |
 | Retroalimentación | 7 | Comunicación de estado |
@@ -320,9 +321,9 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Modo de campo | 10 | Propios del campo |
 | Panel | 7 | Propios del panel |
 | Especializados | 13 | Propios de una funcionalidad |
-| **Total** | **~128** | |
+| **Total** | **~129** | |
 
-Unos **128 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
+Unos **129 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
 
 ---
 

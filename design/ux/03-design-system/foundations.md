@@ -4,7 +4,7 @@
 
 This document defines the visual and spatial primitives of the GreenGrass design system — spacing, color, typography, grid, elevation, iconography, and motion. These foundations produce every component and screen in the platform.
 
-No brand exists yet. This design system is built to be themed — every tenant applies their own branding on top of these structural foundations. The foundations define the *rules*; the theme defines the *look*. See `theming-strategy.md` for how per-tenant branding works.
+Since 2026-12-20 the foundations carry one look, the Onda Corta base: warm neutrals, the Red Hat type family, harder corners and flat cards. It is the same for every client. Each client paints it in its own colours with a *skin*, which sets the primary colour, the brand strip at the top of the sidebar and nothing else. The foundations define the *rules* and the base; the skin defines the client's colours. See `theming-strategy.md` for how skins work. The decisions behind the base (Pablo, 2026-12-20) are in the platform's plan, `Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`.
 
 ## Design Tokens
 
@@ -21,6 +21,10 @@ color: var(--color-primary);
 ```
 
 This indirection is what makes per-tenant theming possible without changing component code.
+
+### Adding a Token
+
+When a design needs a value the tokens can't express, the token is added here, at the source, and never as a raw value in a component, a module's stylesheet or a copy of the design system (Pablo, 2026-12-19). Look at the scale first: a new token is for a value no existing step reaches. Name it on the scale, as the next step of its family in the family's unit (`--radius-2xl` after `--radius-xl`), or as a role token (`--brand-field`) when the value has one job. Add it to `site-wf/assets/tokens.css` with its dark, high-contrast and reduced-motion values where the family has them, show it in a `site-wf` sample, and add its line to the family's table in this document. A component reads it only after the platform has re-copied the design system. A client's skin can't add a token.
 
 ---
 
@@ -71,31 +75,56 @@ In field mode, touch targets increase to **48x48px** minimum. Field mode is desi
 
 The color system has three layers:
 
-1. **Primitive palette** — raw color values (hex codes). Not used directly in components.
+1. **Primitive palette** — raw color values (hex codes). Not used directly in components. The neutrals are tokens of their own (below); the status and chart colours are written as hex in the semantic tokens.
 2. **Semantic tokens** — named colors that describe their *purpose*, not their *hue*. These are what components reference.
-3. **Theme overrides** — per-tenant customizations that remap semantic tokens to different primitive values.
+3. **Skins** — a client's colours, which set the primary tokens and the brand tokens for light and for dark (`theming-strategy.md`).
+
+### Warm Neutrals
+
+Twelve warm steps, from white to a warm near-black. Surfaces, text, borders, disabled states and info read them. Dark mode is warm charcoal (`--neutral-900`), never pure black.
+
+| Token | Value | Read by |
+|-------|-------|---------|
+| `--neutral-0` | `#FFFFFF` | Surface, raised surface (light); inverse text (light) |
+| `--neutral-50` | `#F7F5F1` | Sunken surface (light) |
+| `--neutral-100` | `#EFECE6` | Disabled and info backgrounds (light); text (dark) |
+| `--neutral-200` | `#E3DFD7` | Borders (light) |
+| `--neutral-300` | `#C2BCB4` | Secondary text and info (dark) |
+| `--neutral-400` | `#A39B93` | — (the hue the light control outlines are taken from) |
+| `--neutral-500` | `#91867B` | Disabled text, the offline sync dot |
+| `--neutral-600` | `#6A615A` | Secondary text and info (light) |
+| `--neutral-700` | `#3D352F` | Borders (dark) |
+| `--neutral-800` | `#28231F` | Raised surface, disabled and info backgrounds (dark) |
+| `--neutral-900` | `#1E1A17` | Surface (dark) |
+| `--neutral-950` | `#151210` | Text (light); sunken surface and inverse text (dark) |
+
+Three roles sit off the scale because no step passes WCAG AA for them on every surface: light tertiary text (`#786E64`), light control outlines (`#958B82`), and dark tertiary text and outlines (`#948A7F`, `#776D65`). Each is its nearest step's hue, darkened or lightened just enough to pass (Color Accessibility, below).
 
 ### Semantic Color Tokens
 
 | Token | Purpose | Default Value | Notes |
 |-------|---------|--------------|-------|
 | **Surface** | | | |
-| `--color-surface` | Page/app background | `#ffffff` | |
-| `--color-surface-raised` | Cards, panels, modals | `#ffffff` | Differentiated by elevation shadow |
-| `--color-surface-sunken` | Inset areas, input backgrounds | `#f8fafc` | |
+| `--color-surface` | Page/app background | `#FFFFFF` (`--neutral-0`) | |
+| `--color-surface-raised` | Cards, panels, modals | `#FFFFFF` (`--neutral-0`) | Differentiated by its border (`--elevation-1` is none since 2026-12-20) |
+| `--color-surface-sunken` | Inset areas, input backgrounds | `#F7F5F1` (`--neutral-50`) | Was `#f8fafc` until 2026-12-20 |
 | `--color-surface-overlay` | Modal/drawer backdrops | `rgba(0,0,0,0.5)` | |
 | **Text** | | | |
-| `--color-text` | Primary text | `#0f172a` | |
-| `--color-text-secondary` | Secondary/helper text | `#475569` | |
-| `--color-text-tertiary` | Placeholder, disabled text | `#64748b` | Was `#94a3b8` until 2026-12-19 (2.56:1); now 4.5:1 or more on every surface |
-| `--color-text-inverse` | Text on dark backgrounds | `#ffffff` | |
+| `--color-text` | Primary text | `#151210` (`--neutral-950`) | Was `#0f172a` until 2026-12-20 |
+| `--color-text-secondary` | Secondary/helper text | `#6A615A` (`--neutral-600`) | Was `#475569` until 2026-12-20 |
+| `--color-text-tertiary` | Placeholder, disabled text | `#786E64` | Was `#94a3b8` until 2026-12-19 (2.56:1), then `#64748b`; since 2026-12-20 warm, 4.58:1 or more on every surface |
+| `--color-text-inverse` | Text on dark backgrounds | `#FFFFFF` (`--neutral-0`) | |
 | `--color-text-link` | Links | `--color-primary` | |
 | **Primary** | | | |
-| `--color-primary` | Primary actions, active states | `#2563eb` | Tenant-brandable |
-| `--color-primary-hover` | Primary hover state | `#1d4ed8` | |
-| `--color-primary-active` | Primary pressed state | `#1e40af` | |
-| `--color-primary-subtle` | Primary backgrounds, badges | `#eff6ff` | |
-| `--color-on-primary` | Text on primary | `#ffffff` | Auto-calculated for contrast |
+| `--color-primary` | Primary actions, active states | `#C81E28` | Set by the client's skin. The default is the Demo skin's Rojo Demo (was `#2563eb` until 2026-12-20) |
+| `--color-primary-hover` | Primary hover state | `#9A0B18` | Skin |
+| `--color-primary-active` | Primary pressed state; the current nav item's text (light) | `#6D020C` | Skin |
+| `--color-primary-subtle` | Primary backgrounds, badges, the current nav item's fill | `#FFF4F3` | Skin |
+| `--color-on-primary` | Text on primary | `#FFFFFF` | Skin; the skin must hold 4.5:1 on primary, hover and active |
+| **Brand strip** | | | |
+| `--brand-field` | The brand strip's ground (`Layout/BrandStrip`) | `#C81E28` | New 2026-12-20. Skin (`field`) |
+| `--brand-on-field` | The organization's name and its one-colour logo on the strip | `#FFFFFF` | New 2026-12-20. Skin (`on-field`); 4.5:1 on the field |
+| `--brand-mark` | The Onda Corta round mark on the strip | `#FFFFFF` | New 2026-12-20. Skin (`mark`); 3:1 on the field |
 | **Status** | | | |
 | `--color-success` | Success states, confirmations | `#15803d` | Was `#16a34a` until 2026-12-19 (3.3:1); now 4.5:1 or more as text |
 | `--color-success-subtle` | Success backgrounds | `#f0fdf4` | |
@@ -103,19 +132,19 @@ The color system has three layers:
 | `--color-warning-subtle` | Warning backgrounds | `#fffbeb` | |
 | `--color-error` | Errors, destructive actions | `#d42525` | Was `#dc2626` until 2026-12-19 (4.4:1 on its subtle background) |
 | `--color-error-subtle` | Error backgrounds | `#fef2f2` | |
-| `--color-info` | Informational | `#2563eb` | |
-| `--color-info-subtle` | Info backgrounds | `#eff6ff` | |
+| `--color-info` | Informational | `#6A615A` (`--neutral-600`) | Neutral since 2026-12-20, because blue is a party's colour (was `#2563eb`) |
+| `--color-info-subtle` | Info backgrounds | `#EFECE6` (`--neutral-100`) | Was `#eff6ff` until 2026-12-20 |
 | **Interactive** | | | |
-| `--color-border` | Default borders | `#e2e8f0` | |
-| `--color-border-strong` | Emphasized borders | `#8391a6` | Was `#cbd5e1` until 2026-12-19 (1.5:1); now 3:1 on every surface |
+| `--color-border` | Default borders | `#E3DFD7` (`--neutral-200`) | Was `#e2e8f0` until 2026-12-20 |
+| `--color-border-strong` | Emphasized borders | `#958B82` | Was `#cbd5e1` until 2026-12-19 (1.5:1), then `#8391a6`; since 2026-12-20 warm, 3.06:1 or more on every surface |
 | `--color-border-focus` | Focus rings | `--color-primary` | |
-| `--color-input-border` | Form input borders | `#8391a6` | Was `#cbd5e1` until 2026-12-19 (1.5:1); now 3:1 on every surface |
-| `--color-disabled` | Disabled backgrounds | `#f1f5f9` | |
-| `--color-disabled-text` | Disabled text | `#94a3b8` | |
+| `--color-input-border` | Form input borders | `#958B82` | Was `#cbd5e1` until 2026-12-19 (1.5:1), then `#8391a6`; since 2026-12-20 warm, 3.06:1 or more on every surface |
+| `--color-disabled` | Disabled backgrounds | `#EFECE6` (`--neutral-100`) | |
+| `--color-disabled-text` | Disabled text | `#91867B` (`--neutral-500`) | Disabled controls are exempt from WCAG 1.4.3 |
 | **Sync/Connectivity** | | | |
 | `--color-sync-connected` | Online/synced | `#16a34a` | Green dot |
 | `--color-sync-stale` | Connected but stale | `#d97706` | Amber |
-| `--color-sync-offline` | Offline | `#94a3b8` | Grey |
+| `--color-sync-offline` | Offline | `#91867B` (`--neutral-500`) | Grey |
 | `--color-sync-error` | Sync error | `#dc2626` | Red |
 | **Data Visualization** | | | |
 | `--color-chart-1` through `--color-chart-8` | Chart series | Sequential palette | Distinguishable in colorblind simulations |
@@ -127,6 +156,7 @@ The color system has three layers:
 - **No color-only encoding:** Every piece of information conveyed by color is also conveyed by text, icon, or pattern. A red badge also has "Error" text. A green dot also has "Connected" text (or tooltip).
 - **Colorblind safety:** The data visualization palette is tested against deuteranopia, protanopia, and tritanopia simulations. Status colors (success/warning/error) use hue + luminance differentiation, not hue alone.
 - **Dark mode:** All tokens have dark mode equivalents. See `theming-strategy.md`.
+- **Checked by script:** every text and outline token is measured against the three surfaces in both modes (WCAG 2.x relative luminance) whenever its value changes. On 2026-12-20, with the warm neutrals, the tightest pairs were light tertiary text on the sunken surface (4.58:1), dark tertiary text on the raised surface (4.59:1) and light control outlines on the sunken surface (3.06:1).
 
 ### High Contrast Mode
 
@@ -144,12 +174,21 @@ For users who need maximum contrast (setting in accessibility preferences):
 ### Font Stack
 
 ```css
---font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+--font-sans: 'Red Hat Text', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
              'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
              'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
---font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+--font-display: 'Red Hat Display', var(--font-sans);
+--font-mono: 'Red Hat Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
              'DejaVu Sans Mono', monospace;
 ```
+
+**The Red Hat family (Pablo, 2026-12-20).** Red Hat Text sets the interface, Red Hat Display the headings (it is drawn for 20 px and up; `wf.css` gives it to page, module and widget headings, metrics and `.t-xl` upward, tracked at −0.02em), and Red Hat Mono code and addresses. The files are the upstream variable fonts, unmodified, self-hosted beside `tokens.css` in `site-wf/assets/fonts/` with their licence (SIL Open Font License 1.1, Reserved Font Name "Red Hat"). Subsetting would make them smaller but would modify files whose name is reserved, so they ship whole. No request leaves the origin for a font. The three upright files weigh about 108 KB together; the italics load only where italic text is drawn. `font-display: swap` shows the system font until they arrive.
+
+The system stack stays behind them. Red Hat covers Latin, so Thai, Devanagari and Arabic text still falls through to the system fonts, as the paragraphs below describe.
+
+REVISIT: ADR-011 (§ System font stack, no custom fonts) and the paragraphs below still give the reasons for loading no web font. The base replaces that choice in the design system; ADR-011 itself is unchanged.
+
+*Kept so the reversal is visible:*
 
 **Why system fonts:** Zero font loading. No network requests, no FOIT/FOUT, no layout shift. The text renders instantly with the font the device already has — critical for low-end phones on slow connections where a custom font download adds seconds to first contentful paint. System fonts also have the best native script support: San Francisco on Apple, Segoe UI on Windows, Roboto on Android, and Noto Sans as a broad Unicode fallback covering Latin, Thai, Hindi, Arabic, and Portuguese diacritics natively.
 
@@ -172,6 +211,9 @@ A modular scale based on a 1.25 ratio (major third), anchored at 16px body text.
 | `--text-3xl` | 30px | 36px | 700 | Major headings |
 | `--text-4xl` | 36px | 40px | 700 | Dashboard hero metrics |
 | `--text-5xl` | 48px | 48px | 700 | Fundraising thermometer total, election night results |
+| `--text-6xl` | 60px | 60px | 700 | Display (new 2026-12-20) |
+| `--text-7xl` | 72px | 72px | 700 | Display (new 2026-12-20) |
+| `--text-8xl` | 96px | 96px | 700 | Display (new 2026-12-20) |
 
 ### Font Weights
 
@@ -259,7 +301,7 @@ Elevation (shadow depth) communicates layering — what's on top of what.
 | Token | Shadow | Use |
 |-------|--------|-----|
 | `--elevation-0` | none | Flat elements, table rows |
-| `--elevation-1` | `0 1px 2px rgba(0,0,0,0.05)` | Cards, raised surfaces |
+| `--elevation-1` | none | Cards, raised surfaces. Was `0 1px 2px rgba(0,0,0,0.05)` until 2026-12-20: in the base, cards and the sidebar sit flat, edged by `--color-border`, in both modes |
 | `--elevation-2` | `0 2px 4px rgba(0,0,0,0.1)` | Dropdowns, popovers |
 | `--elevation-3` | `0 4px 8px rgba(0,0,0,0.1)` | Modals, drawers, floating panels |
 | `--elevation-4` | `0 8px 16px rgba(0,0,0,0.15)` | Toasts, snackbars |
@@ -280,10 +322,11 @@ Elevation (shadow depth) communicates layering — what's on top of what.
 | Token | Value | Use |
 |-------|-------|-----|
 | `--radius-none` | 0px | No rounding (table cells, some inputs) |
-| `--radius-sm` | 4px | Badges, tags, small elements |
-| `--radius-md` | 6px | Buttons, inputs, cards |
-| `--radius-lg` | 8px | Large cards, modals, drawers |
-| `--radius-xl` | 12px | Dialog boxes, floating panels |
+| `--radius-sm` | 2px | Badges, tags, small elements (4px until 2026-12-20) |
+| `--radius-md` | 4px | Buttons, inputs, cards (6px until 2026-12-20) |
+| `--radius-lg` | 6px | Large cards, modals, drawers (8px until 2026-12-20) |
+| `--radius-xl` | 8px | Dialog boxes, floating panels (12px until 2026-12-20) |
+| `--radius-2xl` | 16px | A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24) |
 | `--radius-full` | 9999px | Avatars, pill badges, circular buttons |
 
 ### Rules
@@ -388,5 +431,5 @@ Density is not user-configurable — it's determined by the device and context:
 
 2. **Print styles.** Should the design system include print-specific tokens? Some screens may be printed (compliance reports, year-end statements, event check-in sheets). Print tokens would strip color, adjust spacing for paper, and use serif fonts for readability.
 
-<!-- REVISIT: The color palette default values are intentionally generic (blue primary, slate neutrals). When GreenGrass establishes a brand identity, the default palette should be updated to reflect the brand. The token system ensures this change propagates without touching component code. -->
+<!-- Resolved 2026-12-20: the default palette was generic (blue primary, slate neutrals) until the Onda Corta base replaced it with warm neutrals and the Demo skin's red. -->
 <!-- REVISIT: The data visualization color palette (chart-1 through chart-8) needs finalization with a colorblind-safe sequential and categorical palette. Consider using established palettes like ColorBrewer or Tableau's. -->

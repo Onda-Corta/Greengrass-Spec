@@ -10,12 +10,13 @@ This document defines how GreenGrass supports per-tenant visual branding, RTL la
 
 | Element | Customizable | How |
 |---------|-------------|-----|
-| **Primary color** | Yes | Maps to `--color-primary` and its derivatives |
-| **Logo** | Yes | Uploaded in org settings; displayed in header bar and public pages |
+| **Primary color** | Yes | The client's skin sets `--color-primary` and its derivatives, for light and for dark |
+| **Brand strip** | Yes | The skin sets the strip's ground, the name's colour and the round mark's (`--brand-field`, `--brand-on-field`, `--brand-mark`) and the organization's name in two lines (since 2026-12-20) |
+| **Logo** | Yes | Uploaded in org settings; displayed in header bar and public pages. On the brand strip, a one-colour SVG painted in the name's colour |
 | **Favicon** | Yes | Uploaded; replaces default in browser tab |
 | **Brand name** | Yes | Text in header bar, document titles, email templates |
 | **Accent color** | Optional | Secondary brand color for data visualization, charts |
-| **Font** | No | System font stack. Tenants cannot change it. |
+| **Font** | No | The Red Hat family, the Onda Corta base's (system font stack until 2026-12-20). Tenants cannot change it. |
 | **Layout** | No | Navigation structure, spacing, grid are fixed. |
 | **Component styles** | No | Button shapes, card styles, input styles are fixed. |
 | **Icons** | No | Lucide icon set is fixed. |
@@ -32,26 +33,33 @@ The trade-off is intentional: tenants get color/logo customization (which covers
 
 ### Theme Token Override
 
-A tenant's theme is expressed as a set of CSS custom property overrides:
+A tenant's theme is its *skin* (since 2026-12-20): one small file per client pack with eight colour roles for light, eight for dark, and the organization's name in two lines. It reaches the page as a set of CSS custom property overrides over the base. A skin can't change neutrals, type, status colours, corners or any component, and it can't add a token. The skin file, its import and the shell that loads it are specified in the platform's plan (`Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`); `tokens.css` holds only the defaults, which are the Demo skin's. The sample theme `partido-verde` that `tokens.css` carried until then is gone.
 
 ```css
-/* Default theme (GreenGrass defaults) */
+/* The base's defaults, the Demo skin (tokens.css) */
 :root {
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-active: #1e40af;
-  --color-primary-subtle: #eff6ff;
-  --color-on-primary: #ffffff;
+  --color-primary: #C81E28;
+  --color-primary-hover: #9A0B18;
+  --color-primary-active: #6D020C;
+  --color-primary-subtle: #FFF4F3;
+  --color-on-primary: #FFFFFF;
+  --brand-field: #C81E28;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
 }
 
-/* Tenant override (e.g., Partido Verde - green brand) */
-:root[data-theme="partido-verde"] {
-  --color-primary: #16a34a;
-  --color-primary-hover: #15803d;
-  --color-primary-active: #166534;
-  --color-primary-subtle: #f0fdf4;
-  --color-on-primary: #ffffff;
+/* A client's skin (e.g., the PIP: Verde PIP), light; its dark block follows */
+:root[data-skin="pip-demo"] {
+  --color-primary: #1F6F44;
+  --color-primary-hover: #0C5631;
+  --color-primary-active: #023E21;
+  --color-primary-subtle: #F3F8F5;
+  --color-on-primary: #FFFFFF;
+  --brand-field: #1F6F44;
+  --brand-on-field: #FFFFFF;
+  --brand-mark: #FFFFFF;
 }
+:root[data-skin="pip-demo"][data-color-mode="dark"] { --color-primary: #91B79D; /* … */ }
 ```
 
 ### Automatic Derivative Colors
@@ -103,6 +111,7 @@ The Org Admin can choose any brand color, but the system enforces accessibility:
 - If the chosen color has insufficient contrast with white text, `--color-on-primary` switches to dark text automatically.
 - If the chosen color is too light for use as link text against white backgrounds, `--color-text-link` uses a darkened variant.
 - A warning appears if the color is close to status colors (red, amber, green) — "This color is similar to error/warning/success indicators, which may cause confusion."
+- A skin that misses a minimum is refused at import (Pablo, 2026-12-20). Measured against the base's surfaces in each mode: on-primary on primary, hover and active, primary as text on the surface and the raised surface, the link on the surface and the sunken surface, and the current nav item's text on primary-subtle, 4.5:1; on-field on field, 4.5:1; primary on primary-subtle (the nav icon) and the mark on the field, 3:1.
 
 ### Public Page Theming
 
@@ -207,16 +216,19 @@ Dark mode remaps all surface, text, and border tokens:
 
 | Token | Light | Dark |
 |-------|-------|------|
-| `--color-surface` | `#ffffff` | `#0f172a` |
-| `--color-surface-raised` | `#ffffff` | `#1e293b` |
-| `--color-surface-sunken` | `#f8fafc` | `#020617` |
-| `--color-text` | `#0f172a` | `#f1f5f9` |
-| `--color-text-secondary` | `#475569` | `#94a3b8` |
-| `--color-text-tertiary` | `#64748b` | `#8391a6` |
-| `--color-border` | `#e2e8f0` | `#334155` |
-| `--color-border-strong` | `#8391a6` | `#64748b` |
-| `--color-input-border` | `#8391a6` | `#64748b` |
-| `--color-disabled` | `#f1f5f9` | `#1e293b` |
+| `--color-surface` | `#FFFFFF` | `#1E1A17` |
+| `--color-surface-raised` | `#FFFFFF` | `#28231F` |
+| `--color-surface-sunken` | `#F7F5F1` | `#151210` |
+| `--color-text` | `#151210` | `#EFECE6` |
+| `--color-text-secondary` | `#6A615A` | `#C2BCB4` |
+| `--color-text-tertiary` | `#786E64` | `#948A7F` |
+| `--color-border` | `#E3DFD7` | `#3D352F` |
+| `--color-border-strong` | `#958B82` | `#776D65` |
+| `--color-input-border` | `#958B82` | `#776D65` |
+| `--color-disabled` | `#EFECE6` | `#28231F` |
+| `--color-info` | `#6A615A` | `#C2BCB4` |
+
+The warm neutrals since 2026-12-20; dark mode is warm charcoal, never pure black. Every text and outline pair passes WCAG AA on every surface in both modes (`foundations.md` § Color Accessibility).
 
 ### Primary Color in Dark Mode
 
@@ -296,7 +308,7 @@ Themes compose — multiple concerns are applied simultaneously:
 
 ```
 Base tokens (foundations.md)
-  └── Tenant brand override (primary color, logo)
+  └── Client skin (primary colour, brand strip, logo)
       └── Color mode (light / dark)
           └── Accessibility overrides (high contrast, large text)
               └── Context overrides (field mode density, war room dark)
@@ -306,8 +318,9 @@ Each layer only overrides what it needs. A tenant's dark mode high-contrast them
 
 ```css
 :root { /* base */ }
-:root[data-theme="partido-verde"] { /* tenant */ }
 :root[data-color-mode="dark"] { /* dark mode */ }
+:root[data-skin="pip-demo"] { /* client skin, light */ }
+:root[data-skin="pip-demo"][data-color-mode="dark"] { /* client skin, dark */ }
 :root[data-high-contrast="true"] { /* accessibility */ }
 :root[data-context="field-mode"] { /* context */ }
 ```
