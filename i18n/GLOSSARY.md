@@ -1527,3 +1527,24 @@ enmiendas que la revisión deja en los demás documentos.
 | tile (logo) | **recuadro** | El cuadro blanco de 36 px donde va el logo cuando no es de una tinta. |
 | live badge | **distintivo «en vivo»** | `.badge-live`. |
 | display (type step) | **exhibición** | `--text-6xl` a `--text-8xl`; la fuente es *Red Hat Display*. |
+
+# Términos añadidos para los paneles sueltos (tokens de movimiento)
+
+## Reglas resueltas
+
+- `loose panel` es **panel suelto**. *Panel* a secas sigue siendo el tablero (`dashboard`), así que en prosa se escribe *panel suelto* entero siempre que la frase pueda leerse de las dos maneras.
+- `ground` es **el suelo**: la superficie hundida que asoma alrededor de los paneles sueltos.
+- `wipe` es **barrido** y `push` es **empujar**: un barrido revela o tapa con un recorte; empujar desplaza lo que está al lado. La regla se escribe *transformaciones, no barridos*.
+- `principals panel` es **el panel de titulares**, porque `principal` es *titular*.
+- Los nombres de los tokens (`--duration-panel`, `--duration-menu`, `--duration-fold`, `--easing-panel`, `--panel-gap`, `--color-skeleton`) se quedan en inglés dentro de `código`.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| loose panel | **panel suelto** | Superficie elevada con esquinas de `--radius-2xl`, apoyada sobre el suelo. |
+| ground | **el suelo** | La superficie hundida alrededor de los paneles sueltos; `--panel-gap` dice cuánto asoma. |
+| wipe | **barrido** | Lo que el sistema no hace: revelar o tapar con un recorte. |
+| push | **empujar** | Un panel que cruza a otro lo desplaza en vez de taparlo. |
+| crossing panel (Builder) | **panel del cruce** | La lista de piezas que pasa de un lado al otro del escenario del Builder. |
+| principals panel | **panel de titulares** | Entra desde el borde `inline-start` (la izquierda en LTR) y desplaza la barra lateral y el módulo. |

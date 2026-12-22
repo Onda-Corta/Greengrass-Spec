@@ -141,6 +141,7 @@ Three roles sit off the scale because no step passes WCAG AA for them on every s
 | `--color-input-border` | Form input borders | `#958B82` | Was `#cbd5e1` until 2026-12-19 (1.5:1), then `#8391a6`; since 2026-12-20 warm, 3.06:1 or more on every surface |
 | `--color-disabled` | Disabled backgrounds | `#EFECE6` (`--neutral-100`) | |
 | `--color-disabled-text` | Disabled text | `#91867B` (`--neutral-500`) | Disabled controls are exempt from WCAG 1.4.3 |
+| `--color-skeleton` | Loading placeholders (`.skel`) | `#EFECE6` (`--neutral-100`) | New 2026-12-21. Until then `.skel` read `--color-disabled`, which in dark mode is the raised surface's own colour, so the bars vanished on a card or a panel. Dark `#4A423B`: 1.58:1 on the raised surface, 1.76:1 on the surface. A shape that holds a place, not a control, so no 3:1 target |
 | **Sync/Connectivity** | | | |
 | `--color-sync-connected` | Online/synced | `#16a34a` | Green dot |
 | `--color-sync-stale` | Connected but stale | `#d97706` | Amber |
@@ -292,6 +293,17 @@ A modular scale based on a 1.25 ratio (major third), anchored at 16px body text.
 | Three-column dashboard | 4 + 4 + 4 | 4 + 4 (third wraps) | Stacked |
 | Settings page | 3 (nav) + 9 (content) | Full (tabs instead of nav) | Full |
 
+### Loose Panels
+
+Core's sidebar and module are *loose panels*: each is a raised surface with a hairline edge and `--radius-2xl` corners, standing on the sunken surface, which is called the *ground*. The ground shows for `--panel-gap` between a panel and the window's edge, between two panels, and under the last one. On a phone the module and the tab bar are loose panels too. **Decided** (Pablo, 2026-12-21) for the design system; the decisions are in the platform's plan, `Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`. The panel component itself comes after these tokens.
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `--panel-gap` | 16px; 8px under 768px | The ground around a loose panel |
+
+- **A panel is as tall as its content.** It ends after its last row and its foot, and the ground shows under it. A module whose own scroll is its content (the Monitor's day grid, the Builder's stage) takes the available height instead.
+- **Flat beside another panel.** A loose panel next to another is edged by `--color-border` and has no shadow. One that sits over another, as the open sidebar does over the module from 768 to 1023 px with the scrim under it, takes `--elevation-3`.
+
 ---
 
 ## Elevation
@@ -326,7 +338,7 @@ Elevation (shadow depth) communicates layering — what's on top of what.
 | `--radius-md` | 4px | Buttons, inputs, cards (6px until 2026-12-20) |
 | `--radius-lg` | 6px | Large cards, modals, drawers (8px until 2026-12-20) |
 | `--radius-xl` | 8px | Dialog boxes, floating panels (12px until 2026-12-20) |
-| `--radius-2xl` | 16px | A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24) |
+| `--radius-2xl` | 16px | A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24). Since 2026-12-21, every loose panel (Grid § Loose Panels) |
 | `--radius-full` | 9999px | Avatars, pill badges, circular buttons |
 
 ### Rules
@@ -335,6 +347,7 @@ Elevation (shadow depth) communicates layering — what's on top of what.
 - **Input fields:** `--radius-md`
 - **Cards:** `--radius-lg`
 - **Modals:** `--radius-xl` (top corners only on mobile bottom sheets)
+- **Loose panels:** `--radius-2xl`
 - **Avatars:** `--radius-full`
 - **Tags/badges:** `--radius-sm`
 
@@ -378,14 +391,22 @@ but this document and ADR-011 both reject Inter in favour of the system font sta
 | Token | Duration | Easing | Use |
 |-------|----------|--------|-----|
 | `--duration-fast` | 100ms | ease-out | Hover states, focus rings |
-| `--duration-normal` | 200ms | ease-in-out | Panel open/close, tab switches |
+| `--duration-normal` | 200ms | ease-in-out | Tab switches; the detail panel and the notification drawer opening and closing |
 | `--duration-slow` | 300ms | ease-in-out | Modal open/close, drawer slide |
 | `--duration-slower` | 500ms | ease-in-out | Page transitions, large element animations |
+| `--duration-panel` | 600ms | `--easing-panel` | A loose panel that travels its own width: the sidebar narrowing to the rail, the Builder's crossing panel |
+| `--duration-menu` | 520ms | `--easing-panel` | The principals panel, the account's rows, the phone's navigation |
+| `--duration-fold` | 280ms | `--easing-panel` | A sidebar section folding and unfolding |
+
+The last three durations and `--easing-panel`, `cubic-bezier(.6, 0, .2, 1)`, are **Decided** (Pablo, 2026-12-21) for Core's loose panels, at the values he judged in the prototypes: at 500ms the Builder's crossing panel read as abrupt, and the curve, which brakes for longer than it takes to start, is the one he approved there. Until that date panels opened and closed on `--duration-normal`; the detail panel and the notification drawer still do (`navigation-shell.md` § Interaction Specifications). The three are 0ms under reduced motion, as every duration is, and fall to `--duration-fast` in field mode, as `--duration-normal` and `--duration-slow` do. The tokens run in the sample `site-wf/shell/motion-tokens.html`.
 
 ### Motion Rules
 
 - **Respect `prefers-reduced-motion`.** When the user's OS is set to reduce motion, all transitions are instant (duration: 0ms). This is not optional — it's an accessibility requirement.
 - **No bouncing, no spring physics.** Motion is functional, not playful. Elements move to communicate state changes (panel opening, item added/removed, loading), not to entertain.
+- **Transforms, not wipes.** Things translate, rotate or change opacity, and a box changes size continuously. Nothing is revealed or hidden by a clip: a panel that crosses another pushes it along, and the only edges that cut anything are the window's and a panel's own. **Decided** (Pablo, 2026-12-21), with the two rules below.
+- **A panel is as tall as its content** (Grid § Loose Panels). When its content changes, its height follows continuously.
+- **A coloured strip never changes size abruptly.** The brand strip keeps its height when the sidebar narrows to the rail. A band of colour that has to change size does it continuously, on the clock of whatever moves it.
 - **Field mode: minimal motion.** In field mode, transitions are reduced to `--duration-fast` or eliminated. Volunteers are moving quickly — the UI should keep up.
 - **Loading indicators:** Subtle pulse or rotation, not complex animations. The sync icon rotates; skeleton loaders pulse. That's the extent of animated loading states.
 - **No entrance animations on page load.** Content appears immediately. Staggered entrance animations waste time and slow perceived performance — the opposite of what low-end devices need.

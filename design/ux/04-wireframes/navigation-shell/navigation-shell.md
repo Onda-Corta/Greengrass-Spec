@@ -175,11 +175,20 @@ User preference (persisted). Icon-only sidebar at 64px. Hovering an icon shows a
 
 ### Collapse/Expand Behavior
 
-- Toggle: Click the collapse button at the top of the sidebar (hamburger icon or «/» chevrons)
-- Preference persisted to local storage
-- Collapsed sidebar shows: section dividers (thin lines), icon per item, tooltip on hover
-- Active item: icon highlighted with primary color background circle
-- Hovering a collapsed section shows a flyout with the full section items
+**Decided** (Pablo, 2026-12-21) for the design system: iteration 24 of the navigation's motion prototype. The decisions are in the platform's plan, `Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`; the tokens and the rules of motion are in `foundations.md` § Motion, and the loose panels in `foundations.md` § Loose Panels.
+
+- **One piece that narrows.** The expanded sidebar and the rail are one loose panel at the two ends of one movement, from 272 to 64 px (`--sidebar-width`, `--sidebar-width-collapsed`). Every item's icon stays where it is and the labels fade. Nothing is swapped for something else.
+- **The rail shows every item.** One icon per item with section dividers: 15 module icons in Core's sidebar today. Each icon names itself in a tooltip on hover and on focus. On a short screen, such as the foldable at 543 px tall, the rail scrolls.
+- **The brand strip** is 71 px tall in both states. The organization's name and the round mark fade, and the logo slides to the centre of the rail.
+- **Toggle:** the collapse button sits in the sidebar's foot, beside the account button. The account's name is cut at about 18 characters to make room; the full name shows in the button's tooltip and as the first row when the account unfolds. On the rail the logo opens the principals panel.
+- **Active item:** icon highlighted with the primary colour's background.
+- **Sections fold** by each row rising to the first row's place and fading, while the section's box shortens.
+- **The principals panel** is a loose panel that enters from the inline-start edge of the screen and moves the sidebar and the module toward the inline end by its own width. With one principal the mark is drawn and is not a control.
+- **The account** has no panel. Its rows unfold out of the account button, inside the sidebar's foot, and the navigation above gives up that height.
+- **From 768 to 1023 px** the open sidebar goes over the module, with the scrim under it and `--elevation-3`.
+- **The state persists** per user: collapsed or expanded, and which sections are folded. Without JavaScript the collapse button and the section heads are forms, and the page comes back in the new state.
+
+*Until 2026-12-21 the toggle sat at the top of the sidebar, the preference was kept in local storage, and hovering a collapsed section opened a flyout with its items.*
 
 ---
 
@@ -460,33 +469,34 @@ Touch targets: 48px minimum height. Tab bar height: 56px + safe area inset botto
 
 ### Mobile "More" Menu
 
-Tapping "More" opens a bottom sheet with all remaining nav items:
+**Decided** (Pablo, 2026-12-21), with the desktop's collapse (§ Collapse/Expand Behavior). On a phone the module and the tab bar are loose panels on the ground, 8 px (`--panel-gap`) from the screen's edges. Tapping "More" («Más») brings the navigation in from the inline-start edge as a loose panel, on `--duration-menu`, and moves the module toward the inline end, leaving a strip of it in view. The tab bar stays where it is, with "More" marked as open. The navigation is the desktop's sidebar: the brand strip, the sections, and the account in the foot. The principals panel and the account's rows behave as on desktop. Tapping "More" again, the strip of the module or Escape puts the navigation away.
 
 ```
-                              ┌──────────────────────────────┐
-                              │  ─── (drag handle)           │
-                              │                              │
-                              │  FIELD                       │
-                              │  ◦ Canvassing                │
-                              │  ◦ Phone Banking             │
-                              │  ◦ Voter Registration        │
-                              │  ◦ Turfs                     │
-                              │                              │
-                              │  COMMUNICATIONS              │
-                              │  ◦ Email                     │
-                              │  ◦ SMS/WhatsApp              │
-                              │  ◦ Social Media              │
-                              │                              │
-                              │  EVENTS                      │
-                              │  ◦ Events                    │
-                              │  ◦ Check-in                  │
-                              │                              │
-                              │  ───────────────             │
-                              │  ⚙ Settings                  │
-                              │  ? Help                      │
-                              │  🌐 Language                  │
-                              └──────────────────────────────┘
+┌──────────────────────────────┐
+│ ┌──────────────────────┐ ┌───│
+│ │ ▓▓ Brand strip ▓▓▓▓▓ │ │ Mo│
+│ │                      │ │ du│
+│ │ FIELD              ▾ │ │ le│
+│ │ ◦ Canvassing         │ │   │
+│ │ ◦ Phone Banking      │ │   │
+│ │ ◦ Voter Registration │ │   │
+│ │                      │ │   │
+│ │ COMMUNICATIONS     ▾ │ │   │
+│ │ ◦ Email              │ │   │
+│ │ ◦ SMS/WhatsApp       │ │   │
+│ │                      │ │   │
+│ │ ──────────────────── │ │   │
+│ │ [PD] Account         │ │   │
+│ └──────────────────────┘ └───│
+│ ┌──────────────────────────┐ │
+│ │  ⌂    👥    💬    ⋯ More │ │
+│ └──────────────────────────┘ │
+└──────────────────────────────┘
 ```
+
+Without JavaScript, "More" and the account are links to their own pages, which list the same items; the pages stay as that route.
+
+*Until 2026-12-21 "More" opened a bottom sheet with the remaining items.*
 
 ### Mobile Hamburger Menu
 
@@ -932,10 +942,14 @@ Minimal navigation. Tenant-branded. Public-facing.
 ## Interaction Specifications
 
 ### Sidebar Collapse Animation
-- Duration: 200ms
-- Easing: ease-out
-- Items fade out, then sidebar width animates
-- Reduced motion: instant, no animation
+- **Decided** (Pablo, 2026-12-21); see § Collapse/Expand Behavior
+- Duration: `--duration-panel` (600ms)
+- Easing: `--easing-panel`
+- One movement: the sidebar's width, each row's width, the heads' heights and the foot follow one number from expanded to collapsed, so the panel's height follows by itself. The labels and the strip's name fade as the width narrows, and the logo translates. Nothing is clipped.
+- The module's panel widens in the same movement. Its content takes its end width at once and slides by a transform, so its far edge is cut by its own panel for the length of the movement (accepted on 2026-12-21 as the cheaper frame).
+- Sections fold on `--duration-fold`; the principals panel, the account's rows and the phone's navigation move on `--duration-menu`
+- Reduced motion: instant, no animation. Field mode: `--duration-fast`. Where the browser can't animate registered custom properties (`@property`: Safari before 16.4, Firefox before 128) the states change at once
+- *Was 200ms ease-out until 2026-12-21, the items fading out before the width animated*
 
 ### Detail Panel Slide
 - Duration: 200ms

@@ -141,6 +141,7 @@ Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ell
 | `--color-input-border` | Bordes de los campos de formulario | `#958B82` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1), luego `#8391a6`; desde el 2026-12-20 cálido, 3.06:1 o más sobre toda superficie |
 | `--color-disabled` | Fondos deshabilitados | `#EFECE6` (`--neutral-100`) | |
 | `--color-disabled-text` | Texto deshabilitado | `#91867B` (`--neutral-500`) | Los controles deshabilitados están exentos de WCAG 1.4.3 |
+| `--color-skeleton` | Esqueletos de carga (`.skel`) | `#EFECE6` (`--neutral-100`) | Nuevo el 2026-12-21. Hasta entonces `.skel` leía `--color-disabled`, que en modo oscuro es el color mismo de la superficie elevada, así que las barras desaparecían sobre una tarjeta o un panel. En oscuro, `#4A423B`: 1.58:1 sobre la superficie elevada, 1.76:1 sobre la superficie. Es una forma que guarda un lugar, no un control, así que no tiene meta de 3:1 |
 | **Sincronización y conectividad** | | | |
 | `--color-sync-connected` | En línea o sincronizado | `#16a34a` | Punto verde |
 | `--color-sync-stale` | Conectado pero desactualizado | `#d97706` | Ámbar |
@@ -292,6 +293,17 @@ Una escala modular con razón 1.25 (tercera mayor), anclada en el texto de cuerp
 | Panel de tres columnas | 4 + 4 + 4 | 4 + 4 (la tercera pasa de línea) | Apilado |
 | Página de ajustes | 3 (navegación) + 9 (contenido) | Completa (pestañas en vez de navegación) | Completa |
 
+### Paneles sueltos
+
+La barra lateral y el módulo de Core son *paneles sueltos*: cada uno es una superficie elevada con un borde fino y esquinas de `--radius-2xl`, apoyada sobre la superficie hundida, a la que llamamos *el suelo*. El suelo asoma `--panel-gap` entre un panel y el borde de la ventana, entre dos paneles y debajo del último. En un teléfono, el módulo y la barra de pestañas también son paneles sueltos. **Decidido** (Pablo, 2026-12-21) para el sistema de diseño; las decisiones están en el plan de la plataforma, `Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`. El componente del panel llega después de estos tokens.
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `--panel-gap` | 16px; 8px por debajo de 768px | El suelo alrededor de un panel suelto |
+
+- **Un panel suelto es tan alto como su contenido.** Termina después de su última fila y de su pie, y debajo asoma el suelo. Un módulo cuyo contenido es su propio desplazamiento (la cuadrícula del día del Monitor, el escenario del Builder) toma en cambio la altura disponible.
+- **Plano junto a otro panel suelto.** Un panel suelto al lado de otro se delimita con `--color-border` y no lleva sombra. El que queda encima de otro, como la barra lateral abierta sobre el módulo entre 768 y 1023 px, con el fondo de la superposición debajo, lleva `--elevation-3`.
+
 ---
 
 ## Elevación
@@ -326,7 +338,7 @@ La elevación (la profundidad de la sombra) comunica el apilamiento: qué está 
 | `--radius-md` | 4px | Botones, campos, tarjetas (6px hasta el 2026-12-20) |
 | `--radius-lg` | 6px | Tarjetas grandes, modales, paneles laterales (8px hasta el 2026-12-20) |
 | `--radius-xl` | 8px | Cuadros de diálogo, paneles flotantes (12px hasta el 2026-12-20) |
-| `--radius-2xl` | 16px | Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24) |
+| `--radius-2xl` | 16px | Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24). Desde el 2026-12-21, todo panel suelto (Cuadrícula § Paneles sueltos) |
 | `--radius-full` | 9999px | Avatares, distintivos en forma de píldora, botones circulares |
 
 ### Reglas
@@ -335,6 +347,7 @@ La elevación (la profundidad de la sombra) comunica el apilamiento: qué está 
 - **Campos de formulario:** `--radius-md`
 - **Tarjetas:** `--radius-lg`
 - **Modales:** `--radius-xl` (solo las esquinas superiores en las hojas inferiores de móvil)
+- **Paneles sueltos:** `--radius-2xl`
 - **Avatares:** `--radius-full`
 - **Etiquetas y distintivos:** `--radius-sm`
 
@@ -377,14 +390,22 @@ La elevación (la profundidad de la sombra) comunica el apilamiento: qué está 
 | Token | Duración | Curva de aceleración | Uso |
 |-------|----------|--------|-----|
 | `--duration-fast` | 100ms | ease-out | Estados al pasar el cursor, anillos de foco |
-| `--duration-normal` | 200ms | ease-in-out | Apertura y cierre de paneles, cambio de pestañas |
+| `--duration-normal` | 200ms | ease-in-out | Cambio de pestañas; apertura y cierre del panel de detalle y de la bandeja de notificaciones |
 | `--duration-slow` | 300ms | ease-in-out | Apertura y cierre de modales, deslizamiento del panel lateral |
 | `--duration-slower` | 500ms | ease-in-out | Transiciones de página, animaciones de elementos grandes |
+| `--duration-panel` | 600ms | `--easing-panel` | Un panel suelto que recorre su propio ancho: la barra lateral al plegarse, el panel del cruce del Builder |
+| `--duration-menu` | 520ms | `--easing-panel` | El panel de titulares, las filas de la cuenta, la navegación del teléfono |
+| `--duration-fold` | 280ms | `--easing-panel` | Una sección de la barra lateral al plegarse y desplegarse |
+
+Las tres últimas duraciones y `--easing-panel`, `cubic-bezier(.6, 0, .2, 1)`, están **Decididas** (Pablo, 2026-12-21) para los paneles sueltos de Core, con los valores que él juzgó en los prototipos: a 500ms el panel del cruce del Builder se sentía brusco, y la curva, que frena durante más tiempo del que tarda en arrancar, es la que aprobó allí. Hasta esa fecha los paneles se abrían y se cerraban con `--duration-normal`; el panel de detalle y la bandeja de notificaciones lo siguen haciendo (`navigation-shell.md` § Interaction Specifications). Las tres valen 0ms con movimiento reducido, como toda duración, y bajan a `--duration-fast` en el modo de campo, como `--duration-normal` y `--duration-slow`. Los tokens corren en la muestra `site-wf/shell/motion-tokens.html`.
 
 ### Reglas de movimiento
 
 - **Respeta `prefers-reduced-motion`.** Cuando el sistema operativo está configurado para reducir el movimiento, todas las transiciones son instantáneas (duration: 0ms). No es opcional: es un requisito de accesibilidad.
 - **Nada de rebotes ni física de resorte.** El movimiento es funcional, no lúdico. Los elementos se mueven para comunicar cambios de estado (un panel que se abre, un elemento que se añade o se quita, una carga), no para entretener.
+- **Transformaciones, no barridos.** Las cosas se trasladan, giran o cambian de opacidad, y una caja cambia de tamaño de forma continua. Nada se revela ni se oculta con un recorte: un panel suelto que cruza a otro lo empuja, y los únicos bordes que cortan algo son los de la ventana y los del propio panel suelto. **Decidido** (Pablo, 2026-12-21), junto con las dos reglas que siguen.
+- **Un panel suelto es tan alto como su contenido** (Cuadrícula § Paneles sueltos). Cuando su contenido cambia, su altura lo sigue de forma continua.
+- **Una franja de color nunca cambia de tamaño de golpe.** La franja de marca conserva su altura cuando la barra lateral se pliega. Una banda de color que tiene que cambiar de tamaño lo hace de forma continua, al ritmo de lo que la mueve.
 - **Modo de campo: movimiento mínimo.** En el modo de campo, las transiciones bajan a `--duration-fast` o se eliminan. En campo se trabaja rápido y la interfaz tiene que seguirle el paso.
 - **Indicadores de carga:** un pulso o una rotación sutil, no animaciones complejas. El icono de sincronización gira; los esqueletos de carga laten. Hasta ahí llegan los estados de carga animados.
 - **Nada de animaciones de entrada al cargar la página.** El contenido aparece de inmediato. Las entradas escalonadas pierden tiempo y empeoran el rendimiento percibido, justo lo contrario de lo que necesitan los dispositivos de gama baja.
