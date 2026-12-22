@@ -111,6 +111,10 @@
   --color-input-border: #958B82;
   --color-disabled: var(--neutral-100);
   --color-disabled-text: var(--neutral-500);
+  /* Loading placeholders (.skel in wf.css). They read --color-disabled until 2026-12-21,
+     which in dark mode is the raised surface's own colour, so the bars vanished on a
+     card or a panel. Light keeps that value (1.18:1 on surface); dark is below. */
+  --color-skeleton: var(--neutral-100);
 
   --color-sync-connected: #16a34a;
   --color-sync-stale: #d97706;
@@ -169,6 +173,9 @@
   --grid-gap-mobile: var(--space-4);
   --header-height: 56px;   /* CHOICE: not specified */
   --tab-bar-height: 56px;  /* navigation-shell.md § Bottom Tab Bar Anatomy */
+  /* The ground showing around a loose panel: from the window's edge, between two panels,
+     and under the last one. 8 px under 768 px (the query below). Pablo, 2026-12-21. */
+  --panel-gap: var(--space-4);
 
   /* ---------- Elevation ---------- */
   --elevation-0: none;
@@ -210,6 +217,14 @@
   --easing-normal: ease-in-out;
   --easing-slow: ease-in-out;
   --easing-slower: ease-in-out;
+  /* Loose panels (Pablo, 2026-12-21; Onda-Corta/Greengrass docs/plans/core-panels-v1.md,
+     decision 5). Things move by transforms, never by a clip; these are their clock. */
+  --duration-panel: 600ms;  /* a panel that travels its own width: the sidebar narrowing, the
+                               Builder's crossing panel. 500 ms read as abrupt there */
+  --duration-menu: 520ms;   /* the principals panel, the account's rows, the phone's navigation */
+  --duration-fold: 280ms;   /* a section's rows rising to the first row's place */
+  --easing-panel: cubic-bezier(.6, 0, .2, 1); /* brakes longer than it starts; approved on
+                               the Builder's crossing panel */
 
   /* ---------- Z-index ---------- */
   --z-base: 0;
@@ -238,7 +253,13 @@
   :root {
     --duration-fast: 0ms; --duration-normal: 0ms;
     --duration-slow: 0ms; --duration-slower: 0ms;
+    --duration-panel: 0ms; --duration-menu: 0ms; --duration-fold: 0ms;
   }
+}
+
+/* A phone's loose panels sit closer to the edge (the shell's breakpoint). */
+@media (max-width: 767.98px) {
+  :root { --panel-gap: var(--space-2); }
 }
 
 /* A client's colours come from its skin (theming-strategy.md § Theme Token Override): a
@@ -263,6 +284,10 @@
   --color-input-border: #776D65;
   --color-disabled: var(--neutral-800);
   --color-disabled-text: var(--neutral-500);
+  /* Placeholders must show on the raised surface: neutral-700 gives 1.29:1, so this is
+     its hue lifted toward neutral-600: 1.58 / 1.76 / 1.90:1 on raised / surface / sunken.
+     A shape that holds a place, not a control: no 3:1 target. */
+  --color-skeleton: #4A423B;
   /* The Demo skin's dark values. on-primary is Negro Eco, the one place Core uses it
      (decision 5b, Open: its use stays as it is). */
   --color-primary: #E5766E;
@@ -304,4 +329,7 @@
 :root[data-context="field-mode"] {
   --duration-normal: var(--duration-fast);
   --duration-slow: var(--duration-fast);
+  --duration-panel: var(--duration-fast);
+  --duration-menu: var(--duration-fast);
+  --duration-fold: var(--duration-fast);
 }

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loose panels: the motion tokens and the gap · GreenGrass wireframes</title>
+<script>
+// ?solo=<id> shows one specimen and nothing else (the gap frames below load this page that way);
+// ?modo=dark draws it in dark mode.
+(function () { var q = new URLSearchParams(location.search), d = document.documentElement;
+  if (q.get('modo') === 'dark') d.setAttribute('data-color-mode', 'dark');
+  if (q.get('solo')) d.setAttribute('data-solo', q.get('solo')); })();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+ body { background: var(--color-surface); color: var(--color-text); }
+ .doc { max-width: 72rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+ .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); font-family: var(--font-display); letter-spacing: -0.02em; }
+ .doc > p, .doc li { max-width: 75ch; }
+ .doc code { font-family: var(--font-mono); font-size: var(--text-xs); }
+ .spec { display: flex; flex-direction: column; gap: var(--space-2); }
+ .spec > .label { font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 75ch; }
+ .spec > .label b { color: var(--color-text); font-weight: var(--font-semibold); }
+ .tools { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+ .readout { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-secondary); }
+
+ /* The ground and its loose panels. Sample markup only: Layout/Panel is phase 3's. */
+ .ground { position: relative; background: var(--color-surface-sunken); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--panel-gap); overflow: hidden; }
+ .lp { background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+ .lp > .t { font-size: var(--text-sm); font-weight: var(--font-semibold); }
+ .ghost { position: absolute; border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-2xl); }
+
+ /* 1 · A panel that travels its own width, plus the gap, on --duration-panel. */
+ #panel .ground { height: 11rem; }
+ #panel .lp { position: absolute; inset-block: var(--panel-gap); inset-inline-start: var(--panel-gap); width: calc((100% - 3 * var(--panel-gap)) / 3); }
+ #panel .ghost { inset-block: var(--panel-gap); inset-inline-start: var(--panel-gap); width: calc((100% - 3 * var(--panel-gap)) / 3); }
+ #panel .lp { transition: transform var(--duration-panel) var(--easing-panel); }
+ #panel[data-on] .lp { transform: translateX(calc(var(--ix, 1) * (100% + var(--panel-gap)))); }
+
+ /* 2 · A menu panel that enters from the inline-start edge and moves its neighbours, on --duration-menu. */
+ #menu .ground { height: 13rem; }
+ #menu .row3 { position: absolute; inset: var(--panel-gap); display: flex; gap: var(--panel-gap); }
+ #menu .menu-p { position: absolute; inset-block: var(--panel-gap); inset-inline-start: var(--panel-gap); width: 12rem; z-index: 1;
+   transform: translateX(calc(var(--ix, 1) * (-100% - var(--panel-gap)))); transition: transform var(--duration-menu) var(--easing-panel); }
+ #menu .row3 > .lp:first-child { width: 10rem; flex: none; }
+ #menu .row3 > .lp:last-child { flex: 1; }
+ #menu .row3 { transition: transform var(--duration-menu) var(--easing-panel); }
+ #menu[data-on] .menu-p { transform: none; }
+ #menu[data-on] .row3 { transform: translateX(calc(var(--ix, 1) * (12rem + var(--panel-gap)))); }
+
+ /* 3 · A section's rows rising to the first row's place and fading, on --duration-fold.
+    The box changes height continuously; nothing is clipped. */
+ #fold .lp { width: 18rem; }
+ .sec-h { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-xs); font-weight: var(--font-semibold); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; min-height: 2rem; }
+ .sec-h .chev { display: inline-flex; transition: transform var(--duration-fold) var(--easing-panel); }
+ .rows { --rh: 2.25rem; height: calc(4 * var(--rh)); transition: height var(--duration-fold) var(--easing-panel); }
+ .rows > div { height: var(--rh); display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm);
+   transition: transform var(--duration-fold) var(--easing-panel), opacity var(--duration-fold) var(--easing-panel); }
+ #fold[data-on] .rows { height: 0; }
+ #fold[data-on] .rows > div { opacity: 0; transform: translateY(calc(-1 * var(--i) * var(--rh))); }
+ #fold[data-on] .sec-h .chev { transform: rotate(-90deg); }
+ :root[dir="rtl"] #fold[data-on] .sec-h .chev { transform: rotate(90deg); }
+
+ /* 4 · The gap: the same specimen in a frame over 768 px and one under it. */
+ #gap .ground { display: flex; gap: var(--panel-gap); min-height: 9rem; }
+ #gap .lp.side { flex: 1; } #gap .lp.main { flex: 2; }
+ .frames { display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: flex-start; }
+ .frames figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+ .frames figcaption { font-size: var(--text-xs); color: var(--color-text-secondary); }
+ iframe { max-width: 100%; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); }
+
+ /* 5 · The skeleton colour on a raised panel. */
+ #skel .lp { max-width: 24rem; }
+
+ :root[dir="rtl"] { --ix: -1; }
+ /* One specimen alone, edge to edge. */
+ :root[data-solo] .doc { padding: 0; max-width: none; gap: 0; }
+ :root[data-solo] .doc > :not(.spec), :root[data-solo] .spec > .label, :root[data-solo] .spec > .frames { display: none; }
+ :root[data-solo] .spec { display: none; }
+ :root[data-solo="gap"] #gap { display: flex; }
+ :root[data-solo] .ground { border: 0; border-radius: 0; min-height: 100vh; }
+ :root[data-solo] .gap-value { display: block; }
+ .gap-value { display: none; position: absolute; inset-block-end: var(--space-2); inset-inline-end: var(--space-3); }
+</style>
+</head>
+<body>
+<main class="doc">
+<h1>Loose panels: the motion tokens and the gap</h1>
+<p class="muted">Five tokens in <a href="../assets/tokens.css">assets/tokens.css</a>, decided by Pablo on 2026-12-21 for Core’s loose panels (the platform’s plan <code>docs/plans/core-panels-v1.md</code> in <code>Onda-Corta/Greengrass</code>, decision 5), and the rules they serve in <code>design/ux/03-design-system/foundations.md</code> § Motion: things move by transforms and never by a clip, a panel is as tall as its content, and nothing bounces. Each specimen below runs on its token alone. With reduced motion set in the system, every duration is 0 and «Replay» changes each state at once; in field mode they fall to <code>--duration-fast</code>. The panels here are sample markup: the <code>Layout/Panel</code> component and the full <code>motion.html</code>, where each number can be dragged and frozen, come next. Add <code>?modo=dark</code> for dark mode.</p>
+<div class="tools"><button class="btn btn-primary" type="button" id="replay">Replay</button><span class="readout" id="readout"></span></div>
+
+<section class="spec" id="panel">
+ <span class="label"><b><code>--duration-panel</code> 600 ms on <code>--easing-panel</code> <code>cubic-bezier(.6, 0, .2, 1)</code>.</b> A panel that travels its own width, plus the gap: the sidebar narrowing, the Builder’s crossing panel. At 500 ms the crossing read as abrupt. The curve brakes for longer than it takes to start.</span>
+ <div class="ground"><div class="ghost" aria-hidden="true"></div>
+  <div class="lp"><span class="t">Piezas del encargo</span><span class="skel skel-line" style="width:80%"></span><span class="skel skel-line" style="width:60%"></span><span class="skel skel-line" style="width:70%"></span></div>
+ </div>
+</section>
+
+<section class="spec" id="menu">
+ <span class="label"><b><code>--duration-menu</code> 520 ms.</b> The principals panel enters from the inline-start edge and moves the sidebar and the module by its width; the account’s rows and the phone’s navigation run on the same clock.</span>
+ <div class="ground">
+  <div class="lp menu-p"><span class="t">Principales</span><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:55%"></span><span class="skel skel-line" style="width:65%"></span></div>
+  <div class="row3">
+   <div class="lp"><span class="t">Navegación</span><span class="skel skel-line" style="width:80%"></span><span class="skel skel-line" style="width:65%"></span><span class="skel skel-line" style="width:75%"></span></div>
+   <div class="lp"><span class="t">Módulo</span><span class="skel skel-line" style="width:45%"></span><span class="skel skel-line" style="width:85%"></span><span class="skel skel-line" style="width:70%"></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="spec" id="fold">
+ <span class="label"><b><code>--duration-fold</code> 280 ms.</b> A section folds: each row rises to the first row’s place and fades, the section’s box shortens continuously, and the chevron turns. Nothing is revealed or hidden by a clip.</span>
+ <div class="ground">
+  <div class="lp">
+   <div class="sec-h"><span>Estrategia</span><span class="chev" data-ic-chev></span></div>
+   <div class="rows">
+    <div style="--i:0">Identidad visual</div><div style="--i:1">Voz y tono</div><div style="--i:2">Estrategia de contenido</div><div style="--i:3">Calendario</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="spec" id="gap">
+ <span class="label"><b><code>--panel-gap</code> 16 px, 8 px under 768 px.</b> The ground showing around a loose panel: from the window’s edge, between two panels and under the last one. The panels’ corners are <code>--radius-2xl</code>. The two frames below load this specimen, 820 and 390 px wide, and print the gap each one reads.</span>
+ <div class="ground">
+  <div class="lp side"><span class="t">Barra lateral</span><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:55%"></span></div>
+  <div class="lp main"><span class="t">Módulo</span><span class="skel skel-line" style="width:45%"></span><span class="skel skel-line" style="width:85%"></span></div>
+  <span class="readout gap-value" id="gap-value"></span>
+ </div>
+ <div class="frames">
+  <figure><iframe data-src="?solo=gap" width="820" height="200" title="The gap over 768 px"></iframe><figcaption>820 px wide</figcaption></figure>
+  <figure><iframe data-src="?solo=gap" width="390" height="200" title="The gap under 768 px"></iframe><figcaption>390 px wide</figcaption></figure>
+ </div>
+</section>
+
+<section class="spec" id="skel">
+ <span class="label"><b><code>--color-skeleton</code>.</b> Loading placeholders on a raised panel. They read <code>--color-disabled</code> until 2026-12-21, which in dark mode is the panel’s own colour, so they vanished there. Light is unchanged (1.18:1 on the surface); dark is <code>#4A423B</code>, 1.58:1 on the raised surface.</span>
+ <div class="ground"><div class="lp" aria-busy="true"><span class="skel skel-line" style="width:55%;height:var(--space-4)"></span><span class="skel skel-line" style="width:85%"></span><span class="skel skel-line" style="width:65%"></span></div></div>
+</section>
+</main>
+<script src="../assets/icons.js"></script>
+<script>
+(function () {
+  var d = document.documentElement, solo = d.hasAttribute('data-solo');
+  document.querySelectorAll('[data-ic-chev]').forEach(function (el) { el.innerHTML = window.ic('chevron-down', 'sm'); });
+  // Frames point at this page; set their address only when this page isn't one of them, or they nest.
+  if (!solo) document.querySelectorAll('iframe[data-src]').forEach(function (f) {
+    var m = d.getAttribute('data-color-mode') === 'dark' ? '&modo=dark' : '';
+    f.addEventListener('load', function () { var w = f.contentDocument.documentElement;
+      f.nextElementSibling.textContent = w.clientWidth + ' px wide: --panel-gap ' + getComputedStyle(w).getPropertyValue('--panel-gap').trim(); });
+    f.src = f.getAttribute('data-src') + m; });
+  var cs = getComputedStyle(d), v = function (n) { return cs.getPropertyValue(n).trim(); };
+  var gv = document.getElementById('gap-value'); if (gv) gv.textContent = '--panel-gap: ' + v('--panel-gap');
+  document.getElementById('readout').textContent = ['--duration-panel', '--duration-menu', '--duration-fold'].map(function (n) { return n + ' ' + v(n); }).join(' · ') + ' · --easing-panel ' + v('--easing-panel');
+  var specs = ['panel', 'menu', 'fold'].map(function (id) { return document.getElementById(id); });
+  // Replay: back to the start at once, then run every specimen on its own token.
+  function replay() {
+    specs.forEach(function (s) { s.removeAttribute('data-on'); s.querySelectorAll('*').forEach(function (e) { e.style.transition = 'none'; }); });
+    void d.offsetWidth;
+    specs.forEach(function (s) { s.querySelectorAll('*').forEach(function (e) { e.style.transition = ''; }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { specs.forEach(function (s) { s.setAttribute('data-on', ''); }); }); });
+  }
+  document.getElementById('replay').addEventListener('click', replay);
+  // Each specimen also toggles on its own when clicked.
+  specs.forEach(function (s) { s.querySelector('.ground').addEventListener('click', function () { s.toggleAttribute('data-on'); }); });
+})();
+</script>
+</body>
+</html>

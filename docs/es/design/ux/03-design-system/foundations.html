@@ -480,6 +480,12 @@ color: var(--color-primary);
 <td>Los controles deshabilitados están exentos de WCAG 1.4.3</td>
 </tr>
 <tr>
+<td><code>--color-skeleton</code></td>
+<td>Esqueletos de carga (<code>.skel</code>)</td>
+<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
+<td>Nuevo el 2026-12-21. Hasta entonces <code>.skel</code> leía <code>--color-disabled</code>, que en modo oscuro es el color mismo de la superficie elevada, así que las barras desaparecían sobre una tarjeta o un panel. En oscuro, <code>#4A423B</code>: 1.58:1 sobre la superficie elevada, 1.76:1 sobre la superficie. Es una forma que guarda un lugar, no un control, así que no tiene meta de 3:1</td>
+</tr>
+<tr>
 <td><strong>Sincronización y conectividad</strong></td>
 <td></td>
 <td></td>
@@ -784,6 +790,28 @@ color: var(--color-primary);
 </tr>
 </tbody>
 </table>
+<h3 id="paneles-sueltos" tabindex="-1"><a class="heading-anchor" href="#paneles-sueltos" aria-hidden="true">#</a> Paneles sueltos</h3>
+<p>La barra lateral y el módulo de Core son <em>paneles sueltos</em>: cada uno es una superficie elevada con un borde fino y esquinas de <code>--radius-2xl</code>, apoyada sobre la superficie hundida, a la que llamamos <em>el suelo</em>. El suelo asoma <code>--panel-gap</code> entre un panel y el borde de la ventana, entre dos paneles y debajo del último. En un teléfono, el módulo y la barra de pestañas también son paneles sueltos. <strong>Decidido</strong> (Pablo, 2026-12-21) para el sistema de diseño; las decisiones están en el plan de la plataforma, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>. El componente del panel llega después de estos tokens.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Valor</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--panel-gap</code></td>
+<td>16px; 8px por debajo de 768px</td>
+<td>El suelo alrededor de un panel suelto</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Un panel suelto es tan alto como su contenido.</strong> Termina después de su última fila y de su pie, y debajo asoma el suelo. Un módulo cuyo contenido es su propio desplazamiento (la cuadrícula del día del Monitor, el escenario del Builder) toma en cambio la altura disponible.</li>
+<li><strong>Plano junto a otro panel suelto.</strong> Un panel suelto al lado de otro se delimita con <code>--color-border</code> y no lleva sombra. El que queda encima de otro, como la barra lateral abierta sobre el módulo entre 768 y 1023 px, con el fondo de la superposición debajo, lleva <code>--elevation-3</code>.</li>
+</ul>
 <hr>
 <h2 id="elevación" tabindex="-1"><a class="heading-anchor" href="#elevación" aria-hidden="true">#</a> Elevación</h2>
 <p>La elevación (la profundidad de la sombra) comunica el apilamiento: qué está encima de qué.</p>
@@ -871,7 +899,7 @@ color: var(--color-primary);
 <tr>
 <td><code>--radius-2xl</code></td>
 <td>16px</td>
-<td>Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24)</td>
+<td>Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24). Desde el 2026-12-21, todo panel suelto (Cuadrícula § Paneles sueltos)</td>
 </tr>
 <tr>
 <td><code>--radius-full</code></td>
@@ -886,6 +914,7 @@ color: var(--color-primary);
 <li><strong>Campos de formulario:</strong> <code>--radius-md</code></li>
 <li><strong>Tarjetas:</strong> <code>--radius-lg</code></li>
 <li><strong>Modales:</strong> <code>--radius-xl</code> (solo las esquinas superiores en las hojas inferiores de móvil)</li>
+<li><strong>Paneles sueltos:</strong> <code>--radius-2xl</code></li>
 <li><strong>Avatares:</strong> <code>--radius-full</code></li>
 <li><strong>Etiquetas y distintivos:</strong> <code>--radius-sm</code></li>
 </ul>
@@ -970,7 +999,7 @@ color: var(--color-primary);
 <td><code>--duration-normal</code></td>
 <td>200ms</td>
 <td>ease-in-out</td>
-<td>Apertura y cierre de paneles, cambio de pestañas</td>
+<td>Cambio de pestañas; apertura y cierre del panel de detalle y de la bandeja de notificaciones</td>
 </tr>
 <tr>
 <td><code>--duration-slow</code></td>
@@ -984,12 +1013,34 @@ color: var(--color-primary);
 <td>ease-in-out</td>
 <td>Transiciones de página, animaciones de elementos grandes</td>
 </tr>
+<tr>
+<td><code>--duration-panel</code></td>
+<td>600ms</td>
+<td><code>--easing-panel</code></td>
+<td>Un panel suelto que recorre su propio ancho: la barra lateral al plegarse, el panel del cruce del Builder</td>
+</tr>
+<tr>
+<td><code>--duration-menu</code></td>
+<td>520ms</td>
+<td><code>--easing-panel</code></td>
+<td>El panel de titulares, las filas de la cuenta, la navegación del teléfono</td>
+</tr>
+<tr>
+<td><code>--duration-fold</code></td>
+<td>280ms</td>
+<td><code>--easing-panel</code></td>
+<td>Una sección de la barra lateral al plegarse y desplegarse</td>
+</tr>
 </tbody>
 </table>
+<p>Las tres últimas duraciones y <code>--easing-panel</code>, <code>cubic-bezier(.6, 0, .2, 1)</code>, están <strong>Decididas</strong> (Pablo, 2026-12-21) para los paneles sueltos de Core, con los valores que él juzgó en los prototipos: a 500ms el panel del cruce del Builder se sentía brusco, y la curva, que frena durante más tiempo del que tarda en arrancar, es la que aprobó allí. Hasta esa fecha los paneles se abrían y se cerraban con <code>--duration-normal</code>; el panel de detalle y la bandeja de notificaciones lo siguen haciendo (<code>navigation-shell.md</code> § Interaction Specifications). Las tres valen 0ms con movimiento reducido, como toda duración, y bajan a <code>--duration-fast</code> en el modo de campo, como <code>--duration-normal</code> y <code>--duration-slow</code>. Los tokens corren en la muestra <code>site-wf/shell/motion-tokens.html</code>.</p>
 <h3 id="reglas-de-movimiento" tabindex="-1"><a class="heading-anchor" href="#reglas-de-movimiento" aria-hidden="true">#</a> Reglas de movimiento</h3>
 <ul>
 <li><strong>Respeta <code>prefers-reduced-motion</code>.</strong> Cuando el sistema operativo está configurado para reducir el movimiento, todas las transiciones son instantáneas (duration: 0ms). No es opcional: es un requisito de accesibilidad.</li>
 <li><strong>Nada de rebotes ni física de resorte.</strong> El movimiento es funcional, no lúdico. Los elementos se mueven para comunicar cambios de estado (un panel que se abre, un elemento que se añade o se quita, una carga), no para entretener.</li>
+<li><strong>Transformaciones, no barridos.</strong> Las cosas se trasladan, giran o cambian de opacidad, y una caja cambia de tamaño de forma continua. Nada se revela ni se oculta con un recorte: un panel suelto que cruza a otro lo empuja, y los únicos bordes que cortan algo son los de la ventana y los del propio panel suelto. <strong>Decidido</strong> (Pablo, 2026-12-21), junto con las dos reglas que siguen.</li>
+<li><strong>Un panel suelto es tan alto como su contenido</strong> (Cuadrícula § Paneles sueltos). Cuando su contenido cambia, su altura lo sigue de forma continua.</li>
+<li><strong>Una franja de color nunca cambia de tamaño de golpe.</strong> La franja de marca conserva su altura cuando la barra lateral se pliega. Una banda de color que tiene que cambiar de tamaño lo hace de forma continua, al ritmo de lo que la mueve.</li>
 <li><strong>Modo de campo: movimiento mínimo.</strong> En el modo de campo, las transiciones bajan a <code>--duration-fast</code> o se eliminan. En campo se trabaja rápido y la interfaz tiene que seguirle el paso.</li>
 <li><strong>Indicadores de carga:</strong> un pulso o una rotación sutil, no animaciones complejas. El icono de sincronización gira; los esqueletos de carga laten. Hasta ahí llegan los estados de carga animados.</li>
 <li><strong>Nada de animaciones de entrada al cargar la página.</strong> El contenido aparece de inmediato. Las entradas escalonadas pierden tiempo y empeoran el rendimiento percibido, justo lo contrario de lo que necesitan los dispositivos de gama baja.</li>
@@ -1093,7 +1144,7 @@ color: var(--color-primary);
 
     </article>
   </main>
-  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#propósito"># Propósito</a></li><li class="toc-2"><a href="#tokens-de-diseño"># Tokens de diseño</a></li><li class="toc-3"><a href="#añadir-un-token"># Añadir un token</a></li><li class="toc-2"><a href="#espaciado"># Espaciado</a></li><li class="toc-3"><a href="#escala"># Escala</a></li><li class="toc-3"><a href="#pautas-de-uso"># Pautas de uso</a></li><li class="toc-3"><a href="#áreas-táctiles"># Áreas táctiles</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#arquitectura-de-color"># Arquitectura de color</a></li><li class="toc-3"><a href="#neutros-cálidos"># Neutros cálidos</a></li><li class="toc-3"><a href="#tokens-de-color-semánticos"># Tokens de color semánticos</a></li><li class="toc-3"><a href="#accesibilidad-del-color"># Accesibilidad del color</a></li><li class="toc-3"><a href="#modo-de-alto-contraste"># Modo de alto contraste</a></li><li class="toc-2"><a href="#tipografía"># Tipografía</a></li><li class="toc-3"><a href="#pila-de-fuentes"># Pila de fuentes</a></li><li class="toc-3"><a href="#escala-tipográfica"># Escala tipográfica</a></li><li class="toc-3"><a href="#pesos-tipográficos"># Pesos tipográficos</a></li><li class="toc-3"><a href="#reglas-de-tipografía"># Reglas de tipografía</a></li><li class="toc-2"><a href="#cuadrícula"># Cuadrícula</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-de-escritorio"># Cuadrícula de maquetación de escritorio</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-móvil"># Cuadrícula de maquetación móvil</a></li><li class="toc-3"><a href="#cuadrícula-de-tableta"># Cuadrícula de tableta</a></li><li class="toc-3"><a href="#patrones-de-disposición-comunes"># Patrones de disposición comunes</a></li><li class="toc-2"><a href="#elevación"># Elevación</a></li><li class="toc-3"><a href="#reglas"># Reglas</a></li><li class="toc-2"><a href="#bordes-y-radio"># Bordes y radio</a></li><li class="toc-3"><a href="#reglas-1"># Reglas</a></li><li class="toc-2"><a href="#iconografía"># Iconografía</a></li><li class="toc-3"><a href="#sistema-de-iconos"># Sistema de iconos</a></li><li class="toc-3"><a href="#tamaños-de-icono"># Tamaños de icono</a></li><li class="toc-3"><a href="#reglas-de-los-iconos"># Reglas de los iconos</a></li><li class="toc-2"><a href="#movimiento"># Movimiento</a></li><li class="toc-3"><a href="#transiciones-predeterminadas"># Transiciones predeterminadas</a></li><li class="toc-3"><a href="#reglas-de-movimiento"># Reglas de movimiento</a></li><li class="toc-2"><a href="#escala-de-z-index"># Escala de z-index</a></li><li class="toc-2"><a href="#densidad"># Densidad</a></li><li class="toc-2"><a href="#preguntas-abiertas"># Preguntas abiertas</a></li></ul></nav></div>
+  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#propósito"># Propósito</a></li><li class="toc-2"><a href="#tokens-de-diseño"># Tokens de diseño</a></li><li class="toc-3"><a href="#añadir-un-token"># Añadir un token</a></li><li class="toc-2"><a href="#espaciado"># Espaciado</a></li><li class="toc-3"><a href="#escala"># Escala</a></li><li class="toc-3"><a href="#pautas-de-uso"># Pautas de uso</a></li><li class="toc-3"><a href="#áreas-táctiles"># Áreas táctiles</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#arquitectura-de-color"># Arquitectura de color</a></li><li class="toc-3"><a href="#neutros-cálidos"># Neutros cálidos</a></li><li class="toc-3"><a href="#tokens-de-color-semánticos"># Tokens de color semánticos</a></li><li class="toc-3"><a href="#accesibilidad-del-color"># Accesibilidad del color</a></li><li class="toc-3"><a href="#modo-de-alto-contraste"># Modo de alto contraste</a></li><li class="toc-2"><a href="#tipografía"># Tipografía</a></li><li class="toc-3"><a href="#pila-de-fuentes"># Pila de fuentes</a></li><li class="toc-3"><a href="#escala-tipográfica"># Escala tipográfica</a></li><li class="toc-3"><a href="#pesos-tipográficos"># Pesos tipográficos</a></li><li class="toc-3"><a href="#reglas-de-tipografía"># Reglas de tipografía</a></li><li class="toc-2"><a href="#cuadrícula"># Cuadrícula</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-de-escritorio"># Cuadrícula de maquetación de escritorio</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-móvil"># Cuadrícula de maquetación móvil</a></li><li class="toc-3"><a href="#cuadrícula-de-tableta"># Cuadrícula de tableta</a></li><li class="toc-3"><a href="#patrones-de-disposición-comunes"># Patrones de disposición comunes</a></li><li class="toc-3"><a href="#paneles-sueltos"># Paneles sueltos</a></li><li class="toc-2"><a href="#elevación"># Elevación</a></li><li class="toc-3"><a href="#reglas"># Reglas</a></li><li class="toc-2"><a href="#bordes-y-radio"># Bordes y radio</a></li><li class="toc-3"><a href="#reglas-1"># Reglas</a></li><li class="toc-2"><a href="#iconografía"># Iconografía</a></li><li class="toc-3"><a href="#sistema-de-iconos"># Sistema de iconos</a></li><li class="toc-3"><a href="#tamaños-de-icono"># Tamaños de icono</a></li><li class="toc-3"><a href="#reglas-de-los-iconos"># Reglas de los iconos</a></li><li class="toc-2"><a href="#movimiento"># Movimiento</a></li><li class="toc-3"><a href="#transiciones-predeterminadas"># Transiciones predeterminadas</a></li><li class="toc-3"><a href="#reglas-de-movimiento"># Reglas de movimiento</a></li><li class="toc-2"><a href="#escala-de-z-index"># Escala de z-index</a></li><li class="toc-2"><a href="#densidad"># Densidad</a></li><li class="toc-2"><a href="#preguntas-abiertas"># Preguntas abiertas</a></li></ul></nav></div>
 </div>
 <script src="../../../../assets/search.js" defer></script>
 <script src="../../../../assets/app.js" defer></script>

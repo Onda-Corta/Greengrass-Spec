@@ -482,6 +482,12 @@ color: var(--color-primary);
 <td>Disabled controls are exempt from WCAG 1.4.3</td>
 </tr>
 <tr>
+<td><code>--color-skeleton</code></td>
+<td>Loading placeholders (<code>.skel</code>)</td>
+<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
+<td>New 2026-12-21. Until then <code>.skel</code> read <code>--color-disabled</code>, which in dark mode is the raised surface's own colour, so the bars vanished on a card or a panel. Dark <code>#4A423B</code>: 1.58:1 on the raised surface, 1.76:1 on the surface. A shape that holds a place, not a control, so no 3:1 target</td>
+</tr>
+<tr>
 <td><strong>Sync/Connectivity</strong></td>
 <td></td>
 <td></td>
@@ -786,6 +792,28 @@ color: var(--color-primary);
 </tr>
 </tbody>
 </table>
+<h3 id="loose-panels" tabindex="-1"><a class="heading-anchor" href="#loose-panels" aria-hidden="true">#</a> Loose Panels</h3>
+<p>Core's sidebar and module are <em>loose panels</em>: each is a raised surface with a hairline edge and <code>--radius-2xl</code> corners, standing on the sunken surface, which is called the <em>ground</em>. The ground shows for <code>--panel-gap</code> between a panel and the window's edge, between two panels, and under the last one. On a phone the module and the tab bar are loose panels too. <strong>Decided</strong> (Pablo, 2026-12-21) for the design system; the decisions are in the platform's plan, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>. The panel component itself comes after these tokens.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--panel-gap</code></td>
+<td>16px; 8px under 768px</td>
+<td>The ground around a loose panel</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A panel is as tall as its content.</strong> It ends after its last row and its foot, and the ground shows under it. A module whose own scroll is its content (the Monitor's day grid, the Builder's stage) takes the available height instead.</li>
+<li><strong>Flat beside another panel.</strong> A loose panel next to another is edged by <code>--color-border</code> and has no shadow. One that sits over another, as the open sidebar does over the module from 768 to 1023 px with the scrim under it, takes <code>--elevation-3</code>.</li>
+</ul>
 <hr>
 <h2 id="elevation" tabindex="-1"><a class="heading-anchor" href="#elevation" aria-hidden="true">#</a> Elevation</h2>
 <p>Elevation (shadow depth) communicates layering — what's on top of what.</p>
@@ -873,7 +901,7 @@ color: var(--color-primary);
 <tr>
 <td><code>--radius-2xl</code></td>
 <td>16px</td>
-<td>A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24)</td>
+<td>A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24). Since 2026-12-21, every loose panel (Grid § Loose Panels)</td>
 </tr>
 <tr>
 <td><code>--radius-full</code></td>
@@ -888,6 +916,7 @@ color: var(--color-primary);
 <li><strong>Input fields:</strong> <code>--radius-md</code></li>
 <li><strong>Cards:</strong> <code>--radius-lg</code></li>
 <li><strong>Modals:</strong> <code>--radius-xl</code> (top corners only on mobile bottom sheets)</li>
+<li><strong>Loose panels:</strong> <code>--radius-2xl</code></li>
 <li><strong>Avatars:</strong> <code>--radius-full</code></li>
 <li><strong>Tags/badges:</strong> <code>--radius-sm</code></li>
 </ul>
@@ -973,7 +1002,7 @@ but this document and ADR-011 both reject Inter in favour of the system font sta
 <td><code>--duration-normal</code></td>
 <td>200ms</td>
 <td>ease-in-out</td>
-<td>Panel open/close, tab switches</td>
+<td>Tab switches; the detail panel and the notification drawer opening and closing</td>
 </tr>
 <tr>
 <td><code>--duration-slow</code></td>
@@ -987,12 +1016,34 @@ but this document and ADR-011 both reject Inter in favour of the system font sta
 <td>ease-in-out</td>
 <td>Page transitions, large element animations</td>
 </tr>
+<tr>
+<td><code>--duration-panel</code></td>
+<td>600ms</td>
+<td><code>--easing-panel</code></td>
+<td>A loose panel that travels its own width: the sidebar narrowing to the rail, the Builder's crossing panel</td>
+</tr>
+<tr>
+<td><code>--duration-menu</code></td>
+<td>520ms</td>
+<td><code>--easing-panel</code></td>
+<td>The principals panel, the account's rows, the phone's navigation</td>
+</tr>
+<tr>
+<td><code>--duration-fold</code></td>
+<td>280ms</td>
+<td><code>--easing-panel</code></td>
+<td>A sidebar section folding and unfolding</td>
+</tr>
 </tbody>
 </table>
+<p>The last three durations and <code>--easing-panel</code>, <code>cubic-bezier(.6, 0, .2, 1)</code>, are <strong>Decided</strong> (Pablo, 2026-12-21) for Core's loose panels, at the values he judged in the prototypes: at 500ms the Builder's crossing panel read as abrupt, and the curve, which brakes for longer than it takes to start, is the one he approved there. Until that date panels opened and closed on <code>--duration-normal</code>; the detail panel and the notification drawer still do (<code>navigation-shell.md</code> § Interaction Specifications). The three are 0ms under reduced motion, as every duration is, and fall to <code>--duration-fast</code> in field mode, as <code>--duration-normal</code> and <code>--duration-slow</code> do. The tokens run in the sample <code>site-wf/shell/motion-tokens.html</code>.</p>
 <h3 id="motion-rules" tabindex="-1"><a class="heading-anchor" href="#motion-rules" aria-hidden="true">#</a> Motion Rules</h3>
 <ul>
 <li><strong>Respect <code>prefers-reduced-motion</code>.</strong> When the user's OS is set to reduce motion, all transitions are instant (duration: 0ms). This is not optional — it's an accessibility requirement.</li>
 <li><strong>No bouncing, no spring physics.</strong> Motion is functional, not playful. Elements move to communicate state changes (panel opening, item added/removed, loading), not to entertain.</li>
+<li><strong>Transforms, not wipes.</strong> Things translate, rotate or change opacity, and a box changes size continuously. Nothing is revealed or hidden by a clip: a panel that crosses another pushes it along, and the only edges that cut anything are the window's and a panel's own. <strong>Decided</strong> (Pablo, 2026-12-21), with the two rules below.</li>
+<li><strong>A panel is as tall as its content</strong> (Grid § Loose Panels). When its content changes, its height follows continuously.</li>
+<li><strong>A coloured strip never changes size abruptly.</strong> The brand strip keeps its height when the sidebar narrows to the rail. A band of colour that has to change size does it continuously, on the clock of whatever moves it.</li>
 <li><strong>Field mode: minimal motion.</strong> In field mode, transitions are reduced to <code>--duration-fast</code> or eliminated. Volunteers are moving quickly — the UI should keep up.</li>
 <li><strong>Loading indicators:</strong> Subtle pulse or rotation, not complex animations. The sync icon rotates; skeleton loaders pulse. That's the extent of animated loading states.</li>
 <li><strong>No entrance animations on page load.</strong> Content appears immediately. Staggered entrance animations waste time and slow perceived performance — the opposite of what low-end devices need.</li>
@@ -1096,7 +1147,7 @@ but this document and ADR-011 both reject Inter in favour of the system font sta
 
     </article>
   </main>
-  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#purpose"># Purpose</a></li><li class="toc-2"><a href="#design-tokens"># Design Tokens</a></li><li class="toc-3"><a href="#adding-a-token"># Adding a Token</a></li><li class="toc-2"><a href="#spacing"># Spacing</a></li><li class="toc-3"><a href="#scale"># Scale</a></li><li class="toc-3"><a href="#usage-guidelines"># Usage Guidelines</a></li><li class="toc-3"><a href="#touch-targets"># Touch Targets</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#color-architecture"># Color Architecture</a></li><li class="toc-3"><a href="#warm-neutrals"># Warm Neutrals</a></li><li class="toc-3"><a href="#semantic-color-tokens"># Semantic Color Tokens</a></li><li class="toc-3"><a href="#color-accessibility"># Color Accessibility</a></li><li class="toc-3"><a href="#high-contrast-mode"># High Contrast Mode</a></li><li class="toc-2"><a href="#typography"># Typography</a></li><li class="toc-3"><a href="#font-stack"># Font Stack</a></li><li class="toc-3"><a href="#type-scale"># Type Scale</a></li><li class="toc-3"><a href="#font-weights"># Font Weights</a></li><li class="toc-3"><a href="#typography-rules"># Typography Rules</a></li><li class="toc-2"><a href="#grid"># Grid</a></li><li class="toc-3"><a href="#desktop-layout-grid"># Desktop Layout Grid</a></li><li class="toc-3"><a href="#mobile-layout-grid"># Mobile Layout Grid</a></li><li class="toc-3"><a href="#tablet-grid"># Tablet Grid</a></li><li class="toc-3"><a href="#common-layout-patterns"># Common Layout Patterns</a></li><li class="toc-2"><a href="#elevation"># Elevation</a></li><li class="toc-3"><a href="#rules"># Rules</a></li><li class="toc-2"><a href="#borders-and-radius"># Borders and Radius</a></li><li class="toc-3"><a href="#rules-1"># Rules</a></li><li class="toc-2"><a href="#iconography"># Iconography</a></li><li class="toc-3"><a href="#icon-system"># Icon System</a></li><li class="toc-3"><a href="#icon-sizes"># Icon Sizes</a></li><li class="toc-3"><a href="#icon-rules"># Icon Rules</a></li><li class="toc-2"><a href="#motion"># Motion</a></li><li class="toc-3"><a href="#transition-defaults"># Transition Defaults</a></li><li class="toc-3"><a href="#motion-rules"># Motion Rules</a></li><li class="toc-2"><a href="#z-index-scale"># Z-Index Scale</a></li><li class="toc-2"><a href="#density"># Density</a></li><li class="toc-2"><a href="#open-questions"># Open Questions</a></li></ul></nav></div>
+  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#purpose"># Purpose</a></li><li class="toc-2"><a href="#design-tokens"># Design Tokens</a></li><li class="toc-3"><a href="#adding-a-token"># Adding a Token</a></li><li class="toc-2"><a href="#spacing"># Spacing</a></li><li class="toc-3"><a href="#scale"># Scale</a></li><li class="toc-3"><a href="#usage-guidelines"># Usage Guidelines</a></li><li class="toc-3"><a href="#touch-targets"># Touch Targets</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#color-architecture"># Color Architecture</a></li><li class="toc-3"><a href="#warm-neutrals"># Warm Neutrals</a></li><li class="toc-3"><a href="#semantic-color-tokens"># Semantic Color Tokens</a></li><li class="toc-3"><a href="#color-accessibility"># Color Accessibility</a></li><li class="toc-3"><a href="#high-contrast-mode"># High Contrast Mode</a></li><li class="toc-2"><a href="#typography"># Typography</a></li><li class="toc-3"><a href="#font-stack"># Font Stack</a></li><li class="toc-3"><a href="#type-scale"># Type Scale</a></li><li class="toc-3"><a href="#font-weights"># Font Weights</a></li><li class="toc-3"><a href="#typography-rules"># Typography Rules</a></li><li class="toc-2"><a href="#grid"># Grid</a></li><li class="toc-3"><a href="#desktop-layout-grid"># Desktop Layout Grid</a></li><li class="toc-3"><a href="#mobile-layout-grid"># Mobile Layout Grid</a></li><li class="toc-3"><a href="#tablet-grid"># Tablet Grid</a></li><li class="toc-3"><a href="#common-layout-patterns"># Common Layout Patterns</a></li><li class="toc-3"><a href="#loose-panels"># Loose Panels</a></li><li class="toc-2"><a href="#elevation"># Elevation</a></li><li class="toc-3"><a href="#rules"># Rules</a></li><li class="toc-2"><a href="#borders-and-radius"># Borders and Radius</a></li><li class="toc-3"><a href="#rules-1"># Rules</a></li><li class="toc-2"><a href="#iconography"># Iconography</a></li><li class="toc-3"><a href="#icon-system"># Icon System</a></li><li class="toc-3"><a href="#icon-sizes"># Icon Sizes</a></li><li class="toc-3"><a href="#icon-rules"># Icon Rules</a></li><li class="toc-2"><a href="#motion"># Motion</a></li><li class="toc-3"><a href="#transition-defaults"># Transition Defaults</a></li><li class="toc-3"><a href="#motion-rules"># Motion Rules</a></li><li class="toc-2"><a href="#z-index-scale"># Z-Index Scale</a></li><li class="toc-2"><a href="#density"># Density</a></li><li class="toc-2"><a href="#open-questions"># Open Questions</a></li></ul></nav></div>
 </div>
 <script src="../../../assets/search.js" defer></script>
 <script src="../../../assets/app.js" defer></script>

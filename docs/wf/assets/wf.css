@@ -194,7 +194,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .banner-info > .icon { color: var(--color-info); }
 
 /* Primitives/Skeleton */
-.skel { display: block; border-radius: var(--radius-sm); background: var(--color-disabled); }
+.skel { display: block; border-radius: var(--radius-sm); background: var(--color-skeleton); }
 .skel-line { height: var(--space-3); }
 .skel-num { height: var(--space-8); }
 .skel-block { border-radius: var(--radius-md); }
