@@ -791,7 +791,13 @@ color: var(--color-primary);
 </tbody>
 </table>
 <h3 id="paneles-sueltos" tabindex="-1"><a class="heading-anchor" href="#paneles-sueltos" aria-hidden="true">#</a> Paneles sueltos</h3>
-<p>La barra lateral y el módulo de Core son <em>paneles sueltos</em>: cada uno es una superficie elevada con un borde fino y esquinas de <code>--radius-2xl</code>, apoyada sobre la superficie hundida, a la que llamamos <em>el suelo</em>. El suelo asoma <code>--panel-gap</code> entre un panel y el borde de la ventana, entre dos paneles y debajo del último. En un teléfono, el módulo y la barra de pestañas también son paneles sueltos. <strong>Decidido</strong> (Pablo, 2026-12-21) para el sistema de diseño; las decisiones están en el plan de la plataforma, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>. El componente del panel llega después de estos tokens.</p>
+<p>La barra lateral de Core es un <em>panel suelto</em>: una superficie elevada con un borde fino y esquinas de <code>--radius-2xl</code>, apoyada sobre la superficie hundida, a la que llamamos <em>el suelo</em>. El suelo asoma <code>--panel-gap</code> entre un panel y el borde de la ventana, entre dos paneles y debajo del último. En un teléfono, la barra de pestañas también es un panel suelto. <strong>Decidido</strong> (Pablo, 2026-12-21) para el sistema de diseño; las decisiones están en el plan de la plataforma, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>.</p>
+<p><strong>El módulo no tiene panel. Decidido</strong> (Pablo, 2026-12-22), en dos reglas:</p>
+<ol>
+<li><strong>El encabezado del módulo es un título pequeño sobre el suelo</strong>, sin superficie y sin línea debajo: la sección del módulo y un chevrón, el nombre del módulo con sus distintivos, y su descripción (<code>Layout/ModuleHeader</code>). La página debajo no dibuja título ni ruta de navegación propios.</li>
+<li><strong>El contenido del módulo va sobre el suelo</strong>, alineado con el texto del encabezado y a <code>--panel-gap</code> entre bloques. Todo panel que haya en él toma las esquinas del panel suelto, <code>--radius-2xl</code>: las tarjetas, la vista dividida, los avisos, las cajas con borde de una herramienta.</li>
+</ol>
+<p>El módulo se desplaza como una sola pieza, con su encabezado y su pie, desde el borde de arriba de la ventana hasta el de abajo (en un teléfono, hasta la barra de pestañas), así que a su contenido solo lo corta la ventana. <em>Se conserva para que el cambio de criterio quede a la vista:</em> del 2026-12-21 al 2026-12-22 el módulo fue él mismo un panel suelto, con su encabezado y su contenido dentro (la decisión 1 del plan de la plataforma), y las tarjetas llevaban <code>--radius-lg</code>.</p>
 <table>
 <thead>
 <tr>
@@ -809,7 +815,7 @@ color: var(--color-primary);
 </tbody>
 </table>
 <ul>
-<li><strong>Un panel suelto es tan alto como su contenido.</strong> Termina después de su última fila y de su pie, y debajo asoma el suelo. Un módulo cuyo contenido es su propio desplazamiento (la cuadrícula del día del Monitor, el escenario del Builder) toma en cambio la altura disponible.</li>
+<li><strong>Un panel suelto es tan alto como su contenido.</strong> Termina después de su última fila y de su pie, y debajo asoma el suelo. Una herramienta que se compone a la altura (la cuadrícula del día del Monitor) toma en cambio lo que la ventana deja, hasta su propio mínimo; por debajo de ese mínimo, se desplaza el módulo.</li>
 <li><strong>Plano junto a otro panel suelto.</strong> Un panel suelto al lado de otro se delimita con <code>--color-border</code> y no lleva sombra. El que queda encima de otro, como la barra lateral abierta sobre el módulo entre 768 y 1023 px, con el fondo de la superposición debajo, lleva <code>--elevation-3</code>.</li>
 </ul>
 <hr>
@@ -884,12 +890,12 @@ color: var(--color-primary);
 <tr>
 <td><code>--radius-md</code></td>
 <td>4px</td>
-<td>Botones, campos, tarjetas (6px hasta el 2026-12-20)</td>
+<td>Botones, campos (6px hasta el 2026-12-20)</td>
 </tr>
 <tr>
 <td><code>--radius-lg</code></td>
 <td>6px</td>
-<td>Tarjetas grandes, modales, paneles laterales (8px hasta el 2026-12-20)</td>
+<td>Modales, paneles laterales (8px hasta el 2026-12-20; también las tarjetas hasta el 2026-12-22)</td>
 </tr>
 <tr>
 <td><code>--radius-xl</code></td>
@@ -899,7 +905,7 @@ color: var(--color-primary);
 <tr>
 <td><code>--radius-2xl</code></td>
 <td>16px</td>
-<td>Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24). Desde el 2026-12-21, todo panel suelto (Cuadrícula § Paneles sueltos)</td>
+<td>Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24). Desde el 2026-12-21, todo panel suelto (Cuadrícula § Paneles sueltos). Desde el 2026-12-22, todo panel sobre el suelo: las tarjetas, la vista dividida, los avisos</td>
 </tr>
 <tr>
 <td><code>--radius-full</code></td>
@@ -912,7 +918,7 @@ color: var(--color-primary);
 <ul>
 <li><strong>Botones:</strong> <code>--radius-md</code></li>
 <li><strong>Campos de formulario:</strong> <code>--radius-md</code></li>
-<li><strong>Tarjetas:</strong> <code>--radius-lg</code></li>
+<li><strong>Tarjetas y todo otro panel sobre el suelo:</strong> <code>--radius-2xl</code> (Pablo, 2026-12-22; <code>--radius-lg</code> hasta entonces)</li>
 <li><strong>Modales:</strong> <code>--radius-xl</code> (solo las esquinas superiores en las hojas inferiores de móvil)</li>
 <li><strong>Paneles sueltos:</strong> <code>--radius-2xl</code></li>
 <li><strong>Avatares:</strong> <code>--radius-full</code></li>

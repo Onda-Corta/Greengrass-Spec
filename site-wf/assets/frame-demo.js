@@ -55,13 +55,13 @@
     return '<div class="demo-grid" aria-hidden="true">' + c(40, 90, 75) + c(55, 80, 60) + c(35, 95, 70) + '<div class="card demo-card demo-wide">' + [24, 96, 88, 92, 70, 84].map(function (w) { return '<span class="skel skel-line" style="width:' + w + '%"></span>'; }).join('') + '</div></div>';
   }
   function moduleHtml(o) {
-    var head = '<header class="module-head"><div class="module-head-id"><div class="module-head-title"><h1>' + esc(o.title) + '</h1><span class="badge badge-info">Beta</span><span class="badge">' + SAMPLE + '</span></div><p class="module-head-desc">' + esc(o.desc) + '</p></div></header>';
-    if (o.panels) return '<main class="frame-module is-panels is-fill" id="content" tabindex="-1"><div class="frame-module-in"><div class="frame-module-head loose-panel">' + head + '</div>' +
+    var head = '<header class="module-head"><div class="module-head-id"><div class="module-head-crumb"><span>' + esc(o.section) + '</span>' + ic('chevron-right', 'xs') + '</div><div class="module-head-title"><h1>' + esc(o.title) + '</h1><span class="badge badge-info">Beta</span><span class="badge">' + SAMPLE + '</span></div><p class="module-head-desc">' + esc(o.desc) + '</p></div></header>';
+    if (o.panels) return '<main class="frame-module is-panels is-fill" id="content" tabindex="-1"><div class="frame-module-in"><div class="frame-module-head">' + head + '</div>' +
       '<div class="frame-module-panels"><section class="loose-panel is-fill demo-brief" aria-label="Encargo"><div class="stack-3"><span class="group-label">Encargo</span><div class="textarea demo-field" aria-hidden="true"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:52%"></span></div><span class="t-xs muted">Encargos anteriores · ' + SAMPLE + '</span><span class="skel skel-line" style="width:40%"></span><span class="skel skel-line" style="width:34%"></span></div></section>' +
       '<section class="loose-panel demo-list" aria-label="Piezas"><div class="stack-2"><span class="group-label">Piezas</span>' + ['Comunicado de prensa', 'Publicación en redes', 'Guion de 30 segundos'].map(function (t) { return '<label class="checkrow t-sm" style="font-size:var(--text-sm);min-height:var(--space-10)"><span class="checkbox on">' + ic('check', 'xs') + '</span>' + t + '</label>'; }).join('') +
       '<button class="btn btn-primary btn-block" type="button">Preparar</button></div></section></div></div></main>';
-    return '<main class="frame-module' + (o.fill ? ' is-fill' : '') + '" id="content" tabindex="-1"><div class="frame-module-ground loose-panel" aria-hidden="true"></div><div class="frame-module-in">' + head +
-      '<div class="frame-module-body"><div class="page">' + cards() + '</div></div></div></main>';
+    return '<main class="frame-module' + (o.fill ? ' is-fill' : '') + '" id="content" tabindex="-1"><div class="frame-module-in">' +
+      '<div class="frame-module-body">' + head + '<div class="page">' + cards() + '</div><footer class="module-foot"><p lang="es">Hecho en el archipiélago de Puerto Rico 🇵🇷</p></footer></div></div></main>';
   }
   function tabsHtml(cur) {
     return '<nav class="tabbar-panel loose-panel" id="tabs" aria-label="Principal"><div class="tabbar">' + TABS.map(function (t) { return '<a class="bt" href="#" aria-label="' + esc(t[2]) + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '>' + ic(t[1], 'lg') + '<span aria-hidden="true">' + esc(t[2].split(' ')[0] === 'ADN' ? 'ADN' : t[2]) + '</span></a>'; }).join('') +
@@ -76,7 +76,7 @@
     if (Q.get('modo') === 'dark') root.setAttribute('data-color-mode', 'dark');
     var uno = Q.get('uno') === '1' || !!cfg.uno, cur = cfg.current || 'monitor';
     var o = { uno: uno, current: cur, user: Q.get('largo') === '1' ? 'Cuenta de demostración de la Alianza Ciudadana' : 'Cuenta de demostración',
-      title: cfg.title || 'Monitor de difusión', desc: cfg.desc || 'La parrilla del día, resumida por emisora y por tema', panels: !!cfg.panels, fill: Q.get('fill') === '1' || !!cfg.fill };
+      section: cfg.section || 'Escucha', title: cfg.title || 'Monitor de difusión', desc: cfg.desc || 'La parrilla del día, resumida por emisora y por tema', panels: !!cfg.panels, fill: Q.get('fill') === '1' || !!cfg.fill };
     var st = document.createElement('style');
     st.textContent = '.frame.snap, .frame.snap * { transition: none !important; }' +
       '.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); } .demo-card { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; } .demo-wide { grid-column: 1 / -1; }' +
@@ -176,7 +176,7 @@
     if (Q.get('open')) setMenu(Q.get('open'), false);
     if (frozen) {
       var put = function (sel, p, v) { document.querySelectorAll(sel).forEach(function (el) { el.style.setProperty(p, v); }); };
-      if (Q.has('fp')) { put('.sidebar', '--sidebar-fold', Q.get('fp')); put('.frame-module-ground, .frame-module-in', '--module-fold', Q.get('fp')); }
+      if (Q.has('fp')) { put('.sidebar', '--sidebar-fold', Q.get('fp')); put('.frame-module-in', '--module-fold', Q.get('fp')); }
       if (Q.has('fm')) put('.frame-side, .frame-module, .principals', '--principals-open', Q.get('fm'));
       if (Q.has('fu')) { measure(); put('.sidebar-foot', '--account-open', Q.get('fu')); put('.sidebar-nav', '--account-nav', Q.get('fu')); }
       if (Q.has('fn')) put('.frame-side, .frame-module', '--nav-open', Q.get('fn'));

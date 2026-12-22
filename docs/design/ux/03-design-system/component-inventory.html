@@ -416,7 +416,7 @@ Button/Danger
 <tr>
 <td><code>Layout/Card</code></td>
 <td>Raised content container.</td>
-<td>elevation-1 (none in the Onda Corta base: the card is edged by its border), hover: elevation-2</td>
+<td>elevation-1 (none in the Onda Corta base: the card is edged by its border), hover: elevation-2. A panel on the ground, so <code>--radius-2xl</code> corners (Pablo, 2026-12-22; <code>--radius-lg</code> until then).</td>
 </tr>
 <tr>
 <td><code>Layout/Grid</code></td>
@@ -436,7 +436,7 @@ Button/Danger
 <tr>
 <td><code>Layout/SplitView</code></td>
 <td>Two-pane resizable layout (list + detail).</td>
-<td>Desktop only. First built for the app frame's Strategy modules as <code>.split-view</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/split-view</code>. Rows are a title and an optional note (two lines at most), can sit under folding group headers, and the chosen row carries <code>aria-current</code>. Under 768 px one pane shows at a time, with a link back to the list. REVISIT: that first version has a fixed split (list 4/12, detail 8/12), not a resizable one.</td>
+<td>Desktop only. First built for the app frame's Strategy modules as <code>.split-view</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/split-view</code>. Rows are a title and an optional note (two lines at most), can sit under folding group headers, and the chosen row carries <code>aria-current</code>. Under 768 px one pane shows at a time, with a link back to the list. REVISIT: that first version has a fixed split (list 4/12, detail 8/12), not a resizable one. A panel on the ground: <code>--radius-2xl</code> corners since 2026-12-22.</td>
 </tr>
 <tr>
 <td><code>Layout/DetailPanel</code></td>
@@ -445,18 +445,18 @@ Button/Danger
 </tr>
 <tr>
 <td><code>Layout/ModuleHeader</code></td>
-<td>The header over a module of the app frame: the module's name and badges, the tool's address, and the frame's actions. The frame draws it, and the page under it draws no title of its own.</td>
-<td>At the module's own address, the module draws it with no address or actions. On a phone: name and badges, icon-only actions. <code>.module-head</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/module-header</code>.</td>
+<td>The header of a module of the app frame: a small title on the ground, with no surface and no rule under it (Pablo, 2026-12-22). Three lines at most: the module's section and a chevron, the module's name with its badges, and its one-sentence description (or the tool's address, where the frame shows one). The frame's actions sit at its end. The page under it draws no title and no breadcrumb of its own.</td>
+<td>Its lines start at the top and it keeps the height of the three even when a module has no description, so the name and the content start at the same height in every module. It scrolls with the module's content. On a phone: section, name and badges, icon-only actions. Until 2026-12-22 it was a bar with the panel's surface and a rule under it. <code>.module-head</code> and <code>.module-head-crumb</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/module-header</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/ModuleToolbar</code></td>
 <td>A module's own controls, in one row under its header: its tabs at the start, its tools at the end.</td>
-<td>The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. <code>.module-toolbar</code>.</td>
+<td>In the frame it stands on the ground like the header, with no surface and no inline padding, so the tabs line up under the module's name; the hairline under the tabs stays (2026-12-22). A module with no controls of its own draws none. <code>.module-toolbar</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/ModuleFooter</code></td>
 <td>The signature at the foot of every page of the app frame, after the module's content: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Every module carries it, as every module carries its header, and so do the frame's own pages and the sign-in pages.</td>
-<td>The rule: one line, verbatim and untranslated in every language, never fixed to the viewport, nothing drawn below it. A module framed inside another page draws none, since the frame already has one. The flag is the emoji, so it reads as &quot;flag: Puerto Rico&quot; to a screen reader. <code>.module-foot</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/module-header</code>.</td>
+<td>The rule: one line, verbatim and untranslated in every language, never fixed to the viewport, nothing drawn below it. A module framed inside another page draws none, since the frame already has one. The flag is the emoji, so it reads as &quot;flag: Puerto Rico&quot; to a screen reader. In the frame it stands on the ground with no rule above it (2026-12-22). <code>.module-foot</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/module-header</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/BrandStrip</code></td>
@@ -466,12 +466,12 @@ Button/Danger
 <tr>
 <td><code>Layout/Panel</code></td>
 <td>The loose panel: a raised surface edged by a hairline, with <code>--radius-2xl</code> corners, set on the ground <code>--panel-gap</code> from everything. Added for Core's loose panels (2026-12-21).</td>
-<td>As tall as its content, unless it is the panel of a module that fills the height. No shadow beside another panel; <code>--elevation-3</code> when it sits over one (<code>.is-over</code>). Not <code>Layout/Card</code>, which sits inside a page at <code>--radius-lg</code>. <code>.loose-panel</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop</code>.</td>
+<td>As tall as its content, unless it is a tool's panel that fills the height. No shadow beside another panel; <code>--elevation-3</code> when it sits over one (<code>.is-over</code>). <code>Layout/Card</code> is a panel of a page's content and shares its corners since 2026-12-22. <code>.loose-panel</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/AppFrame</code></td>
-<td>Core's frame as loose panels: the ground, the sidebar and the module as panels, and the three numbers that move them (the sidebar's fold, the principals panel, the account; on a phone, the navigation). Added for Core's loose panels (2026-12-21).</td>
-<td>The states are attributes on <code>.frame</code>: <code>data-sidebar</code>, <code>data-open</code>, <code>data-nav</code>. On the fold the module's panel (an empty box behind its content) changes width and the content moves by a transform, so its far edge is cut for a moment. From 768 to 1023 px the open sidebar goes over the module with today's scrim. A module that fills the height takes the available height (<code>.is-fill</code>). A second arrangement for a tool made of panels (<code>.is-panels</code>): the module's header is its own panel and the tool's panels sit on the ground under it. Durations are 0 under reduced motion; without <code>@property</code> each state changes at once. <code>.frame</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop</code> and <code>/wf/shell/desktop-panels</code>.</td>
+<td>Core's frame: the ground, the sidebar as a loose panel, the module standing on the ground with no panel of its own (Pablo, 2026-12-22), and the three numbers that move them (the sidebar's fold, the principals panel, the account; on a phone, the navigation). Added for Core's loose panels (2026-12-21).</td>
+<td>The states are attributes on <code>.frame</code>: <code>data-sidebar</code>, <code>data-open</code>, <code>data-nav</code>. The module is one scrolling piece from the window's top edge to its bottom edge, header and footer included; its page has no padding and sets its blocks <code>--panel-gap</code> apart. On the fold the module's content moves by a transform. From 768 to 1023 px the open sidebar goes over the module with today's scrim. A tool that lays itself out to the height takes what the window leaves (<code>.is-fill</code>). A second arrangement for a tool made of panels (<code>.is-panels</code>): the header on the ground, as everywhere, and the tool's panels under it, which scroll instead of the module. Until 2026-12-22 the module was a loose panel (<code>.frame-module-ground</code>, removed). Durations are 0 under reduced motion; without <code>@property</code> each state changes at once. <code>.frame</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop</code> and <code>/wf/shell/desktop-panels</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/Cross</code></td>

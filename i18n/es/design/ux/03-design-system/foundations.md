@@ -295,13 +295,20 @@ Una escala modular con razón 1.25 (tercera mayor), anclada en el texto de cuerp
 
 ### Paneles sueltos
 
-La barra lateral y el módulo de Core son *paneles sueltos*: cada uno es una superficie elevada con un borde fino y esquinas de `--radius-2xl`, apoyada sobre la superficie hundida, a la que llamamos *el suelo*. El suelo asoma `--panel-gap` entre un panel y el borde de la ventana, entre dos paneles y debajo del último. En un teléfono, el módulo y la barra de pestañas también son paneles sueltos. **Decidido** (Pablo, 2026-12-21) para el sistema de diseño; las decisiones están en el plan de la plataforma, `Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`. El componente del panel llega después de estos tokens.
+La barra lateral de Core es un *panel suelto*: una superficie elevada con un borde fino y esquinas de `--radius-2xl`, apoyada sobre la superficie hundida, a la que llamamos *el suelo*. El suelo asoma `--panel-gap` entre un panel y el borde de la ventana, entre dos paneles y debajo del último. En un teléfono, la barra de pestañas también es un panel suelto. **Decidido** (Pablo, 2026-12-21) para el sistema de diseño; las decisiones están en el plan de la plataforma, `Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`.
+
+**El módulo no tiene panel. Decidido** (Pablo, 2026-12-22), en dos reglas:
+
+1. **El encabezado del módulo es un título pequeño sobre el suelo**, sin superficie y sin línea debajo: la sección del módulo y un chevrón, el nombre del módulo con sus distintivos, y su descripción (`Layout/ModuleHeader`). La página debajo no dibuja título ni ruta de navegación propios.
+2. **El contenido del módulo va sobre el suelo**, alineado con el texto del encabezado y a `--panel-gap` entre bloques. Todo panel que haya en él toma las esquinas del panel suelto, `--radius-2xl`: las tarjetas, la vista dividida, los avisos, las cajas con borde de una herramienta.
+
+El módulo se desplaza como una sola pieza, con su encabezado y su pie, desde el borde de arriba de la ventana hasta el de abajo (en un teléfono, hasta la barra de pestañas), así que a su contenido solo lo corta la ventana. *Se conserva para que el cambio de criterio quede a la vista:* del 2026-12-21 al 2026-12-22 el módulo fue él mismo un panel suelto, con su encabezado y su contenido dentro (la decisión 1 del plan de la plataforma), y las tarjetas llevaban `--radius-lg`.
 
 | Token | Valor | Uso |
 |-------|-------|-----|
 | `--panel-gap` | 16px; 8px por debajo de 768px | El suelo alrededor de un panel suelto |
 
-- **Un panel suelto es tan alto como su contenido.** Termina después de su última fila y de su pie, y debajo asoma el suelo. Un módulo cuyo contenido es su propio desplazamiento (la cuadrícula del día del Monitor, el escenario del Builder) toma en cambio la altura disponible.
+- **Un panel suelto es tan alto como su contenido.** Termina después de su última fila y de su pie, y debajo asoma el suelo. Una herramienta que se compone a la altura (la cuadrícula del día del Monitor) toma en cambio lo que la ventana deja, hasta su propio mínimo; por debajo de ese mínimo, se desplaza el módulo.
 - **Plano junto a otro panel suelto.** Un panel suelto al lado de otro se delimita con `--color-border` y no lleva sombra. El que queda encima de otro, como la barra lateral abierta sobre el módulo entre 768 y 1023 px, con el fondo de la superposición debajo, lleva `--elevation-3`.
 
 ---
@@ -335,17 +342,17 @@ La elevación (la profundidad de la sombra) comunica el apilamiento: qué está 
 |-------|-------|-----|
 | `--radius-none` | 0px | Sin redondeo (celdas de tabla, algunos campos) |
 | `--radius-sm` | 2px | Distintivos, etiquetas, elementos pequeños (4px hasta el 2026-12-20) |
-| `--radius-md` | 4px | Botones, campos, tarjetas (6px hasta el 2026-12-20) |
-| `--radius-lg` | 6px | Tarjetas grandes, modales, paneles laterales (8px hasta el 2026-12-20) |
+| `--radius-md` | 4px | Botones, campos (6px hasta el 2026-12-20) |
+| `--radius-lg` | 6px | Modales, paneles laterales (8px hasta el 2026-12-20; también las tarjetas hasta el 2026-12-22) |
 | `--radius-xl` | 8px | Cuadros de diálogo, paneles flotantes (12px hasta el 2026-12-20) |
-| `--radius-2xl` | 16px | Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24). Desde el 2026-12-21, todo panel suelto (Cuadrícula § Paneles sueltos) |
+| `--radius-2xl` | 16px | Un panel que se separa de su contenedor, con el fondo del módulo alrededor; primer uso, el panel deslizante del flujo del Builder (nuevo; Pablo, 2026-12-19: 16, no 24). Desde el 2026-12-21, todo panel suelto (Cuadrícula § Paneles sueltos). Desde el 2026-12-22, todo panel sobre el suelo: las tarjetas, la vista dividida, los avisos |
 | `--radius-full` | 9999px | Avatares, distintivos en forma de píldora, botones circulares |
 
 ### Reglas
 
 - **Botones:** `--radius-md`
 - **Campos de formulario:** `--radius-md`
-- **Tarjetas:** `--radius-lg`
+- **Tarjetas y todo otro panel sobre el suelo:** `--radius-2xl` (Pablo, 2026-12-22; `--radius-lg` hasta entonces)
 - **Modales:** `--radius-xl` (solo las esquinas superiores en las hojas inferiores de móvil)
 - **Paneles sueltos:** `--radius-2xl`
 - **Avatares:** `--radius-full`
