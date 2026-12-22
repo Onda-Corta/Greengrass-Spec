@@ -793,7 +793,13 @@ color: var(--color-primary);
 </tbody>
 </table>
 <h3 id="loose-panels" tabindex="-1"><a class="heading-anchor" href="#loose-panels" aria-hidden="true">#</a> Loose Panels</h3>
-<p>Core's sidebar and module are <em>loose panels</em>: each is a raised surface with a hairline edge and <code>--radius-2xl</code> corners, standing on the sunken surface, which is called the <em>ground</em>. The ground shows for <code>--panel-gap</code> between a panel and the window's edge, between two panels, and under the last one. On a phone the module and the tab bar are loose panels too. <strong>Decided</strong> (Pablo, 2026-12-21) for the design system; the decisions are in the platform's plan, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>. The panel component itself comes after these tokens.</p>
+<p>Core's sidebar is a <em>loose panel</em>: a raised surface with a hairline edge and <code>--radius-2xl</code> corners, standing on the sunken surface, which is called the <em>ground</em>. The ground shows for <code>--panel-gap</code> between a panel and the window's edge, between two panels, and under the last one. On a phone the tab bar is a loose panel too. <strong>Decided</strong> (Pablo, 2026-12-21) for the design system; the decisions are in the platform's plan, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>.</p>
+<p><strong>The module has no panel. Decided</strong> (Pablo, 2026-12-22), in two rules:</p>
+<ol>
+<li><strong>The module's header is a small title on the ground</strong>, with no surface and no rule under it: the module's section and a chevron, the module's name with its badges, and its description (<code>Layout/ModuleHeader</code>). The page under it draws no title and no breadcrumb of its own.</li>
+<li><strong>The module's content stands on the ground</strong>, in line with the header's text and <code>--panel-gap</code> apart. Every panel in it takes the loose panel's corners, <code>--radius-2xl</code>: cards, the split view, banners, a tool's own bordered boxes.</li>
+</ol>
+<p>The module scrolls as one piece, header and footer included, from the window's top edge to its bottom edge (on a phone, to the tab bar), so nothing cuts its content but the window. <em>Kept so the reversal is visible:</em> from 2026-12-21 to 2026-12-22 the module was itself a loose panel, with its header and its content inside (the platform plan's decision 1), and cards took <code>--radius-lg</code>.</p>
 <table>
 <thead>
 <tr>
@@ -811,7 +817,7 @@ color: var(--color-primary);
 </tbody>
 </table>
 <ul>
-<li><strong>A panel is as tall as its content.</strong> It ends after its last row and its foot, and the ground shows under it. A module whose own scroll is its content (the Monitor's day grid, the Builder's stage) takes the available height instead.</li>
+<li><strong>A panel is as tall as its content.</strong> It ends after its last row and its foot, and the ground shows under it. A tool that lays itself out to the height (the Monitor's day grid) takes what the window leaves instead, down to its own minimum; under that, the module scrolls.</li>
 <li><strong>Flat beside another panel.</strong> A loose panel next to another is edged by <code>--color-border</code> and has no shadow. One that sits over another, as the open sidebar does over the module from 768 to 1023 px with the scrim under it, takes <code>--elevation-3</code>.</li>
 </ul>
 <hr>
@@ -886,12 +892,12 @@ color: var(--color-primary);
 <tr>
 <td><code>--radius-md</code></td>
 <td>4px</td>
-<td>Buttons, inputs, cards (6px until 2026-12-20)</td>
+<td>Buttons, inputs (6px until 2026-12-20)</td>
 </tr>
 <tr>
 <td><code>--radius-lg</code></td>
 <td>6px</td>
-<td>Large cards, modals, drawers (8px until 2026-12-20)</td>
+<td>Modals, drawers (8px until 2026-12-20; cards too until 2026-12-22)</td>
 </tr>
 <tr>
 <td><code>--radius-xl</code></td>
@@ -901,7 +907,7 @@ color: var(--color-primary);
 <tr>
 <td><code>--radius-2xl</code></td>
 <td>16px</td>
-<td>A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24). Since 2026-12-21, every loose panel (Grid § Loose Panels)</td>
+<td>A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24). Since 2026-12-21, every loose panel (Grid § Loose Panels). Since 2026-12-22, every panel on the ground: cards, the split view, banners</td>
 </tr>
 <tr>
 <td><code>--radius-full</code></td>
@@ -914,7 +920,7 @@ color: var(--color-primary);
 <ul>
 <li><strong>Buttons:</strong> <code>--radius-md</code></li>
 <li><strong>Input fields:</strong> <code>--radius-md</code></li>
-<li><strong>Cards:</strong> <code>--radius-lg</code></li>
+<li><strong>Cards and every other panel on the ground:</strong> <code>--radius-2xl</code> (Pablo, 2026-12-22; <code>--radius-lg</code> until then)</li>
 <li><strong>Modals:</strong> <code>--radius-xl</code> (top corners only on mobile bottom sheets)</li>
 <li><strong>Loose panels:</strong> <code>--radius-2xl</code></li>
 <li><strong>Avatars:</strong> <code>--radius-full</code></li>

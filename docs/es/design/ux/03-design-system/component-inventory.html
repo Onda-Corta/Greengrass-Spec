@@ -414,7 +414,7 @@ Button/Danger
 <tr>
 <td><code>Layout/Card</code></td>
 <td>Contenedor de contenido elevado.</td>
-<td>elevation-1 (ninguna en la base de Onda Corta: a la tarjeta la delimita su borde), hover: elevation-2</td>
+<td>elevation-1 (ninguna en la base de Onda Corta: a la tarjeta la delimita su borde), hover: elevation-2. Es un panel sobre el suelo, así que lleva esquinas de <code>--radius-2xl</code> (Pablo, 2026-12-22; <code>--radius-lg</code> hasta entonces).</td>
 </tr>
 <tr>
 <td><code>Layout/Grid</code></td>
@@ -434,7 +434,7 @@ Button/Danger
 <tr>
 <td><code>Layout/SplitView</code></td>
 <td>Disposición redimensionable de dos paneles (lista + detalle).</td>
-<td>Solo en escritorio. Se construyó primero para los módulos de Estrategia del marco de la aplicación, como <code>.split-view</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/split-view</code>. Las filas son un título y, si hace falta, una nota de dos líneas como máximo; pueden ir bajo encabezados de grupo plegables, y la fila elegida lleva <code>aria-current</code>. Por debajo de 768 px se ve un panel a la vez, con un enlace de vuelta a la lista. REVISIT: esa primera versión divide el espacio de forma fija (lista 4/12, detalle 8/12), sin redimensionar.</td>
+<td>Solo en escritorio. Se construyó primero para los módulos de Estrategia del marco de la aplicación, como <code>.split-view</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/split-view</code>. Las filas son un título y, si hace falta, una nota de dos líneas como máximo; pueden ir bajo encabezados de grupo plegables, y la fila elegida lleva <code>aria-current</code>. Por debajo de 768 px se ve un panel a la vez, con un enlace de vuelta a la lista. REVISIT: esa primera versión divide el espacio de forma fija (lista 4/12, detalle 8/12), sin redimensionar. Es un panel sobre el suelo: esquinas de <code>--radius-2xl</code> desde el 2026-12-22.</td>
 </tr>
 <tr>
 <td><code>Layout/DetailPanel</code></td>
@@ -443,18 +443,18 @@ Button/Danger
 </tr>
 <tr>
 <td><code>Layout/ModuleHeader</code></td>
-<td>El encabezado sobre un módulo del marco de la aplicación: el nombre del módulo y sus distintivos, la dirección de la herramienta y las acciones del marco. Lo dibuja el marco, y la página debajo no dibuja un título propio.</td>
-<td>En la dirección propia del módulo, el módulo lo dibuja sin dirección ni acciones. En el teléfono: nombre y distintivos, acciones solo con icono. <code>.module-head</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/module-header</code>.</td>
+<td>El encabezado de un módulo del marco de la aplicación: un título pequeño sobre el suelo, sin superficie y sin línea debajo (Pablo, 2026-12-22). Tres líneas como máximo: la sección del módulo y un chevrón, el nombre del módulo con sus distintivos, y su descripción de una oración (o la dirección de la herramienta, donde el marco la muestra). Las acciones del marco van al final. La página debajo no dibuja título ni ruta de navegación propios.</td>
+<td>Sus líneas empiezan arriba y conserva el alto de las tres aunque el módulo no tenga descripción, para que el nombre y el contenido empiecen a la misma altura en todos los módulos. Se desplaza con el contenido del módulo. En el teléfono: sección, nombre y distintivos, acciones solo con icono. Hasta el 2026-12-22 era una barra con la superficie del panel y una línea debajo. <code>.module-head</code> y <code>.module-head-crumb</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/module-header</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/ModuleToolbar</code></td>
 <td>Los controles propios de un módulo, en una fila bajo su encabezado: sus pestañas al principio, sus herramientas al final.</td>
-<td>La superficie y el margen lateral del encabezado, para que las pestañas queden alineadas bajo el nombre del módulo. Un módulo sin controles propios no la dibuja. <code>.module-toolbar</code>.</td>
+<td>En el marco va sobre el suelo como el encabezado, sin superficie y sin margen lateral, para que las pestañas queden alineadas bajo el nombre del módulo; la línea bajo las pestañas se queda (2026-12-22). Un módulo sin controles propios no la dibuja. <code>.module-toolbar</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/ModuleFooter</code></td>
 <td>La firma al pie de cada página del marco de la aplicación, después del contenido del módulo: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Cada módulo la lleva, como lleva su encabezado, y también las páginas propias del marco y las de inicio de sesión.</td>
-<td>La regla: una línea, literal y sin traducir en todos los idiomas, nunca fija a la ventana, nada dibujado debajo. Un módulo enmarcado dentro de otra página no la dibuja, porque el marco ya tiene una. La bandera es el emoji, así que un lector de pantalla la lee como «bandera: Puerto Rico». <code>.module-foot</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/module-header</code>.</td>
+<td>La regla: una línea, literal y sin traducir en todos los idiomas, nunca fija a la ventana, nada dibujado debajo. Un módulo enmarcado dentro de otra página no la dibuja, porque el marco ya tiene una. La bandera es el emoji, así que un lector de pantalla la lee como «bandera: Puerto Rico». En el marco va sobre el suelo, sin línea encima (2026-12-22). <code>.module-foot</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/module-header</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/BrandStrip</code></td>
@@ -464,12 +464,12 @@ Button/Danger
 <tr>
 <td><code>Layout/Panel</code></td>
 <td>El panel suelto: una superficie elevada con borde fino y esquinas de <code>--radius-2xl</code>, apoyada sobre el suelo a <code>--panel-gap</code> de todo. Llegó con los paneles sueltos de Core (2026-12-21).</td>
-<td>Mide lo que su contenido, salvo que sea el panel de un módulo que ocupa todo el alto. Sin sombra al lado de otro panel; <code>--elevation-3</code> cuando queda encima de uno (<code>.is-over</code>). No es <code>Layout/Card</code>, que va dentro de una página con <code>--radius-lg</code>. <code>.loose-panel</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop</code>.</td>
+<td>Mide lo que su contenido, salvo que sea el panel de una herramienta que ocupa todo el alto. Sin sombra al lado de otro panel; <code>--elevation-3</code> cuando queda encima de uno (<code>.is-over</code>). <code>Layout/Card</code> es un panel del contenido de una página y comparte sus esquinas desde el 2026-12-22. <code>.loose-panel</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/AppFrame</code></td>
-<td>El marco de Core como paneles sueltos: el suelo, la barra lateral y el módulo como paneles, y los tres números que los mueven (el plegado de la barra lateral, el panel de titulares, la cuenta; en el teléfono, la navegación). Llegó con los paneles sueltos de Core (2026-12-21).</td>
-<td>Los estados son atributos de <code>.frame</code>: <code>data-sidebar</code>, <code>data-open</code>, <code>data-nav</code>. Al plegarse, el panel del módulo (una caja vacía detrás de su contenido) cambia de ancho y el contenido se mueve con una transformación, así que su borde lejano queda cortado un instante. De 768 a 1023 px la barra lateral abierta pasa por encima del módulo con el fondo de la superposición de hoy. Un módulo que ocupa todo el alto toma el alto disponible (<code>.is-fill</code>). Una segunda disposición para una herramienta hecha de paneles (<code>.is-panels</code>): el encabezado del módulo es su propio panel y los paneles de la herramienta van sobre el suelo, debajo. Las duraciones son 0 con movimiento reducido; sin <code>@property</code> cada estado cambia de golpe. <code>.frame</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop</code> y <code>/wf/shell/desktop-panels</code>.</td>
+<td>El marco de Core: el suelo, la barra lateral como panel suelto, el módulo sobre el suelo sin panel propio (Pablo, 2026-12-22), y los tres números que los mueven (el plegado de la barra lateral, el panel de titulares, la cuenta; en el teléfono, la navegación). Llegó con los paneles sueltos de Core (2026-12-21).</td>
+<td>Los estados son atributos de <code>.frame</code>: <code>data-sidebar</code>, <code>data-open</code>, <code>data-nav</code>. El módulo es una sola pieza que se desplaza desde el borde de arriba de la ventana hasta el de abajo, con su encabezado y su pie; su página no tiene margen interior y separa sus bloques <code>--panel-gap</code>. Al plegarse, el contenido del módulo se mueve con una transformación. De 768 a 1023 px la barra lateral abierta pasa por encima del módulo con el fondo de la superposición de hoy. Una herramienta que se compone a la altura toma lo que la ventana deja (<code>.is-fill</code>). Una segunda disposición para una herramienta hecha de paneles (<code>.is-panels</code>): el encabezado sobre el suelo, como en todas partes, y debajo los paneles de la herramienta, que se desplazan ellos y no el módulo. Hasta el 2026-12-22 el módulo era un panel suelto (<code>.frame-module-ground</code>, eliminado). Las duraciones son 0 con movimiento reducido; sin <code>@property</code> cada estado cambia de golpe. <code>.frame</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop</code> y <code>/wf/shell/desktop-panels</code>.</td>
 </tr>
 <tr>
 <td><code>Layout/Cross</code></td>
