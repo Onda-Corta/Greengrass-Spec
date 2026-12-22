@@ -364,12 +364,17 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
    .sb, .rail-item, .rail-sep and .flyout for Core's frame (2026-12-21). */
 .sidebar { --sidebar-fold: 0; --fr-acct-rows: 4; --fr-acct-seps: 2;
   --fr-acct-h: calc(var(--fr-title-h, 0px) * (1 - var(--sidebar-fold)) + var(--fr-acct-rows) * var(--fr-pitch) + var(--fr-acct-seps) * 9px + 4px);
-  position: relative; z-index: 2; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+  position: relative; z-index: 2; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: clip;
   width: calc(var(--fr-w) - var(--fr-d) * var(--sidebar-fold));
   transition: --sidebar-fold var(--duration-panel) var(--easing-panel), box-shadow var(--duration-panel) var(--easing-panel); }
 .sidebar.is-rail, .frame[data-sidebar="collapsed"] .sidebar { --sidebar-fold: 1; }
 .sidebar-top { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
-.sidebar-part { flex: none; overflow: hidden; }
+/* The sidebar and its parts are laid out at the open width and cut by the rail's: clip, not hidden, because a
+   hidden box is still a scroll container, and on the rail the browser scrolled the strip and the foot sideways to
+   bring the account's rows or a focused control into view, sliding the logo and the foot's buttons out of the rail.
+   The navigation scrolls on its block axis, so it keeps overflow-x: hidden; a script puts any sideways scroll of it
+   back (frame-demo.js; the platform's layout). */
+.sidebar-part { flex: none; overflow: clip; }
 .sidebar-part-in { width: var(--fr-w); }
 .sidebar-nav { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; --account-nav: 0;
   max-height: calc(var(--fr-nav-natural, 100cqh) - var(--fr-acct-h) * var(--account-nav)); transition: --account-nav var(--duration-menu) var(--easing-panel); }
@@ -424,7 +429,9 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .sidebar-account > .icon { opacity: clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1); transform: rotate(calc(180deg * var(--account-open))); }
 .sidebar-foot .sidebar-toggle { position: absolute; inset-inline-end: var(--space-3); inset-block-end: calc(var(--space-3) + (var(--fr-account) - var(--fr-tg)) / 2 * (1 - var(--sidebar-fold)));
   width: var(--fr-tg); min-height: var(--fr-tg); transform: translateX(calc((var(--fr-r) / 2 - var(--fr-w) + var(--space-3) + var(--fr-tg) / 2) * var(--sidebar-fold) * var(--fr-ix))); }
-.sidebar-toggle .icon { transform: scaleX(var(--fr-ix)) rotate(calc(180deg * var(--sidebar-fold))); }
+/* The chevron turns on the fold in both directions. The second selector outweighs the mirror for direction-aware
+   icons ([dir="rtl"] .icon[data-dir], above), which would otherwise replace the turn under dir="rtl". */
+.sidebar-toggle .icon, [dir="rtl"] .sidebar-toggle .icon[data-dir] { transform: scaleX(var(--fr-ix)) rotate(calc(180deg * var(--sidebar-fold))); }
 .sidebar-account-rows { position: relative; flex: none; height: calc(var(--fr-acct-h) * var(--account-open)); }
 .sidebar-account-rows > * { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: calc(var(--fr-w) - 2 * var(--space-3) - var(--fr-d) * var(--sidebar-fold));
   transform: translateY(calc((var(--fr-title-h, 0px) * (1 - var(--sidebar-fold)) * var(--fr-after-title, 1) + var(--row-i) * var(--fr-pitch) + var(--sep-i) * 9px) * var(--account-open)));
