@@ -125,7 +125,7 @@ Componentes estructurales que organizan el contenido de la página.
 
 | Componente | Descripción | Notas |
 |-----------|-------------|-------|
-| `Layout/Shell` | El marco de la aplicación de nivel superior (barra superior + barra lateral + contenido). | Barra lateral adaptable al rol. Ver navigation-model.md. |
+| `Layout/Shell` | El marco de la aplicación de nivel superior (barra superior + barra lateral + contenido). | Barra lateral adaptable al rol. Ver navigation-model.md. Lo sustituye `Layout/AppFrame` en el marco de Core (2026-12-21); se conserva hasta que los consumidores cambien, y los wireframes del corpus todavía lo dibujan (`.app`, `.hdr`, `.sb`). |
 | `Layout/FieldShell` | Marco del modo de campo (barra superior de campo + contenido de la tarea + acciones). | Pantalla completa exclusiva. |
 | `Layout/PortalShell` | Marco del portal de simpatizantes (barra superior mínima + contenido). | Navegación simplificada. |
 | `Layout/WizardShell` | Marco del asistente (encabezado de progreso + contenido del paso + navegación). | Reemplaza la barra lateral por los pasos. |
@@ -140,7 +140,10 @@ Componentes estructurales que organizan el contenido de la página.
 | `Layout/ModuleHeader` | El encabezado sobre un módulo del marco de la aplicación: el nombre del módulo y sus distintivos, la dirección de la herramienta y las acciones del marco. Lo dibuja el marco, y la página debajo no dibuja un título propio. | En la dirección propia del módulo, el módulo lo dibuja sin dirección ni acciones. En el teléfono: nombre y distintivos, acciones solo con icono. `.module-head` en `site-wf/assets/wf.css`; ver `/wf/shell/module-header`. |
 | `Layout/ModuleToolbar` | Los controles propios de un módulo, en una fila bajo su encabezado: sus pestañas al principio, sus herramientas al final. | La superficie y el margen lateral del encabezado, para que las pestañas queden alineadas bajo el nombre del módulo. Un módulo sin controles propios no la dibuja. `.module-toolbar`. |
 | `Layout/ModuleFooter` | La firma al pie de cada página del marco de la aplicación, después del contenido del módulo: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Cada módulo la lleva, como lleva su encabezado, y también las páginas propias del marco y las de inicio de sesión. | La regla: una línea, literal y sin traducir en todos los idiomas, nunca fija a la ventana, nada dibujado debajo. Un módulo enmarcado dentro de otra página no la dibuja, porque el marco ya tiene una. La bandera es el emoji, así que un lector de pantalla la lee como «bandera: Puerto Rico». `.module-foot` en `site-wf/assets/wf.css`; ver `/wf/shell/module-header`. |
-| `Layout/BrandStrip` | La franja arriba de la barra lateral, en los colores del cliente: la redonda de Onda Corta (el botón que cambia de pack dentro del cliente), el logo de la organización, su nombre en dos líneas y el botón de contraer. Llegó con la base de Onda Corta (2026-12-20). | Lee `--brand-field`, `--brand-on-field` y `--brand-mark`, que fija la piel del cliente. Mide lo mismo que la cabecera del módulo que tiene al lado y nunca menos de `--header-height`, así que sus bordes de abajo caen en la misma línea; en el teléfono, `--header-height`. La caja del logo mide 36 px: un SVG de una tinta dibujado como máscara en el color del nombre, sin recuadro (`.is-mark`, la dirección en `--brand-logo`), o si no la inicial en tinta neutra sobre un recuadro blanco, nunca en el color de la franja. La redonda se dibuja a 14 px; su botón ocupa todo el alto de la franja y se ensancha a `--touch-target-min` con un puntero grueso. `.brand-strip` en `site-wf/assets/wf.css`; ver `/wf/shell/brand-strip`. |
+| `Layout/BrandStrip` | La franja arriba de la barra lateral, en los colores del cliente: la redonda de Onda Corta (el botón que cambia de pack dentro del cliente), el logo de la organización, su nombre en dos líneas y el botón de contraer. Llegó con la base de Onda Corta (2026-12-20). | Lee `--brand-field`, `--brand-on-field` y `--brand-mark`, que fija la piel del cliente. Mide lo mismo que la cabecera del módulo que tiene al lado y nunca menos de `--header-height`, así que sus bordes de abajo caen en la misma línea; en el teléfono, `--header-height`. La caja del logo mide 36 px: un SVG de una tinta dibujado como máscara en el color del nombre, sin recuadro (`.is-mark`, la dirección en `--brand-logo`), o si no la inicial en tinta neutra sobre un recuadro blanco, nunca en el color de la franja. La redonda se dibuja a 14 px; su botón ocupa todo el alto de la franja y se ensancha a `--touch-target-min` con un puntero grueso. `.brand-strip` en `site-wf/assets/wf.css`; ver `/wf/shell/brand-strip`. Sin el botón de contraer (paneles sueltos, 2026-12-21): la franja de la `Navigation/Sidebar` de una sola capa (`.sidebar-strip`, el logo dentro de un `.brand-link`) mide 71 px en los dos estados; al plegarse, la redonda y el nombre se desvanecen y el logo se desliza al centro del riel. Con un solo titular la redonda se dibuja y no es un control. Sustituye a la franja con el botón de contraer (2026-12-21), que se conserva hasta que los consumidores cambien. |
+| `Layout/Panel` | El panel suelto: una superficie elevada con borde fino y esquinas de `--radius-2xl`, apoyada sobre el suelo a `--panel-gap` de todo. Llegó con los paneles sueltos de Core (2026-12-21). | Mide lo que su contenido, salvo que sea el panel de un módulo que ocupa todo el alto. Sin sombra al lado de otro panel; `--elevation-3` cuando queda encima de uno (`.is-over`). No es `Layout/Card`, que va dentro de una página con `--radius-lg`. `.loose-panel` en `site-wf/assets/wf.css`; ver `/wf/shell/desktop`. |
+| `Layout/AppFrame` | El marco de Core como paneles sueltos: el suelo, la barra lateral y el módulo como paneles, y los tres números que los mueven (el plegado de la barra lateral, el panel de titulares, la cuenta; en el teléfono, la navegación). Llegó con los paneles sueltos de Core (2026-12-21). | Los estados son atributos de `.frame`: `data-sidebar`, `data-open`, `data-nav`. Al plegarse, el panel del módulo (una caja vacía detrás de su contenido) cambia de ancho y el contenido se mueve con una transformación, así que su borde lejano queda cortado un instante. De 768 a 1023 px la barra lateral abierta pasa por encima del módulo con el fondo de la superposición de hoy. Un módulo que ocupa todo el alto toma el alto disponible (`.is-fill`). Una segunda disposición para una herramienta hecha de paneles (`.is-panels`): el encabezado del módulo es su propio panel y los paneles de la herramienta van sobre el suelo, debajo. Las duraciones son 0 con movimiento reducido; sin `@property` cada estado cambia de golpe. `.frame` en `site-wf/assets/wf.css`; ver `/wf/shell/desktop` y `/wf/shell/desktop-panels`. |
+| `Layout/Cross` | El escenario del cruce: una primera vista, un panel suelto que cambia de lado y una segunda vista, uno al lado del otro en una sola tira. En el cruce la tira se desliza lo que mide la primera vista más el hueco, así que la primera vista sale por el borde `inline-start` mientras la segunda entra por el otro, y el panel termina donde estaba la primera vista. Se construyó primero para el Builder (`Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`, decisiones 11, 13, 14, 20 y 22, 2026-12-21). | Un solo número, `--x` en `.cross`, con `--duration-panel` y `--easing-panel`. Empuja, nunca barre: solo recorta el canto del propio escenario. El panel mide lo que su contenido en cada instante, porque cada parte suya que cambia de alto es un `calc()` de `--x`; su cabecera y su pie llevan una capa de antes y otra de después cuyas opacidades suman 1. El escenario toma su alto de la página (una herramienta que ocupa el alto le da el alto disponible). Por debajo de 768 px las tres son pantallas que se empujan con el mismo reloj (`--v`), y antes del cruce el panel es una hoja que sube desde el pie del escenario (`--s`, `--duration-menu`); cruzar desde esa hoja hace su salida y el empuje a la vez, en `--duration-panel`. Se invierte con `dir="rtl"`. Sin `@property` los estados cambian de golpe. `.cross` en `site-wf/assets/wf.css`; ver `/wf/shell/cross` y `/wf/shell/motion`. |
 
 ### 6. Navegación
 
@@ -148,16 +151,20 @@ Componentes que ayudan a moverse por la aplicación.
 
 | Componente | Descripción | Notas |
 |-----------|-------------|-------|
-| `Nav/Sidebar` | Barra lateral de escritorio con secciones adaptables al rol. | Plegable, con elementos agrupados. |
+| `Nav/Sidebar` | Barra lateral de escritorio con secciones adaptables al rol. | Plegable, con elementos agrupados. La sustituye `Navigation/Sidebar` (2026-12-21); se conserva hasta que los consumidores cambien (`.sb`, `.rail-item`, `.flyout`). |
 | `Nav/SidebarItem` | Elemento de navegación individual de la barra lateral. | default, active, with-badge, disabled (sin conexión) |
 | `Nav/SidebarSection` | Encabezado de grupo plegable en la barra lateral. | expanded, collapsed |
-| `Nav/BottomTabBar` | Navegación inferior de móvil. Pestañas adaptables al rol. | |
+| `Nav/BottomTabBar` | Navegación inferior de móvil. Pestañas adaptables al rol. | En el marco de Core se dibuja dentro de `Navigation/TabBar`, como panel suelto (2026-12-21). |
 | `Nav/BottomTab` | Pestaña individual de la barra inferior. | default, active, with-badge |
 | `Nav/Breadcrumb` | Ruta de navegación para las jerarquías profundas. | |
 | `Nav/Pagination` | Navegación por páginas en las listas. | |
 | `Nav/StepIndicator` | Indicador de pasos de un asistente o un proceso. | pending, active, complete, error |
 | `Nav/Tabs` | Barra horizontal de pestañas para las secciones de contenido. | |
 | `Nav/Tab` | Pestaña individual. | default, active, disabled |
+| `Navigation/Sidebar` | La barra lateral de Core como un solo panel suelto que se estrecha de 272 a 64 px: la franja de marca, las secciones y `Navigation/SidebarFoot`. Llegó con los paneles sueltos de Core (2026-12-21). | La mueve un solo número (`--sidebar-fold`: 0 abierta, 1 riel), y su ancho, el de las filas, el alto de los encabezados de sección y el del pie son cada uno un `calc()` de ese número, así que el alto del panel lo sigue solo. El riel es el mismo marcado en el otro extremo: cada icono se queda donde está y las etiquetas se desvanecen, en `--duration-panel`. El riel muestra los 15 iconos de módulo con reglas entre secciones; cada uno dice su nombre en un globo de ayuda (`.tooltip`) al pasar el puntero y al recibir el foco, y en una pantalla baja el riel se desplaza. Las secciones se pliegan en `--duration-fold`: cada fila sube al lugar de la primera y se desvanece. `.sidebar` en `site-wf/assets/wf.css`; ver `/wf/shell/desktop` y `/wf/shell/desktop-collapsed`. |
+| `Navigation/SidebarFoot` | El pie de la barra lateral: el botón de la cuenta, el de contraer a su lado y las filas de la cuenta, que se despliegan encima del botón. Llegó con los paneles sueltos de Core (2026-12-21). | La cuenta no tiene panel: sus filas salen del botón en `--duration-menu`, el pie crece lo que miden y la navegación cede ese mismo alto. El botón corta el nombre hacia los 18 caracteres; el nombre completo es la primera fila, un título y no un control, y el globo de ayuda del botón. En el riel, el botón de contraer se desliza debajo del avatar. `.sidebar-foot`. |
+| `Navigation/PrincipalPanel` | Los grupos del selector de titulares (organización, candidaturas, comités, marcas) en un panel suelto que entra desde el borde `inline-start`. Llegó con los paneles sueltos de Core (2026-12-21). | Lo abre la redonda, o el logo en el riel. Desplaza la barra lateral y el módulo hacia el final de la línea lo que mide él, en `--duration-menu`. Con un solo titular no hay panel: la redonda se dibuja y no es un control. `.principals` en `site-wf/assets/wf.css`; ver `/wf/shell/desktop?open=principal`. |
+| `Navigation/TabBar` | En el teléfono, la barra de pestañas como panel suelto al pie de la pantalla: cuatro módulos y «Más». Llegó con los paneles sueltos de Core (2026-12-21). | A `--panel-gap` de los bordes y del módulo. «Más» trae la navegación desde el borde `inline-start` como panel suelto y desplaza el módulo hacia el final de la línea, dejando a la vista una tira de él; la barra de pestañas se queda, con «Más» marcado. `.tabbar-panel` alrededor de `.tabbar`; ver `/wf/shell/mobile-more` y `/wf/shell/mobile-tabs`. |
 
 ### 7. Presentación de datos
 
@@ -206,6 +213,7 @@ Componentes que aparecen sobre la capa de contenido principal.
 | `Overlay/ConfirmDialog` | Modal con confirmar y cancelar para las acciones destructivas. | default, danger |
 | `Overlay/NotificationDrawer` | Bandeja de notificaciones que se despliega. | |
 | `Overlay/CommandPalette` | Superposición para buscarlo todo (Cmd+K). | |
+| `Overlay/PanelSheet` | Una hoja que sube desde el pie de un panel suelto, dentro del panel, sobre sus filas: «Añadir piezas» en el Builder. | Un solo número, `--sh` en el panel (`.panel-sheet-host[data-panel-sheet="open"]`), con `--duration-menu` y `--easing-panel`. La hoja sube desde debajo del pie; solo la recorta el canto del panel, y el fondo de la superposición, dentro del panel, cubre lo que deja a la vista. Un panel corto crece de forma continua hasta el alto de la hoja, que la página mide una vez en `--panel-sheet-h`. `.panel-sheet` en `site-wf/assets/wf.css`; ver `/wf/shell/cross`. |
 
 ### 10. Mensajería
 
@@ -312,18 +320,18 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Tipografía | 7 | Renderizado de texto |
 | Botones | 8 | Disparadores interactivos |
 | Formularios | 16 | Entrada de datos |
-| Maquetación | 16 | Estructura |
-| Navegación | 10 | Movimiento |
+| Maquetación | 19 | Estructura |
+| Navegación | 14 | Movimiento |
 | Presentación de datos | 12 | Presentación de datos |
 | Retroalimentación | 7 | Comunicación de estado |
-| Superposiciones | 8 | Elementos en capas |
+| Superposiciones | 9 | Elementos en capas |
 | Mensajería | 7 | Propios del chat |
 | Modo de campo | 10 | Propios del campo |
 | Panel | 7 | Propios del panel |
 | Especializados | 13 | Propios de una funcionalidad |
-| **Total** | **~129** | |
+| **Total** | **~137** | |
 
-Unos **129 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
+Unos **137 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
 
 ---
 

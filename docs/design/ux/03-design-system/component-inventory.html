@@ -386,7 +386,7 @@ Button/Danger
 <tr>
 <td><code>Layout/Shell</code></td>
 <td>The top-level app shell (header + sidebar + content).</td>
-<td>Role-adaptive sidebar. See <a href="http://navigation-model.md" target="_blank" rel="noopener noreferrer">navigation-model.md</a>.</td>
+<td>Role-adaptive sidebar. See <a href="http://navigation-model.md" target="_blank" rel="noopener noreferrer">navigation-model.md</a>. Superseded by <code>Layout/AppFrame</code> for Core's frame (2026-12-21); kept until consumers switch, and the corpus's wireframes still draw it (<code>.app</code>, <code>.hdr</code>, <code>.sb</code>).</td>
 </tr>
 <tr>
 <td><code>Layout/FieldShell</code></td>
@@ -461,7 +461,22 @@ Button/Danger
 <tr>
 <td><code>Layout/BrandStrip</code></td>
 <td>The strip at the top of the sidebar in the client's colours: the Onda Corta round mark (the button that switches pack within the client), the organization's logo, its name in two lines, and the collapse button. Added with the Onda Corta base (2026-12-20).</td>
-<td>Reads <code>--brand-field</code>, <code>--brand-on-field</code> and <code>--brand-mark</code>, which the client's skin sets. As tall as the module header beside it and never under <code>--header-height</code>, so their bottom edges share one line; on a phone, <code>--header-height</code>. The logo box is 36 px: a one-colour SVG drawn as a mask in the name's colour with no tile (<code>.is-mark</code>, address in <code>--brand-logo</code>), or else the initial in neutral ink on a white tile, never in the strip's colour. The mark is drawn at 14 px; its button runs the strip's full height and widens to <code>--touch-target-min</code> under a coarse pointer. <code>.brand-strip</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/brand-strip</code>.</td>
+<td>Reads <code>--brand-field</code>, <code>--brand-on-field</code> and <code>--brand-mark</code>, which the client's skin sets. As tall as the module header beside it and never under <code>--header-height</code>, so their bottom edges share one line; on a phone, <code>--header-height</code>. The logo box is 36 px: a one-colour SVG drawn as a mask in the name's colour with no tile (<code>.is-mark</code>, address in <code>--brand-logo</code>), or else the initial in neutral ink on a white tile, never in the strip's colour. The mark is drawn at 14 px; its button runs the strip's full height and widens to <code>--touch-target-min</code> under a coarse pointer. <code>.brand-strip</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/brand-strip</code>. Without the collapse button (core-panels, 2026-12-21): the strip of the one-layer <code>Navigation/Sidebar</code> (<code>.sidebar-strip</code>, the logo inside a <code>.brand-link</code>) is 71 px tall in both states; on the fold the round mark and the name fade and the logo slides to the rail's centre. With one principal the mark is drawn and is not a control. The strip with the collapse button is superseded by it (2026-12-21); kept until consumers switch.</td>
+</tr>
+<tr>
+<td><code>Layout/Panel</code></td>
+<td>The loose panel: a raised surface edged by a hairline, with <code>--radius-2xl</code> corners, set on the ground <code>--panel-gap</code> from everything. Added for Core's loose panels (2026-12-21).</td>
+<td>As tall as its content, unless it is the panel of a module that fills the height. No shadow beside another panel; <code>--elevation-3</code> when it sits over one (<code>.is-over</code>). Not <code>Layout/Card</code>, which sits inside a page at <code>--radius-lg</code>. <code>.loose-panel</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop</code>.</td>
+</tr>
+<tr>
+<td><code>Layout/AppFrame</code></td>
+<td>Core's frame as loose panels: the ground, the sidebar and the module as panels, and the three numbers that move them (the sidebar's fold, the principals panel, the account; on a phone, the navigation). Added for Core's loose panels (2026-12-21).</td>
+<td>The states are attributes on <code>.frame</code>: <code>data-sidebar</code>, <code>data-open</code>, <code>data-nav</code>. On the fold the module's panel (an empty box behind its content) changes width and the content moves by a transform, so its far edge is cut for a moment. From 768 to 1023 px the open sidebar goes over the module with today's scrim. A module that fills the height takes the available height (<code>.is-fill</code>). A second arrangement for a tool made of panels (<code>.is-panels</code>): the module's header is its own panel and the tool's panels sit on the ground under it. Durations are 0 under reduced motion; without <code>@property</code> each state changes at once. <code>.frame</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop</code> and <code>/wf/shell/desktop-panels</code>.</td>
+</tr>
+<tr>
+<td><code>Layout/Cross</code></td>
+<td>The crossing stage: a first view, a loose panel that changes sides, and a second view, side by side as one strip. On the cross the strip slides by the first view's width plus the gap, so the first view leaves by the inline-start edge as the second enters from the other, and the panel ends where the first view was. First built for the Builder (<code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>, decisions 11, 13, 14, 20 and 22, 2026-12-21).</td>
+<td>One number, <code>--x</code> on <code>.cross</code>, on <code>--duration-panel</code> and <code>--easing-panel</code>. A push, never a wipe: only the stage's own edge cuts anything. The panel is as tall as its content at every instant, because each part of it that changes height is a <code>calc()</code> of <code>--x</code>; its head and foot hold a before and an after layer whose opacities sum to 1. The stage takes its height from the page (a tool that fills the height gives it the available height). Under 768 px the three are screens that push on the same clock (<code>--v</code>), and before the cross the panel is a sheet that rises from the stage's foot (<code>--s</code>, <code>--duration-menu</code>); crossing from that sheet runs its exit and the push together, in <code>--duration-panel</code>. Flips under <code>dir=&quot;rtl&quot;</code>. Without <code>@property</code> the states change at once. <code>.cross</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/cross</code> and <code>/wf/shell/motion</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -479,7 +494,7 @@ Button/Danger
 <tr>
 <td><code>Nav/Sidebar</code></td>
 <td>Desktop sidebar with role-adaptive sections.</td>
-<td>Collapsible, grouped items.</td>
+<td>Collapsible, grouped items. Superseded by <code>Navigation/Sidebar</code> (2026-12-21); kept until consumers switch (<code>.sb</code>, <code>.rail-item</code>, <code>.flyout</code>).</td>
 </tr>
 <tr>
 <td><code>Nav/SidebarItem</code></td>
@@ -494,7 +509,7 @@ Button/Danger
 <tr>
 <td><code>Nav/BottomTabBar</code></td>
 <td>Mobile bottom navigation. Role-adaptive tabs.</td>
-<td></td>
+<td>In Core's frame it is drawn inside <code>Navigation/TabBar</code>, as a loose panel (2026-12-21).</td>
 </tr>
 <tr>
 <td><code>Nav/BottomTab</code></td>
@@ -525,6 +540,26 @@ Button/Danger
 <td><code>Nav/Tab</code></td>
 <td>Individual tab.</td>
 <td>default, active, disabled</td>
+</tr>
+<tr>
+<td><code>Navigation/Sidebar</code></td>
+<td>Core's sidebar as one loose panel that narrows from 272 to 64 px: the brand strip, the sections, and <code>Navigation/SidebarFoot</code>. Added for Core's loose panels (2026-12-21).</td>
+<td>One number drives it (<code>--sidebar-fold</code>: 0 open, 1 rail), and its width, the rows' widths, the section heads' heights and the foot's height are each a <code>calc()</code> of it, so the panel's height follows. The rail is the same markup at the other end: every icon stays where it is and the labels fade, on <code>--duration-panel</code>. The rail shows the 15 module icons with section rules; each names itself in a tooltip (<code>.tooltip</code>) on hover and focus, and on a short screen the rail scrolls. Sections fold on <code>--duration-fold</code>: each row rises to the first row's place and fades. <code>.sidebar</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop</code> and <code>/wf/shell/desktop-collapsed</code>.</td>
+</tr>
+<tr>
+<td><code>Navigation/SidebarFoot</code></td>
+<td>The sidebar's foot: the account button, the collapse button beside it, and the account's rows, which unfold above the button. Added for Core's loose panels (2026-12-21).</td>
+<td>The account has no panel: its rows rise out of the button on <code>--duration-menu</code>, the foot grows by their height and the navigation gives up the same height. The button cuts the name at about 18 characters; the full name is the first row, a title and not a control, and the button's tooltip. On the rail the collapse button slides under the avatar. <code>.sidebar-foot</code>.</td>
+</tr>
+<tr>
+<td><code>Navigation/PrincipalPanel</code></td>
+<td>The principals picker's groups (organization, candidacies, committees, brands) in a loose panel that enters from the inline-start edge. Added for Core's loose panels (2026-12-21).</td>
+<td>Opened by the round mark, or by the logo on the rail. It moves the sidebar and the module toward the inline end by its own width, on <code>--duration-menu</code>. With one principal there is no panel: the mark is drawn and is not a control. <code>.principals</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/desktop?open=principal</code>.</td>
+</tr>
+<tr>
+<td><code>Navigation/TabBar</code></td>
+<td>On a phone, the tab bar as a loose panel at the foot of the screen: four modules and «Más». Added for Core's loose panels (2026-12-21).</td>
+<td><code>--panel-gap</code> from the edges and from the module. «Más» brings the navigation in from the inline-start edge as a loose panel and moves the module toward the inline end, leaving a strip of it; the tab bar stays, with «Más» marked. <code>.tabbar-panel</code> around <code>.tabbar</code>; see <code>/wf/shell/mobile-more</code> and <code>/wf/shell/mobile-tabs</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -699,6 +734,11 @@ Button/Danger
 <td><code>Overlay/CommandPalette</code></td>
 <td>Search-everything overlay (Cmd+K).</td>
 <td></td>
+</tr>
+<tr>
+<td><code>Overlay/PanelSheet</code></td>
+<td>A sheet that rises from a loose panel's foot, inside the panel, over its rows: the Builder's «Añadir piezas».</td>
+<td>One number, <code>--sh</code> on the panel (<code>.panel-sheet-host[data-panel-sheet=&quot;open&quot;]</code>), on <code>--duration-menu</code> and <code>--easing-panel</code>. The sheet translates up from under the foot; the panel's edge is the only one that cuts it, and a scrim inside the panel covers what it leaves. A short panel grows continuously to the sheet's height, which the page measures once into <code>--panel-sheet-h</code>. <code>.panel-sheet</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/cross</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1018,12 +1058,12 @@ Button/Danger
 </tr>
 <tr>
 <td>Layout</td>
-<td>16</td>
+<td>19</td>
 <td>Structure</td>
 </tr>
 <tr>
 <td>Navigation</td>
-<td>10</td>
+<td>14</td>
 <td>Movement</td>
 </tr>
 <tr>
@@ -1038,7 +1078,7 @@ Button/Danger
 </tr>
 <tr>
 <td>Overlays</td>
-<td>8</td>
+<td>9</td>
 <td>Layered elements</td>
 </tr>
 <tr>
@@ -1063,12 +1103,12 @@ Button/Danger
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~129</strong></td>
+<td><strong>~137</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Approximately <strong>129 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
+<p>Approximately <strong>137 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
 <hr>
 <h2 id="open-questions" tabindex="-1"><a class="heading-anchor" href="#open-questions" aria-hidden="true">#</a> Open Questions</h2>
 <ol>

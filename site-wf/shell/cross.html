@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The crossing stage and the panel sheet · GreenGrass wireframes</title>
+<script>
+// ?solo=<id> shows one specimen and nothing else (the phone and dark frames below load this page that way);
+// ?modo=dark draws it in dark mode; ?dir=rtl mirrors it.
+// Freezing, for screenshots: ?x=0..1 the cross, ?v=0..1 the phone's push to the second view, ?s=0..1 the
+// phone's sheet, ?sh=0..1 the panel sheet, with ?desde=hoja to freeze a cross that starts from the phone's sheet.
+(function () { var q = new URLSearchParams(location.search), d = document.documentElement;
+  if (q.get('modo') === 'dark') d.setAttribute('data-color-mode', 'dark');
+  if (q.get('dir') === 'rtl') d.setAttribute('dir', 'rtl');
+  if (q.get('solo')) d.setAttribute('data-solo', q.get('solo')); })();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+ body { background: var(--color-surface); color: var(--color-text); }
+ .doc { max-width: 80rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+ .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); font-family: var(--font-display); letter-spacing: -0.02em; }
+ .doc > h2 { font-size: var(--text-xl); line-height: var(--text-xl-leading); margin-block-start: var(--space-6); }
+ .doc > p, .doc li { max-width: 75ch; }
+ .doc code { font-family: var(--font-mono); font-size: var(--text-xs); }
+ .spec { display: flex; flex-direction: column; gap: var(--space-2); }
+ .spec > .label { font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 75ch; }
+ .spec > .label b { color: var(--color-text); font-weight: var(--font-semibold); }
+ .tools { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+ .readout { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-secondary); }
+
+ /* The ground the stage stands on; on this page the stage gets a fixed height instead of the window's. */
+ .ground { background: var(--color-surface-sunken); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--panel-gap); display: flex; flex-direction: column; }
+ .ground > .cross { height: 34rem; flex: none; }
+ .cross.is-snap, .cross.is-snap * { transition: none !important; }
+ .cross[data-frozen] .cross-view, .cross[data-frozen] .cross-panel { visibility: visible !important; }
+
+ /* Sample content inside the stage */
+ .first-in { padding: var(--space-8) var(--space-10); display: flex; flex-direction: column; gap: var(--space-4); }
+ .first-in h2, .second-in h2 { font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); line-height: var(--text-2xl-leading); letter-spacing: -0.02em; }
+ .first-in .field { min-height: 9rem; border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-md); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+ .second-in { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+ .second-in .box { aspect-ratio: 16 / 9; max-width: 32rem; border-radius: var(--radius-lg); background: var(--color-surface-sunken); border: var(--border-width) solid var(--color-border); }
+ .sample { display: inline-flex; align-self: flex-start; padding: 0 var(--space-1); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-sm); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); }
+ .muted { color: var(--color-text-secondary); }
+ .ha { height: var(--cross-head-a); display: flex; align-items: center; gap: var(--space-2); padding-inline: var(--space-4) var(--space-2); }
+ .ha h3 { font-size: var(--text-lg); line-height: var(--text-lg-leading); font-weight: var(--font-bold); }
+ .ha .muted { font-size: var(--text-sm); flex: 1; }
+ .ha .done { display: none; }
+ .hb-back { display: flex; align-items: center; gap: var(--space-1); height: 40px; width: 100%; padding-inline: var(--space-3) var(--space-4); border-block-end: var(--border-width) solid var(--color-border); color: var(--color-text-link); font-size: var(--text-sm); font-weight: var(--font-semibold); outline-offset: -2px; }
+ .hb-line { height: 52px; display: flex; align-items: center; padding-inline: var(--space-4); font-size: var(--text-sm); color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .cross-foot > div { padding: var(--space-4); display: flex; gap: var(--space-2); }
+ .cross-foot > .cross-b { padding-block: var(--space-3); }
+ .cross-foot .cross-a .btn { flex: 1; justify-content: center; }
+ .pic { flex: none; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-sm); border: var(--border-width) solid var(--color-border-strong); background: var(--color-surface-raised); }
+ .is-kept .pic { border-color: var(--color-primary); background: var(--color-primary-subtle); }
+ .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .is-kept .nm { font-weight: var(--font-semibold); }
+ .end { flex: none; display: grid; place-items: center end; }
+ .end > * { grid-area: 1 / 1; }
+ .st { font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); white-space: nowrap; }
+ .checkbox:not(.on) .icon { display: none; }
+ .mbar { display: none; }
+ .sheet-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--cross-row, 36px); padding-inline: var(--space-4); font-size: var(--text-sm); text-align: start; }
+ .sheet-row:hover { background: var(--color-surface-sunken); }
+ @media (pointer: coarse) { .cross { --cross-foot-a: 81px; --cross-foot-b: 73px; } .cross-foot .btn, .hb-back { min-height: var(--touch-target-min); } .hb-back { height: var(--touch-target-min); } .cross { --cross-head-b: 101px; } .sheet-row { min-height: var(--touch-target-min); } }
+ @media (max-width: 767.98px) {
+  .doc { padding: var(--space-6) var(--space-4); }
+  .first-in { padding: var(--space-5) var(--space-4); }
+  .mbar { display: flex; flex: none; padding: var(--space-3) var(--space-4); border-block-start: var(--border-width) solid var(--color-border); }
+  .mbar .btn { flex: 1; justify-content: space-between; min-height: var(--touch-target-min); }
+  .cross[data-mode="first"] .ha .done { display: inline-flex; }
+  .second-back { display: flex; align-items: center; gap: var(--space-1); min-height: var(--touch-target-min); padding-inline: var(--space-3) var(--space-4); border-block-end: var(--border-width) solid var(--color-border); color: var(--color-text-link); font-size: var(--text-sm); font-weight: var(--font-semibold); }
+ }
+ .second-back { display: none; }
+ .frames { display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: flex-start; }
+ .frames figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+ .frames figcaption { font-size: var(--text-xs); color: var(--color-text-secondary); max-width: 390px; }
+ iframe { max-width: 100%; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); }
+
+ /* One specimen alone, edge to edge: the stage takes the window's height */
+ :root[data-solo] .doc { padding: 0; max-width: none; gap: 0; }
+ :root[data-solo] .doc > :not(.spec), :root[data-solo] .spec > :not(.ground) { display: none; }
+ :root[data-solo] .spec { display: none; }
+ :root[data-solo="tres"] #tres, :root[data-solo="catorce"] #catorce, :root[data-solo="hoja"] #hoja { display: flex; }
+ :root[data-solo] .ground { border: 0; border-radius: 0; height: 100vh; height: 100dvh; }
+ :root[data-solo] .ground > .cross { height: auto; flex: 1 1 0; }
+</style>
+</head>
+<body>
+<main class="doc">
+<h1>The crossing stage and the panel sheet</h1>
+<p class="muted"><code>Layout/Cross</code> and <code>Overlay/PanelSheet</code> in <code>design/ux/03-design-system/component-inventory.md</code>, styled by <code>.cross</code> and <code>.panel-sheet</code> in <a href="../assets/wf.css">assets/wf.css</a>. A first view, a loose panel and a second view stand side by side as one strip. On the cross the strip slides by the first view’s width plus the gap: the first view leaves by the inline-start edge, the panel takes its place, and the second view enters from the other edge. Nothing is cut but the stage’s own edge. One number moves it, <code>--x</code> on <code>.cross</code>, on <code>--duration-panel</code> and <code>--easing-panel</code>. The panel is as tall as its content at every instant, and its head and foot cross-fade with opacities that sum to 1. Under 768 px the three are screens that push on the same clock, and before the cross the panel is a sheet that rises from the stage’s foot; crossing from it runs the sheet’s exit and the push together. The panel sheet rises from a panel’s foot inside the panel, on <code>--duration-menu</code>. Built from the Builder’s reference in the platform’s plan <code>docs/plans/core-panels-v1.md</code> (<code>Onda-Corta/Greengrass</code>, decisions 11, 13, 14, 20 and 22); the content here is placeholder. The address <code>/wf/app/</code> still forwards to the demo app, so this page lives under <code>/wf/shell/</code>. Add <code>?modo=dark</code>, <code>?dir=rtl</code>, or <code>?x=0.5</code> to freeze the cross; every number and its timing is also on <a href="motion">the motion page</a>.</p>
+
+<section class="spec" id="tres">
+ <span class="label"><b>Three rows kept of fourteen.</b> Before the cross every row is a choice; mark or unmark any, then «Continuar». After it only the kept rows remain, taller, and the panel ends after its last row and its foot. «‹ Volver» and «Editar» push back. «Añadir» opens the panel sheet.</span>
+ <div class="ground"><div class="cross" data-cross data-kept="resumen,tabla,boletin"></div></div>
+</section>
+
+<section class="spec" id="catorce">
+ <span class="label"><b>Fourteen rows kept.</b> Opened after the cross. The panel reaches the stage’s height and its rows scroll inside it; its head and foot stay put.</span>
+ <div class="ground"><div class="cross" data-cross data-open data-kept="*"></div></div>
+</section>
+
+<section class="spec" id="hoja">
+ <span class="label"><b>The panel sheet</b> (<code>Overlay/PanelSheet</code>), open over a three-row panel. The panel grows, continuously, to the sheet’s height, which the page measures once into <code>--panel-sheet-h</code>; the scrim covers what the sheet leaves. «Añadir» keeps the marked rows, which grow into the list on <code>--duration-fold</code> as the sheet lowers.</span>
+ <div class="ground"><div class="cross" data-cross data-open data-sheet-open data-kept="resumen,tabla,boletin"></div></div>
+</section>
+
+<section class="spec" id="frames">
+ <span class="label"><b>On a phone and in dark mode.</b> The frames load the specimens above at 390 px. Before the cross, «Elegir» raises the panel as a sheet over the first screen; «Continuar» in the sheet pushes and lowers it in one move. A kept row opens the second screen, which pushes on the same clock.</span>
+ <div class="frames">
+  <figure><iframe data-src="?solo=tres" width="390" height="720" title="Three rows, phone"></iframe><figcaption>390 px: the first screen; «Elegir» opens the sheet</figcaption></figure>
+  <figure><iframe data-src="?solo=tres&amp;s=1" width="390" height="720" title="The phone sheet"></iframe><figcaption>390 px: the sheet risen (<code>?s=1</code>)</figcaption></figure>
+  <figure><iframe data-src="?solo=catorce&amp;v=1" width="390" height="720" title="Second screen, phone"></iframe><figcaption>390 px: the second screen (<code>?v=1</code>)</figcaption></figure>
+  <figure><iframe data-src="?solo=catorce&amp;modo=dark" width="820" height="560" title="Fourteen rows, dark"></iframe><figcaption>820 px, dark</figcaption></figure>
+ </div>
+</section>
+</main>
+<script src="../assets/icons.js"></script>
+<script>
+(function () {
+  'use strict';
+  var d = document.documentElement, Q = new URLSearchParams(location.search), ic = window.ic;
+  var solo = d.getAttribute('data-solo');
+  var phoneQ = matchMedia('(max-width: 767.98px)');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  /* Placeholder content: fourteen generic items in three groups */
+  var ITEMS = [
+    ['Documentos', [['resumen', 'Resumen'], ['nota', 'Nota breve'], ['informe', 'Informe'], ['carta', 'Carta'], ['guia', 'Guía']]],
+    ['Datos', [['tabla', 'Tabla'], ['mapa', 'Mapa'], ['calendario', 'Calendario'], ['contactos', 'Lista de contactos'], ['encuesta', 'Encuesta']]],
+    ['Comunicación', [['boletin', 'Boletín'], ['presentacion', 'Presentación'], ['ficha', 'Ficha'], ['glosario', 'Glosario']]]
+  ];
+  var NAME = {}, ORDER = [];
+  ITEMS.forEach(function (g) { g[1].forEach(function (it) { NAME[it[0]] = it[1]; ORDER.push(it[0]); }); });
+  var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+
+  function template() {
+    var rows = '';
+    ITEMS.forEach(function (g) {
+      rows += '<div class="cross-group" aria-hidden="true"><span>' + esc(g[0]) + '</span></div>';
+      g[1].forEach(function (it) {
+        rows += '<div class="cross-row" data-id="' + it[0] + '"><button class="cross-row-main" type="button" data-a="row">' +
+          '<span class="pic" aria-hidden="true"></span><span class="nm">' + esc(it[1]) + '</span>' +
+          '<span class="end"><span class="checkbox cross-out">' + ic('check', 'sm') + '</span><span class="st cross-in">Lista</span></span></button></div>';
+      });
+    });
+    return '<div class="cross-strip">' +
+      '<section class="cross-view cross-first" aria-label="Primera vista"><div class="cross-scroll"><div class="first-in">' +
+        '<h2>Primera vista</h2><p class="muted">Lo que se escribe y se escoge antes del cruce. El panel de la derecha es la lista de elementos.</p>' +
+        '<div class="field" aria-hidden="true"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:85%"></span><span class="skel skel-line" style="width:40%"></span></div>' +
+        '<span class="sample">Contenido de muestra</span>' +
+        '<div aria-hidden="true" style="display:flex;flex-direction:column;gap:var(--space-2)"><span class="skel skel-line" style="width:55%"></span><span class="skel skel-line" style="width:75%"></span><span class="skel skel-line" style="width:65%"></span></div>' +
+      '</div></div><div class="mbar"><button class="btn btn-secondary" type="button" data-a="sheet-open"><span class="mb-l">Elegir</span>' + ic('chevron-up', 'sm') + '</button></div>' +
+      '<div class="cross-scrim" data-a="sheet-close"></div></section>' +
+      '<section class="cross-panel panel-sheet-host" aria-label="Elementos">' +
+        '<header class="cross-head"><div class="cross-a ha"><h3>Escoge</h3><span class="muted cnt"></span><button class="btn btn-secondary btn-sm done" type="button" data-a="sheet-close">Listo</button></div>' +
+          '<div class="cross-b"><button class="hb-back" type="button" data-a="back">' + ic('chevron-left', 'sm') + 'Volver</button><div class="hb-line">Lo escogido, en una línea</div></div></header>' +
+        '<div class="cross-body">' + rows + '</div>' +
+        '<footer class="cross-foot"><div class="cross-a"><button class="btn btn-primary go" type="button" data-a="go">Continuar</button></div>' +
+          '<div class="cross-b"><button class="btn btn-secondary btn-sm" type="button" data-a="add">' + ic('plus', 'sm') + 'Añadir</button><button class="btn btn-secondary btn-sm" type="button" data-a="back">Editar</button></div></footer>' +
+        '<div class="panel-sheet-scrim" data-a="add-cancel"></div>' +
+        '<div class="panel-sheet" role="dialog" aria-label="Añadir elementos"><div class="panel-sheet-head"><h3>Añadir elementos</h3><button class="btn btn-ghost btn-sm" type="button" data-a="add-cancel">Cancelar</button></div>' +
+          '<div class="panel-sheet-body"></div><div class="panel-sheet-foot"><button class="btn btn-primary btn-sm add-go" type="button" data-a="add-go">Añadir</button></div></div>' +
+      '</section>' +
+      '<section class="cross-view cross-second" aria-label="Segunda vista"><button class="second-back" type="button" data-a="second-back">' + ic('chevron-left', 'sm') + 'Lista</button><div class="cross-scroll"><div class="second-in">' +
+        '<h2 class="sel-name" tabindex="-1"></h2><p class="muted">La segunda vista muestra el elemento elegido en el panel.</p><div class="box" aria-hidden="true"></div>' +
+        '<div aria-hidden="true" style="display:flex;flex-direction:column;gap:var(--space-2)"><span class="skel skel-line" style="width:80%"></span><span class="skel skel-line" style="width:60%"></span></div><span class="sample">Contenido de muestra</span>' +
+      '</div></div></section></div>';
+  }
+
+  function dur(el, name) { var v = parseFloat(getComputedStyle(el).getPropertyValue('--duration-' + name)); return isNaN(v) ? 0 : v; }
+
+  function Cross(el) {
+    el.innerHTML = template();
+    var $ = function (s) { return el.querySelector(s); }, $$ = function (s) { return [].slice.call(el.querySelectorAll(s)); };
+    var k = el.getAttribute('data-kept'), kept = k === '*' ? ORDER.slice() : k.split(',');
+    var st = { x: 0, v: 0, sheet: false, mode: 'first', sel: null, adding: [] };
+    var panel = $('.cross-panel'), first = $('.cross-first'), second = $('.cross-second');
+    function snap(fn) { el.classList.add('is-snap'); fn(); void el.offsetWidth; el.classList.remove('is-snap'); }
+    function phone() { return phoneQ.matches; }
+    function sync() {
+      el.dataset.x = String(st.x); el.dataset.v = String(st.v); el.dataset.mode = st.mode; el.dataset.sheet = st.sheet ? '1' : '0';
+      var ph = phone();
+      $$('.cross-row').forEach(function (r) {
+        var on = kept.indexOf(r.dataset.id) >= 0, b = r.firstChild;
+        r.classList.toggle('is-kept', on);
+        r.querySelector('.checkbox').classList.toggle('on', on);
+        if (st.mode === 'first') { b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', String(on)); b.tabIndex = 0; r.removeAttribute('aria-current'); }
+        else { b.removeAttribute('role'); b.removeAttribute('aria-checked'); b.tabIndex = on ? 0 : -1;
+          if (on && st.sel === r.dataset.id && !ph) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); }
+      });
+      var n = kept.length;
+      $('.cnt').textContent = plural(n, 'marcado', 'marcados');
+      $('.go').textContent = n ? 'Continuar con ' + n : 'Continuar';
+      $('.go').disabled = !n;
+      $('.mb-l').textContent = n ? 'Elegir · ' + plural(n, 'marcado', 'marcados') : 'Elegir';
+      $('.hb-line').textContent = kept.map(function (id) { return NAME[id]; }).join(', ');
+      $('.sel-name').textContent = NAME[st.sel] || '';
+      first.inert = st.x === 1 || (ph && st.sheet);
+      second.inert = st.x !== 1 || (ph && st.v !== 1);
+      panel.inert = ph ? (st.mode === 'first' ? !st.sheet : st.v === 1) : false;
+      $('.cross-head .cross-a').inert = $('.cross-foot .cross-a').inert = st.mode !== 'first';
+      $('.cross-head .cross-b').inert = $('.cross-foot .cross-b').inert = st.mode !== 'second';
+    }
+    function forward() {
+      if (!kept.length) return;
+      kept.sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
+      st.sel = kept[0];
+      function go() { st.mode = 'second'; st.x = 1; st.v = 0; sync(); var r = $('.cross-row.is-kept .cross-row-main'); if (r) r.focus({ preventScroll: true }); $('.cross-body').scrollTop = 0; }
+      if (phone() && st.sheet) {
+        /* decision 22: the sheet's exit and the push run together on --x */
+        st.sheet = false; el.dataset.from = 'sheet'; go();
+        setTimeout(function () { snap(function () { delete el.dataset.from; }); }, dur(el, 'panel') + 30);
+      } else { if (phone()) snap(function () { el.dataset.mode = 'second'; }); go(); }
+    }
+    function back() {
+      closeAdd(true);
+      st.x = 0; st.v = 0;
+      function land() { st.mode = 'first'; st.sheet = false; sync(); var g = $('.go'); if (!phone()) g.focus({ preventScroll: true }); }
+      if (phone()) { sync(); setTimeout(function () { snap(land); }, dur(el, 'panel')); } else land();
+    }
+    /* Overlay/PanelSheet */
+    function openAdd() {
+      var rest = ORDER.filter(function (id) { return kept.indexOf(id) < 0; });
+      st.adding = [];
+      $('.panel-sheet-body').innerHTML = rest.length ? rest.map(function (id) {
+        return '<button class="sheet-row" type="button" role="checkbox" aria-checked="false" data-a="add-row" data-id="' + id + '"><span class="checkbox">' + ic('check', 'sm') + '</span>' + esc(NAME[id]) + '</button>';
+      }).join('') : '<p class="muted" style="padding:var(--space-4)">Todo está en la lista.</p>';
+      syncAdd();
+      var sh = $('.panel-sheet');
+      panel.style.setProperty('--panel-sheet-h', ($('.panel-sheet-head').offsetHeight + $('.panel-sheet-body').scrollHeight + $('.panel-sheet-foot').offsetHeight + 24) + 'px');
+      panel.dataset.panelSheet = 'open'; sh.inert = false;
+      var f = sh.querySelector('.sheet-row'); if (f) f.focus({ preventScroll: true });
+    }
+    function syncAdd() { var n = st.adding.length, b = $('.add-go'); b.disabled = !n; b.textContent = n ? 'Añadir ' + n : 'Añadir'; }
+    function closeAdd(atOnce) {
+      if (panel.dataset.panelSheet !== 'open') return;
+      var fn = function () { delete panel.dataset.panelSheet; $('.panel-sheet').inert = true; };
+      if (atOnce) snap(fn); else fn();
+    }
+    var ACT = {
+      row: function (b) {
+        var id = b.parentNode.dataset.id;
+        if (st.mode === 'first') { var i = kept.indexOf(id); if (i >= 0) kept.splice(i, 1); else kept.push(id); sync(); return; }
+        if (kept.indexOf(id) < 0) return;
+        st.sel = id; if (phone()) st.v = 1; sync();
+        if (phone()) $('.sel-name').focus({ preventScroll: true });
+      },
+      go: forward, back: back,
+      'sheet-open': function () { st.sheet = true; sync(); var dn = $('.ha .done'); if (dn) dn.focus({ preventScroll: true }); },
+      'sheet-close': function () { st.sheet = false; sync(); $('.mbar .btn').focus({ preventScroll: true }); },
+      'second-back': function () { st.v = 0; sync(); var r = $('.cross-row[data-id="' + st.sel + '"] .cross-row-main'); if (r) r.focus({ preventScroll: true }); },
+      add: openAdd,
+      'add-row': function (b) { var id = b.dataset.id, i = st.adding.indexOf(id); if (i >= 0) st.adding.splice(i, 1); else st.adding.push(id);
+        b.setAttribute('aria-checked', String(i < 0)); b.querySelector('.checkbox').classList.toggle('on', i < 0); syncAdd(); },
+      'add-cancel': function () { closeAdd(); $('[data-a="add"]').focus({ preventScroll: true }); },
+      'add-go': function () { st.adding.forEach(function (id) { kept.push(id); }); kept.sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); }); closeAdd(); sync(); $('[data-a="add"]').focus({ preventScroll: true }); }
+    };
+    el.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b || b.disabled || !el.contains(b)) return; var f = ACT[b.dataset.a]; if (f) { e.preventDefault(); f(b); } });
+    el.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (panel.dataset.panelSheet === 'open') ACT['add-cancel'](); else if (st.sheet) ACT['sheet-close'](); });
+    el.addEventListener('scroll', function () { el.scrollTop = 0; el.scrollLeft = 0; });
+    $('.panel-sheet').inert = true;
+    phoneQ.addEventListener('change', function () { snap(function () { st.sheet = false; st.v = 0; if (st.x === 0) st.mode = 'first'; sync(); }); });
+    /* Start */
+    snap(function () {
+      if (el.hasAttribute('data-open')) { kept.sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); }); st.sel = kept[0]; st.mode = 'second'; st.x = 1; }
+      sync();
+      if (el.hasAttribute('data-sheet-open')) openAdd();
+    });
+    return { el: el, st: st, act: ACT, sync: sync, forward: forward, back: back, openAdd: openAdd };
+  }
+
+  var stages = [].slice.call(document.querySelectorAll('[data-cross]')).map(Cross);
+  /* Freezing: each number set by hand on the stage (or the panel, for the sheet), transitions off, every view shown */
+  stages.forEach(function (c) {
+    var el = c.el, fz = false;
+    if (Q.has('s')) { c.st.sheet = true; c.st.mode = 'first'; c.st.x = 0; c.sync(); }
+    if (Q.has('v')) { c.st.mode = 'second'; c.st.x = 1; c.sync(); }
+    if (Q.get('desde') === 'hoja') { c.st.sheet = false; c.st.mode = 'second'; c.st.x = 1; c.sync(); el.dataset.from = 'sheet'; }
+    ['x', 'v', 's'].forEach(function (n) { if (Q.has(n)) { fz = true; el.style.setProperty('--' + n, Q.get(n)); } });
+    if (Q.has('sh')) { fz = true; if (el.querySelector('.cross-panel').dataset.panelSheet !== 'open') c.openAdd(); el.querySelector('.cross-panel').style.setProperty('--sh', Q.get('sh')); }
+    if (fz) { el.setAttribute('data-frozen', ''); el.classList.add('is-snap'); }
+  });
+  window.__cross = stages;
+  // Frames point at this page; set their address only when this page isn't one of them, or they nest.
+  if (!solo) document.querySelectorAll('iframe[data-src]').forEach(function (f) {
+    var extra = (d.getAttribute('data-color-mode') === 'dark' && f.getAttribute('data-src').indexOf('modo=') < 0 ? '&modo=dark' : '') + (d.getAttribute('dir') === 'rtl' ? '&dir=rtl' : '');
+    f.src = f.getAttribute('data-src') + extra; });
+})();
+</script>
+</body>
+</html>

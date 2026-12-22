@@ -234,7 +234,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .usermenu { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-full); color: var(--color-text-secondary); }
 
 .body { flex: 1; display: flex; align-items: stretch; min-height: 0; }
-/* Nav/Sidebar */
+/* Nav/Sidebar. Superseded by Navigation/Sidebar, .sidebar below (2026-12-21); kept until consumers switch. */
 .sb { width: var(--sidebar-width); flex: none; background: var(--color-surface-raised); border-inline-end: var(--border-width) solid var(--color-border); box-shadow: var(--elevation-1); display: flex; flex-direction: column; padding: var(--space-3) var(--space-3) var(--space-4); gap: var(--space-1); position: relative; z-index: var(--z-base); transition: width var(--duration-normal) var(--easing-fast); }
 .sb-toggle { align-self: flex-end; }
 
@@ -244,7 +244,9 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
    With no header beside it (a phone) it is --header-height tall. It holds the Onda Corta round mark (drawn at 14 px;
    the button that switches pack within the client), the organization's logo in a 36 px box, and its name in two
    lines. Without a logo, the initial in neutral ink on a white tile, never in the strip's colour (lime on white is
-   1.5:1). Reads three tokens: --brand-field, --brand-on-field, --brand-mark. */
+   1.5:1). Reads three tokens: --brand-field, --brand-on-field, --brand-mark.
+   The strip with its collapse button is superseded by the strip of Navigation/Sidebar, .sidebar-strip below, which
+   has none (2026-12-21); kept until consumers switch. */
 .brand-strip { min-height: var(--header-height); flex: none; display: flex; align-items: center;
   padding-inline: 0 var(--space-3); background: var(--brand-field); color: var(--brand-on-field); }
 /* The mark is drawn at 14 px, 16 px from the edge; its button runs from the strip's edge to the logo at the strip's
@@ -286,10 +288,11 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 /* Feedback/OfflineBadge */
 .offline-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-full); padding: 0 var(--space-2); font-weight: var(--font-medium); }
 .offline-badge .icon { width: var(--icon-xs); height: var(--icon-xs); }
+/* .sb-foot: superseded by Navigation/SidebarFoot, .sidebar-foot below (2026-12-21); kept until consumers switch. */
 .sb-foot { margin-block-start: auto; border-block-start: var(--border-width) solid var(--color-border); padding-block-start: var(--space-3); display: flex; flex-direction: column; gap: var(--space-0\.5); }
 .sb-foot .sb-item { color: var(--color-text-secondary); }
 
-/* collapsed rail */
+/* collapsed rail. Superseded by the rail end of Navigation/Sidebar, .sidebar below (2026-12-21); kept until consumers switch. */
 .app.collapsed .sb { width: var(--sidebar-width-collapsed); padding-inline: var(--space-2); align-items: center; }
 .app.collapsed .sb-toggle { align-self: center; }
 .rail-item { display: grid; place-items: center; width: var(--space-10); height: var(--space-10); border-radius: var(--radius-full); color: var(--color-text-secondary); position: relative; }
@@ -300,6 +303,239 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .tooltip { position: absolute; inset-inline-start: calc(100% + var(--space-2)); white-space: nowrap; background: var(--color-text); color: var(--color-surface); font-size: var(--text-xs); line-height: var(--text-xs-leading); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); box-shadow: var(--elevation-2); z-index: var(--z-dropdown); font-weight: var(--font-medium); }
 .flyout { position: absolute; inset-inline-start: calc(100% + var(--space-2)); inset-block-start: calc(-1 * var(--space-2)); width: 13rem; padding: var(--space-2); z-index: var(--z-dropdown); box-shadow: var(--elevation-2); display: flex; flex-direction: column; gap: var(--space-0\.5); }
 .flyout .sb-sec-head { cursor: default; }
+
+/* ---------- Loose panels: the frame (core-panels phase 3A) ---------- */
+/* Core's navigation as loose panels (Greengrass docs/plans/core-panels-v1.md, decisions 1-8 and 12, all Decided
+   2026-12-21), ported from the phase 1 reference's nav.css. New classes beside the old ones: the frame keeps the
+   old shell's classes (.sb, .rail-item, .sb-foot, the strip's collapse button) until its markup switches.
+   Every movement is driven by one number per component, a registered property on the element that uses it:
+     --sidebar-fold     0 open (272 px), 1 rail (64 px)   on .sidebar, inherited by everything inside it
+     --sec-fold         one section's rows                on its .sidebar-sec
+     --account-open     the account's rows                on .sidebar-foot
+     --account-nav      the same, for the navigation      on .sidebar-nav (not inherited)
+     --principals-open  the principals panel              on .frame-side, .frame-module, .principals (not inherited)
+     --nav-open         the phone's navigation («Más»)    on .frame-side, .frame-module (not inherited)
+     --module-fold      the module's side of the fold     on .frame-module-ground, .frame-module-in (not inherited)
+   Things translate, rotate, fade or change size continuously; nothing is clipped to reveal it. Horizontal moves are
+   signed by --fr-ix (-1 under dir="rtl"). The durations are 0 under reduced motion, and without @property each state
+   changes at once. The shell sets the state as attributes on .frame: data-sidebar (expanded | collapsed),
+   data-open (principal | account) and, on a phone, data-nav (open). One height is measured in script, when the
+   account opens: the navigation's natural height (--fr-nav-natural) and the first row's (--fr-title-h). */
+@property --sidebar-fold { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --sec-fold { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --account-open { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --account-nav { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --principals-open { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --nav-open { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --module-fold { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+/* Layout/Panel: the loose panel. A raised surface edged by a hairline with 16 px corners, set on the ground
+   (--color-surface-sunken) --panel-gap from everything, and as tall as its content. Beside another panel it has no
+   shadow; over one (.is-over: the open sidebar on a tablet, a sheet) it takes --elevation-3. */
+.loose-panel { background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); }
+.loose-panel.is-over { box-shadow: var(--elevation-3); }
+
+/* The frame's measures, static (nothing here changes per frame). The strip is as tall as the module header with its
+   description line, 71 px, so the two bottom edges meet. Under a coarse pointer and on a phone the controls take
+   44 px, the phone target in foundations.md. */
+:where(.frame, .sidebar, .principals) {
+  --fr-ix: 1; --fr-gap: var(--panel-gap);
+  --fr-w: var(--sidebar-width); --fr-r: var(--sidebar-width-collapsed); --fr-d: calc(var(--fr-w) - var(--fr-r));
+  --fr-row: var(--space-8); --fr-pitch: calc(var(--fr-row) + 2px); --fr-head: var(--space-6);
+  --fr-tg: var(--space-8); --fr-mark: 38px; --fr-account: var(--space-10);
+  --fr-strip: calc(2 * var(--space-3) + var(--text-lg-leading) + var(--space-0\.5) + var(--text-xs-leading) + var(--border-width));
+  --fr-pw: 21.25rem; }
+:where([dir="rtl"]) :where(.frame, .sidebar, .principals), :where(.frame, .sidebar, .principals):where([dir="rtl"]) { --fr-ix: -1; }
+@media (pointer: coarse) { :where(.frame, .sidebar, .principals) { --fr-tg: calc(var(--space-10) + var(--space-1)); --fr-mark: var(--touch-target-min); } }
+
+/* Layout/AppFrame: the ground, the sidebar and the module as loose panels, and the panels that move them. */
+.frame { --fr-tabs: 0px; --fr-phone: 0; position: relative; height: 100dvh; overflow: hidden; container-type: size; background: var(--color-surface-sunken); }
+.frame-side { position: absolute; z-index: 3; inset-inline-start: var(--fr-gap); inset-block-start: var(--fr-gap);
+  max-height: calc(100cqh - 2 * var(--fr-gap) - var(--fr-tabs)); display: flex; flex-direction: column;
+  --principals-open: 0; --nav-open: 0;
+  transform: translateX(calc(var(--fr-ix) * (var(--principals-open) * (var(--fr-pw) + var(--fr-gap)) + var(--fr-phone) * (var(--nav-open) - 1) * (var(--fr-w) + var(--fr-gap) + 2px))));
+  transition: --principals-open var(--duration-menu) var(--easing-panel), --nav-open var(--duration-menu) var(--easing-panel); }
+.frame[data-open="principal"] :is(.frame-side, .frame-module, .principals) { --principals-open: 1; }
+.frame[data-nav="open"] :is(.frame-side, .frame-module) { --nav-open: 1; }
+
+/* Navigation/Sidebar, one layer: the open sidebar and the rail are the same markup at the two ends of
+   --sidebar-fold. Its width, the rows' widths, the section heads' heights and the foot's height are each a calc()
+   of that number, so the panel's height follows by itself. Every icon stays where it is; the labels fade. Supersedes
+   .sb, .rail-item, .rail-sep and .flyout for Core's frame (2026-12-21). */
+.sidebar { --sidebar-fold: 0; --fr-acct-rows: 4; --fr-acct-seps: 2;
+  --fr-acct-h: calc(var(--fr-title-h, 0px) * (1 - var(--sidebar-fold)) + var(--fr-acct-rows) * var(--fr-pitch) + var(--fr-acct-seps) * 9px + 4px);
+  position: relative; z-index: 2; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+  width: calc(var(--fr-w) - var(--fr-d) * var(--sidebar-fold));
+  transition: --sidebar-fold var(--duration-panel) var(--easing-panel), box-shadow var(--duration-panel) var(--easing-panel); }
+.sidebar.is-rail, .frame[data-sidebar="collapsed"] .sidebar { --sidebar-fold: 1; }
+.sidebar-top { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.sidebar-part { flex: none; overflow: hidden; }
+.sidebar-part-in { width: var(--fr-w); }
+.sidebar-nav { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; --account-nav: 0;
+  max-height: calc(var(--fr-nav-natural, 100cqh) - var(--fr-acct-h) * var(--account-nav)); transition: --account-nav var(--duration-menu) var(--easing-panel); }
+.sidebar-nav-in { width: var(--fr-w); padding: var(--space-3); }
+:is(.frame[data-open="account"], .sidebar[data-open="account"]) .sidebar-nav { --account-nav: 1; }
+
+/* Layout/BrandStrip without the collapse button (the strip of the one-layer sidebar): 71 px in both states. The
+   round mark and the name fade; the logo (.brand-link, the link to the dashboard) slides to the rail's centre. With
+   one principal the mark is drawn as a span and is not a control (decision 8). */
+.sidebar-strip { height: var(--fr-strip); display: flex; }
+.sidebar-strip > .brand-strip { flex: 1; min-height: 0; }
+.brand-link { flex: 1; min-width: 0; display: flex; align-items: center; color: inherit; text-decoration: none; }
+.brand-link:hover { text-decoration: none; }
+.sidebar .brand-mark { opacity: clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1); transform: translateX(calc(-12px * var(--sidebar-fold) * var(--fr-ix))); }
+.sidebar span.brand-mark { cursor: default; }
+.sidebar .brand-link { transform: translateX(calc((var(--fr-r) / 2 - 18px - var(--fr-mark)) * var(--sidebar-fold) * var(--fr-ix))); }
+.sidebar .brand-org-name { opacity: clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1); }
+
+/* The sections fold on --duration-fold: each row rises to the first row's place and fades, and the box's height
+   follows. On the rail the heads fade and a short rule takes their place. */
+.sidebar-sec { --sec-fold: 0; position: relative; margin-block-end: calc(var(--space-3) - var(--space-1) * var(--sidebar-fold)); transition: --sec-fold var(--duration-fold) var(--easing-panel); }
+.sidebar-sec:last-child { margin-block-end: 0; }
+.sidebar-sec.is-closed { --sec-fold: 1; }
+.sidebar-sec > .sb-sec-head { height: calc(var(--fr-head) - (var(--fr-head) - var(--space-2)) * var(--sidebar-fold)); margin-block-end: var(--space-0\.5); padding-block: 0; overflow: visible; opacity: clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1); }
+.sidebar-sec > .sb-sec-head:hover { background: var(--color-surface-sunken); }
+.sidebar-sec > .sb-sec-head .icon { transform: rotate(calc(-90deg * var(--sec-fold) * var(--fr-ix))); }
+.sidebar-sec + .sidebar-sec::before { content: ""; position: absolute; inset-block-start: calc(-1 * var(--space-1)); inset-inline-start: var(--space-2); width: var(--space-6); height: var(--border-width); background: var(--color-border-strong); opacity: var(--sidebar-fold); }
+.sidebar-rows { position: relative; height: calc((var(--rows) * var(--fr-pitch) - 2px) * (1 - var(--sec-fold))); }
+.sidebar-rows > .sb-item { position: absolute; inset-block-start: 0; inset-inline-start: 0; height: var(--fr-row);
+  width: calc(var(--fr-w) - 2 * var(--space-3) - var(--fr-d) * var(--sidebar-fold)); padding-inline-start: calc(var(--space-2) + 2px * var(--sidebar-fold));
+  transform: translateY(calc(var(--row-i) * var(--fr-pitch) * (1 - var(--sec-fold)))); opacity: clamp(0, calc(1 - var(--sec-fold) * 1.6), 1); }
+.sidebar .sb-item > span { opacity: clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1); }
+.sidebar-rows > .sb-item.is-soon:not([aria-current]) { color: var(--color-text-secondary); }
+.sidebar-rows > .sb-item.is-soon:not([aria-current]) .icon { color: var(--color-text-tertiary); }
+
+/* Navigation/SidebarFoot: the account button and the collapse button side by side (decision 4); on the rail the
+   collapse button slides under the account's avatar. The account has no panel: its rows unfold above the button on
+   --duration-menu, the foot grows by their height and the navigation gives up the same height. The first row is
+   the account's full name, a title and not a control, which is also the button's tooltip (the button cuts the name
+   at about 18 characters). Supersedes .sb-foot and the header's .usermenu for Core's frame (2026-12-21). */
+.sidebar-foot { --account-open: 0; position: relative; display: flex; flex-direction: column;
+  height: calc(var(--space-2) + var(--fr-account) + var(--space-3) + var(--border-width) + (var(--fr-tg) + var(--space-3)) * var(--sidebar-fold) + var(--fr-acct-h) * var(--account-open));
+  padding: var(--space-2) var(--space-3) var(--space-3); border-block-start: var(--border-width) solid var(--color-border);
+  transition: --account-open var(--duration-menu) var(--easing-panel); }
+:is(.frame[data-open="account"], .sidebar[data-open="account"]) .sidebar-foot { --account-open: 1; }
+.sidebar-account { flex: none; display: flex; align-items: center; gap: var(--space-2); min-height: var(--fr-account); padding: var(--space-1); padding-inline-end: var(--space-2);
+  width: calc(var(--fr-w) - 2 * var(--space-3) - var(--fr-tg) - var(--space-2)); border-radius: var(--radius-md); color: var(--color-text-secondary); text-align: start; }
+.sidebar-account:hover, .sidebar-account[aria-expanded="true"] { background: var(--color-surface-sunken); }
+.sidebar-account-text { flex: 1; min-width: 0; display: flex; flex-direction: column; opacity: clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1); }
+.sidebar-account-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-account-text > :first-child { color: var(--color-text); }
+.sidebar-account > .icon { opacity: clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1); transform: rotate(calc(180deg * var(--account-open))); }
+.sidebar-foot .sidebar-toggle { position: absolute; inset-inline-end: var(--space-3); inset-block-end: calc(var(--space-3) + (var(--fr-account) - var(--fr-tg)) / 2 * (1 - var(--sidebar-fold)));
+  width: var(--fr-tg); min-height: var(--fr-tg); transform: translateX(calc((var(--fr-r) / 2 - var(--fr-w) + var(--space-3) + var(--fr-tg) / 2) * var(--sidebar-fold) * var(--fr-ix))); }
+.sidebar-toggle .icon { transform: scaleX(var(--fr-ix)) rotate(calc(180deg * var(--sidebar-fold))); }
+.sidebar-account-rows { position: relative; flex: none; height: calc(var(--fr-acct-h) * var(--account-open)); }
+.sidebar-account-rows > * { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: calc(var(--fr-w) - 2 * var(--space-3) - var(--fr-d) * var(--sidebar-fold));
+  transform: translateY(calc((var(--fr-title-h, 0px) * (1 - var(--sidebar-fold)) * var(--fr-after-title, 1) + var(--row-i) * var(--fr-pitch) + var(--sep-i) * 9px) * var(--account-open)));
+  opacity: clamp(0, calc(var(--account-open) * 2 - .6), 1); }
+.sidebar-account-rows > .sb-item { height: var(--fr-row); padding-inline-start: calc(var(--space-2) + 2px * var(--sidebar-fold)); }
+.sidebar-account-sep { margin-block-start: var(--space-1); border-block-start: var(--border-width) solid var(--color-border); }
+.sidebar-account-title { --fr-after-title: 0; width: calc(var(--fr-w) - 2 * var(--space-3)); display: flex; flex-direction: column; padding: var(--space-1) var(--space-2) var(--space-2);
+  font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary);
+  opacity: min(clamp(0, calc(var(--account-open) * 2 - .6), 1), clamp(0, calc(1 - var(--sidebar-fold) * 2.5), 1)); }
+.sidebar-account-title > span { overflow-wrap: anywhere; }
+.sidebar-account-title > :first-child { font-size: var(--text-sm); line-height: var(--text-sm-leading); font-weight: var(--font-semibold); color: var(--color-text); }
+
+/* The open sidebar over the module from 768 to 1023 px (decision 6): the scrim under it, --elevation-3 on it. The
+   frame starts on the rail in that range. */
+.scrim.frame-scrim { z-index: 2; display: none; opacity: 0; pointer-events: none; transition: opacity var(--duration-panel) var(--easing-panel); }
+
+/* The module: a loose panel whose box sits at the rail's edge. On the fold its ground (.frame-module-ground, an
+   empty box) changes width continuously and its content (.frame-module-in), laid out once at the width it ends at,
+   moves only by a transform, so its far edge is cut by the panel for a moment (decision 21). */
+.frame-module { position: absolute; z-index: 1; inset-block-start: var(--fr-gap); inset-inline: calc(2 * var(--fr-gap) + var(--fr-r)) var(--fr-gap);
+  max-height: calc(100cqh - 2 * var(--fr-gap) - var(--fr-tabs)); display: flex; flex-direction: column; border-radius: var(--radius-2xl); overflow: clip;
+  --principals-open: 0; --nav-open: 0;
+  transform: translateX(calc(var(--fr-ix) * (var(--principals-open) * (var(--fr-pw) + var(--fr-gap)) + var(--fr-phone) * var(--nav-open) * (var(--fr-w) + var(--fr-gap)))));
+  transition: --principals-open var(--duration-menu) var(--easing-panel), --nav-open var(--duration-menu) var(--easing-panel); }
+.frame-module-ground, .frame-module-in { --module-fold: 0; --fr-travel: 0px; transition: --module-fold var(--duration-panel) var(--easing-panel); }
+.frame[data-sidebar="collapsed"] :is(.frame-module-ground, .frame-module-in) { --module-fold: 1; }
+.frame-module-ground { position: absolute; inset-block: 0; inset-inline-end: 0; inset-inline-start: calc(var(--fr-travel) * (1 - var(--module-fold))); }
+.frame-module-ground::after { content: ""; position: absolute; inset: calc(-1 * var(--border-width)); z-index: 2; border: inherit; border-radius: inherit; pointer-events: none; }
+.frame-module-in { position: relative; z-index: 1; flex: 0 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column;
+  border: var(--border-width) solid transparent; border-radius: var(--radius-2xl); overflow: clip;
+  transform: translateX(calc(var(--fr-ix) * var(--fr-travel) * (1 - var(--module-fold)))); }
+.frame-module-in > .module-head { flex: none; }
+.frame-module-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.module-head-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40rem; font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); }
+/* A module that fills the height (the Monitor's day grid, the Builder's stage): its panel takes the available
+   height and the tool scrolls inside it (decision 2). */
+.frame-module.is-fill { height: calc(100cqh - 2 * var(--fr-gap) - var(--fr-tabs)); }
+.frame-module.is-fill > .frame-module-in, .frame-module.is-fill .frame-module-body, .frame-module.is-fill .frame-module-panels { flex: 1 1 auto; }
+/* A tool made of panels (decision 12): no ground; the module's header is its own panel (.frame-module-head) and the
+   tool's panels sit on the ground under it, each as tall as its content unless it fills (.is-fill). */
+.frame-module.is-panels > .frame-module-ground { display: none; }
+.frame-module.is-panels > .frame-module-in { gap: var(--fr-gap); border: 0; border-radius: 0; }
+.frame-module-head { flex: none; overflow: hidden; }
+.frame-module-head > .module-head { border-block-end: 0; background: none; }
+.frame-module-panels { flex: 0 1 auto; min-height: 0; display: flex; gap: var(--fr-gap); align-items: flex-start; }
+.frame-module-panels > .loose-panel { min-width: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.frame-module-panels > .loose-panel.is-fill { align-self: stretch; }
+
+/* Navigation/PrincipalPanel: the picker's groups in a loose panel that enters from the inline-start edge on
+   --duration-menu and moves the sidebar and the module toward the inline end by its own width. With one principal
+   there is no panel (decision 8). Rows: the principal's mark, its name, the check on the one in use. */
+.frame-principals { position: absolute; z-index: 4; inset-block-start: var(--fr-gap); inset-inline-start: var(--fr-gap); width: var(--fr-pw);
+  visibility: hidden; transition: visibility 0s linear var(--duration-menu); }
+.frame[data-open="principal"] .frame-principals { visibility: visible; transition: visibility 0s; }
+.principals { --principals-open: 0; max-height: calc(100cqh - 2 * var(--fr-gap) - var(--fr-tabs, 0px)); overflow-y: auto; overscroll-behavior: contain;
+  transform: translateX(calc(var(--fr-ix) * (var(--principals-open) - 1) * (100% + var(--fr-gap) + 2px))); transition: --principals-open var(--duration-menu) var(--easing-panel); }
+.principals.is-open { --principals-open: 1; }
+.principals-in { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2); }
+.principal-group { display: flex; flex-direction: column; gap: var(--space-0\.5); }
+.principal-group + .principal-group { margin-block-start: var(--space-1); }
+.principal-group-head { display: flex; align-items: center; gap: var(--space-2); min-height: calc(var(--space-6) + var(--space-0\.5)); padding-inline: var(--space-2); color: var(--color-text-secondary); }
+.principal-group-head .group-label { flex: 1; min-width: 0; }
+.principal-group-count { font-size: var(--text-xs); line-height: var(--text-xs-leading); font-variant-numeric: tabular-nums; }
+.principal-row { width: 100%; display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--space-8) + var(--space-1)); padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); color: var(--color-text); font-size: var(--text-sm); line-height: var(--text-sm-leading); font-weight: var(--font-medium); text-align: start; }
+.principal-row:hover { background: var(--color-surface-sunken); }
+.principal-row[aria-current="true"] { background: var(--color-primary-subtle); color: var(--color-primary-active); font-weight: var(--font-semibold); }
+:root[data-color-mode="dark"] .principal-row[aria-current="true"] { color: var(--color-primary); }
+.principal-row > .icon { color: var(--color-primary); }
+.principal-row-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.principal-row > .skel { flex: 1; max-width: var(--bar, 60%); }
+.principal-av { flex: none; display: grid; place-items: center; width: var(--space-6); height: var(--space-6); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-sunken); color: var(--color-text-secondary); font-size: var(--text-xs); font-weight: var(--font-semibold); line-height: 1; }
+.principal-av.is-person { border-color: transparent; border-radius: var(--radius-full); background: var(--color-primary-subtle); color: var(--color-primary-active); }
+
+/* Navigation/TabBar on a phone, as a loose panel: four modules and «Más», which brings the navigation in. It stays
+   where it is while the navigation is out, with «Más» marked. Supersedes the edge-to-edge .tabbar for Core's frame. */
+.tabbar-panel { overflow: hidden; }
+.tabbar-panel > .tabbar { border: 0; padding: 0; background: none; }
+.tabbar-panel .bt { text-decoration: none; cursor: pointer; }
+.tabbar-panel .bt > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-inline: var(--space-1); }
+.tabbar-panel .bt[aria-current="page"], .tabbar-panel .bt[aria-expanded="true"] { color: var(--color-primary); border-block-start-color: var(--color-primary); font-weight: var(--font-semibold); }
+.frame[data-nav="open"] .tabbar-panel .bt[aria-current="page"] { color: var(--color-text-secondary); border-block-start-color: transparent; font-weight: var(--font-medium); }
+.frame > .tabbar-panel { display: none; }
+
+/* The rail's tooltip (Primitives/Tooltip, .tooltip), placed by the shell beside the sidebar's inline-end edge. */
+.tooltip.frame-tip { position: absolute; inset: auto; z-index: 30; pointer-events: none; max-width: 22rem; white-space: normal; }
+
+@media (min-width: 768px) { .frame .module-head { min-height: var(--fr-strip); } }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .scrim.frame-scrim { display: block; }
+  .frame:not([data-sidebar="collapsed"]) .frame-scrim { opacity: 1; pointer-events: auto; }
+  .frame:not([data-sidebar="collapsed"]) .sidebar { box-shadow: var(--elevation-3); }
+}
+@media (min-width: 1024px) {
+  .frame-module-ground, .frame-module-in { --fr-travel: var(--fr-d); }
+  .frame:not([data-sidebar="collapsed"]) .frame-module-in { width: calc(100% - var(--fr-d)); }
+}
+/* On a phone the module and the tab bar are loose panels 8 px from the edges; the navigation waits off the
+   inline-start edge and «Más» (data-nav="open") brings it in, moving the module and leaving a strip of it. */
+@media (max-width: 767.98px) {
+  :where(.frame, .sidebar, .principals) { --fr-tg: calc(var(--space-10) + var(--space-1)); --fr-mark: var(--touch-target-min); --fr-row: calc(var(--space-10) + var(--space-1));
+    --fr-head: calc(var(--space-10) + var(--space-1)); --fr-account: calc(var(--space-10) + var(--space-1)); --fr-pw: min(21.25rem, calc(100cqw - 2 * var(--fr-gap) - var(--space-12))); }
+  .frame { --fr-phone: 1; --fr-tabs: calc(var(--tab-bar-height) + 2 * var(--border-width) + var(--fr-gap)); }
+  .frame[data-sidebar] .sidebar { --sidebar-fold: 0; }
+  .frame-module { inset-inline-start: var(--fr-gap); }
+  .frame .module-head-desc, .frame .sidebar-toggle { display: none; }
+  .frame .module-head { min-height: var(--tab-bar-height); padding-inline: var(--space-4); }
+  .frame .page { padding: var(--space-4); }
+  .frame .sidebar-account { width: 100%; }
+  .frame .principal-row { min-height: var(--fr-row); }
+  .frame > .tabbar-panel { display: block; position: absolute; z-index: 5; inset-inline: var(--fr-gap); inset-block-end: var(--fr-gap); }
+}
 
 /* Main */
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -463,7 +699,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .m-content .widget { padding: var(--space-4); gap: var(--space-3); }
 .m-content .metric { padding: var(--space-4); }
 .m-content .metric-value { font-size: var(--text-2xl); line-height: var(--text-2xl-leading); }
-/* Nav/BottomTabBar */
+/* Nav/BottomTabBar. Core's frame draws it as a loose panel, .tabbar-panel above (2026-12-21); the bar itself is unchanged. */
 .tabbar { flex: none; display: flex; background: var(--color-surface-raised); border-block-start: var(--border-width) solid var(--color-border); padding-block-end: max(env(safe-area-inset-bottom), var(--space-5)); }
 .tabbar .bt { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-0\.5); min-height: var(--tab-bar-height); font-size: var(--text-xs); line-height: var(--text-xs-leading); font-weight: var(--font-medium); color: var(--color-text-secondary); position: relative; background: none; border: 0; border-block-start: 2px solid transparent; }
 .tabbar .bt[aria-selected="true"] { color: var(--color-primary); border-block-start-color: var(--color-primary); font-weight: var(--font-semibold); }
@@ -549,3 +785,122 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 
 /* Map widgets */
 .map { width: 100%; height: auto; display: block; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+
+/* ---------- Loose panels: the cross and the sheet (core-panels phase 3B) ---------- */
+/* Layout/Cross: the crossing stage (Onda-Corta/Greengrass docs/plans/core-panels-v1.md, decisions 11, 13, 14, 20
+   and 22, Pablo 2026-12-21). Three loose panels side by side make one strip: a first view, a panel that changes
+   sides, and a second view. On the cross the whole strip slides by the first view's width plus the gap, so the
+   first view leaves by the inline-start edge as the second enters by the other; the panel ends on the
+   inline-start side. Only the stage's own edge cuts anything. One number moves it, --x on .cross (0 before the
+   cross, 1 after), on --duration-panel and --easing-panel. The panel is as tall as its content at every instant:
+   each part of it that changes height is a calc() of --x, so its height follows by itself. Its head and foot
+   hold two layers each, .cross-a (before) and .cross-b (after), whose opacities are 1 - x and x and so always
+   sum to 1 (decision 20: no blank moment).
+   Markup: .cross[data-x][data-mode] > .cross-strip > .cross-first.cross-view + .cross-panel + .cross-second.cross-view.
+   data-x is the number's target; data-mode ("first" or "second") says which arrangement the panel is in, and the
+   page sets it when a push back has landed. The stage needs a height from its page (it is a size container); a
+   tool that fills the height gives it the available height (decision 2). Sizes the content decides are custom
+   properties on .cross: --cross-head-a and -b, --cross-foot-a and -b, --cross-row, --cross-row-kept, --cross-group.
+   Under 768 px the three are screens that push on the same clock (--v on .cross: 1 shows the second view), and
+   before the cross the panel is a sheet that rises from the stage's foot over the first view (--s, on
+   --duration-menu). Crossing from that sheet (data-from="sheet") runs the sheet's exit and the push together
+   on --x (decision 22), so the whole move takes --duration-panel. Without @property the states change at once.
+   The flex basis is 0 on purpose: in Chrome a size container that a column grows from flex-basis auto reads
+   100cqh as 0, and the phone's sheet rides on 100cqh.
+   The views' surface is Layout/Panel's; the reference is the Builder's (core-panels-v1/integrada). */
+@property --x { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --s { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --k { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --sh { syntax: '<number>'; inherits: true; initial-value: 0; }
+.cross { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size;
+  --cross-ix: 1; --cross-gap: var(--panel-gap);
+  --cross-head-a: 52px; --cross-head-b: 93px; --cross-foot-a: 73px; --cross-foot-b: 65px;
+  --cross-row: 36px; --cross-row-kept: 60px; --cross-group: 24px;
+  --x: 0; --v: 0; --s: 0;
+  transition: --x var(--duration-panel) var(--easing-panel), --v var(--duration-panel) var(--easing-panel), --s var(--duration-menu) var(--easing-panel); }
+[dir="rtl"] .cross, .cross[dir="rtl"] { --cross-ix: -1; }
+.cross[data-x="1"] { --x: 1; }
+.cross[data-v="1"] { --v: 1; }
+.cross[data-sheet="1"] { --s: 1; }
+@media (pointer: coarse) { .cross { --cross-row: var(--touch-target-min); } }
+.cross-strip { position: absolute; inset: 0;
+  --cross-lw: max(calc((100cqw - var(--cross-gap)) / 3), 18rem);
+  --cross-vw: calc(100cqw - var(--cross-lw) - var(--cross-gap));
+  transform: translateX(calc(-1 * var(--cross-ix) * (var(--cross-vw) + var(--cross-gap)) * var(--x))); }
+.cross-view, .cross-panel { position: absolute; inset-block-start: 0; max-height: 100%; min-height: 0; display: flex; flex-direction: column;
+  background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); overflow: hidden; }
+.cross-first { inset-inline-start: 0; width: var(--cross-vw); }
+.cross-panel { inset-inline-start: calc(var(--cross-vw) + var(--cross-gap)); width: var(--cross-lw); }
+.cross-second { inset-inline-start: calc(var(--cross-vw) + var(--cross-lw) + 2 * var(--cross-gap)); width: var(--cross-vw); }
+.cross-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* What ends outside the stage is hidden once the push has finished, never before: no fade, no clip */
+.cross-first { transition: visibility 0s; }
+.cross[data-x="1"] .cross-first { visibility: hidden; transition: visibility 0s linear var(--duration-panel); }
+.cross-second { visibility: hidden; transition: visibility 0s linear var(--duration-panel); }
+.cross[data-x="1"] .cross-second { visibility: visible; transition: visibility 0s; }
+/* The panel's head and foot: two layers, a straight cross-fade (decision 20) */
+.cross-head, .cross-foot { flex: none; position: relative; overflow: hidden; }
+.cross-head { height: calc(var(--cross-head-a) + (var(--cross-head-b) - var(--cross-head-a)) * var(--x)); border-block-end: var(--border-width) solid var(--color-border); }
+.cross-foot { height: calc(var(--cross-foot-a) + (var(--cross-foot-b) - var(--cross-foot-a)) * var(--x)); border-block-start: var(--border-width) solid var(--color-border); }
+.cross-head > .cross-a, .cross-head > .cross-b, .cross-foot > .cross-a, .cross-foot > .cross-b { position: absolute; inset-inline: 0; inset-block-start: 0; }
+.cross-a { opacity: calc(1 - var(--x)); }
+.cross-b { opacity: var(--x); }
+/* The panel's rows. Before the cross, every row is a choice; after it, only the kept ones remain, taller.
+   --k on a row is 1 when it is kept and moves on --duration-fold, so a row kept or dropped after the cross
+   grows or shrinks instead of jumping. .cross-out fades out early in the cross, .cross-in late. */
+.cross-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.cross-group { flex: none; height: calc(var(--cross-group) * (1 - var(--x))); display: flex; align-items: flex-end; padding-inline: var(--space-4); overflow: hidden;
+  font-size: var(--text-xs); line-height: var(--text-xs-leading); font-weight: var(--font-bold); color: var(--color-text-secondary); opacity: clamp(0, calc(1 - var(--x) * 2.5), 1); }
+.cross-row { --k: 0; flex: none; position: relative; display: flex; align-items: stretch; overflow: hidden; transition: --k var(--duration-fold) var(--easing-panel);
+  height: calc((1 - var(--k)) * var(--cross-row) * (1 - var(--x)) + var(--k) * (var(--cross-row) + (var(--cross-row-kept) - var(--cross-row)) * var(--x)));
+  opacity: calc((1 - var(--k)) * clamp(0, calc(1 - var(--x) * 2.5), 1) + var(--k));
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 color-mix(in srgb, var(--color-border) calc(var(--x) * var(--k) * 100%), transparent); }
+.cross-row.is-kept { --k: 1; }
+.cross-row-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-4); text-align: start; outline-offset: -2px;
+  font-size: var(--text-sm); line-height: var(--text-sm-leading); }
+.cross-row:hover { background: var(--color-surface-sunken); }
+.cross-row[aria-current="true"], .cross-row[aria-current="true"]:hover { background: var(--color-primary-subtle); }
+.cross-out { opacity: clamp(0, calc(1 - var(--x) * 2.5), 1); }
+.cross-in { opacity: clamp(0, calc(var(--x) * 2.5 - 1.5), 1); }
+.cross-scrim { display: none; }
+@media (max-width: 767.98px) {
+  .cross-strip { --cross-lw: 100cqw; --cross-vw: 100cqw;
+    transform: translateX(calc(-1 * var(--cross-ix) * (100cqw + var(--cross-gap)) * (var(--x) + var(--v)))); }
+  .cross-first, .cross-second { height: 100%; }
+  .cross-first > .cross-scroll, .cross-second > .cross-scroll { flex: 1 1 auto; }
+  /* Before the cross the panel is a sheet over the first screen, risen from the stage's foot by --s */
+  .cross[data-mode="first"] .cross-panel { inset-block: auto 0; max-height: 86%; z-index: 2; box-shadow: var(--elevation-3);
+    transform: translateX(calc(-1 * var(--cross-ix) * (100cqw + var(--cross-gap)))) translateY(calc((1 - var(--s)) * (100% + var(--cross-gap) + 2px))); }
+  .cross[data-mode="first"]:not([data-sheet="1"]) .cross-panel { visibility: hidden; transition: visibility 0s linear var(--duration-menu); }
+  /* Crossing from the sheet: the panel stays put across while the first screen leaves, and rises from the
+     sheet's place to the stage's head, all on --x. At x = 0 it matches the open sheet; at x = 1, the panel. */
+  .cross[data-from="sheet"] .cross-panel { z-index: 2; max-height: calc(86% + 14% * var(--x));
+    transform: translateX(calc(-1 * var(--cross-ix) * (1 - var(--x)) * (100cqw + var(--cross-gap)))) translateY(calc((1 - var(--x)) * (100cqh - 100%))); }
+  .cross-scrim { display: block; position: absolute; inset-block: 0; inset-inline-start: 0; width: 100cqw; z-index: 1; border-radius: var(--radius-2xl);
+    background: var(--color-surface-overlay); opacity: var(--s); pointer-events: none; }
+  .cross[data-sheet="1"] .cross-scrim { pointer-events: auto; }
+}
+
+/* Overlay/PanelSheet: a sheet that rises from a loose panel's foot, inside the panel, over its rows (the
+   Builder's «Añadir piezas»; plan core-panels-v1, Components). The panel is the host: .panel-sheet-host
+   [data-panel-sheet="open"] holds the number, --sh, on --duration-menu and --easing-panel; the sheet
+   translates up from under the panel's foot and the panel's own edge is the only one that cuts it. A panel
+   stays as tall as its content, so a short one grows, continuously, to fit the sheet: the page measures the
+   sheet's height once into --panel-sheet-h. Without it, or in a host with no definite height above it, the
+   sheet stays inside the panel's height and scrolls. A scrim inside the panel covers what the sheet leaves. */
+.panel-sheet-host { position: relative; overflow: hidden; --sh: 0; transition: --sh var(--duration-menu) var(--easing-panel);
+  min-height: min(calc(var(--panel-sheet-h, 0px) * var(--sh)), 100%); }
+.cross-panel.panel-sheet-host { position: absolute; }
+.panel-sheet-host[data-panel-sheet="open"] { --sh: 1; }
+.panel-sheet-scrim { position: absolute; inset: 0; z-index: 3; background: var(--color-surface-overlay); opacity: calc(var(--sh) * .6); pointer-events: none; }
+.panel-sheet-host[data-panel-sheet="open"] .panel-sheet-scrim { pointer-events: auto; }
+.panel-sheet { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 4; max-height: calc(100% - var(--space-6)); display: flex; flex-direction: column;
+  background: var(--color-surface-raised); border-block-start: var(--border-width) solid var(--color-border);
+  border-start-start-radius: var(--radius-2xl); border-start-end-radius: var(--radius-2xl); box-shadow: var(--elevation-3);
+  transform: translateY(calc((1 - var(--sh)) * (100% + var(--space-4)))); visibility: hidden; transition: visibility 0s linear var(--duration-menu); }
+.panel-sheet-host[data-panel-sheet="open"] .panel-sheet { visibility: visible; transition: visibility 0s; }
+.panel-sheet-head { flex: none; display: flex; align-items: center; gap: var(--space-2); min-height: 52px; padding-inline: var(--space-4) var(--space-2); border-block-end: var(--border-width) solid var(--color-border); }
+.panel-sheet-head h3 { flex: 1; min-width: 0; font-size: var(--text-base); line-height: var(--text-base-leading); font-weight: var(--font-bold); }
+.panel-sheet-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.panel-sheet-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-block-start: var(--border-width) solid var(--color-border); }

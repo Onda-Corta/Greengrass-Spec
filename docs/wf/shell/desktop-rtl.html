@@ -1,18 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GreenGrass wireframes</title>
+<title>Desktop: the frame as loose panels, right to left · GreenGrass wireframes</title>
+<!--
+  Core's frame as loose panels (core-panels phase 3A, 2026-12-21), mirrored under dir="rtl": the panels enter from the inline-start edge, now the right.
+  Layout/AppFrame with Layout/Panel, Navigation/Sidebar, Layout/BrandStrip (no collapse button), Navigation/SidebarFoot,
+  Navigation/PrincipalPanel and, under 768 px, Navigation/TabBar as a loose panel: classes in ../assets/wf.css
+  («Loose panels: the frame»), drawn by ../assets/frame-demo.js (sample pages only). The Demo client; module content
+  and the principals' rows are sample («Muestra»). Interactive: the collapse button, the round mark (principals), the
+  account, the section heads, «Más» on a phone, Escape. URL: ?modo=dark, dir=rtl, sb=collapsed|expanded,
+  open=principal|account, nav=1, uno=1, largo=1, fill=1, tip=<module id>|account|toggle; fp, fm, fu, fn, fc (0..1)
+  freeze an instant of each number.
+-->
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/wf.css">
 </head>
 <body>
 <script src="../assets/icons.js"></script>
-<script src="../assets/wf.js"></script>
-<script src="../assets/shell-desktop.js"></script>
-<script src="../assets/shell-mobile.js"></script>
-<script src="../assets/dashboards.js"></script>
-<script>WF.boot('shell/desktop-rtl');</script>
+<script src="../assets/frame-demo.js"></script>
+<script>FrameDemo.boot({ rtl: true });</script>
 </body>
 </html>

@@ -125,7 +125,7 @@ Structural components that organize page content.
 
 | Component | Description | Notes |
 |-----------|-------------|-------|
-| `Layout/Shell` | The top-level app shell (header + sidebar + content). | Role-adaptive sidebar. See navigation-model.md. |
+| `Layout/Shell` | The top-level app shell (header + sidebar + content). | Role-adaptive sidebar. See navigation-model.md. Superseded by `Layout/AppFrame` for Core's frame (2026-12-21); kept until consumers switch, and the corpus's wireframes still draw it (`.app`, `.hdr`, `.sb`). |
 | `Layout/FieldShell` | Field mode shell (field header + task content + actions). | Full-screen takeover. |
 | `Layout/PortalShell` | Supporter portal shell (minimal header + content). | Simplified navigation. |
 | `Layout/WizardShell` | Wizard shell (progress header + step content + nav). | Replaces sidebar with steps. |
@@ -140,7 +140,10 @@ Structural components that organize page content.
 | `Layout/ModuleHeader` | The header over a module of the app frame: the module's name and badges, the tool's address, and the frame's actions. The frame draws it, and the page under it draws no title of its own. | At the module's own address, the module draws it with no address or actions. On a phone: name and badges, icon-only actions. `.module-head` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
 | `Layout/ModuleToolbar` | A module's own controls, in one row under its header: its tabs at the start, its tools at the end. | The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. `.module-toolbar`. |
 | `Layout/ModuleFooter` | The signature at the foot of every page of the app frame, after the module's content: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Every module carries it, as every module carries its header, and so do the frame's own pages and the sign-in pages. | The rule: one line, verbatim and untranslated in every language, never fixed to the viewport, nothing drawn below it. A module framed inside another page draws none, since the frame already has one. The flag is the emoji, so it reads as "flag: Puerto Rico" to a screen reader. `.module-foot` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
-| `Layout/BrandStrip` | The strip at the top of the sidebar in the client's colours: the Onda Corta round mark (the button that switches pack within the client), the organization's logo, its name in two lines, and the collapse button. Added with the Onda Corta base (2026-12-20). | Reads `--brand-field`, `--brand-on-field` and `--brand-mark`, which the client's skin sets. As tall as the module header beside it and never under `--header-height`, so their bottom edges share one line; on a phone, `--header-height`. The logo box is 36 px: a one-colour SVG drawn as a mask in the name's colour with no tile (`.is-mark`, address in `--brand-logo`), or else the initial in neutral ink on a white tile, never in the strip's colour. The mark is drawn at 14 px; its button runs the strip's full height and widens to `--touch-target-min` under a coarse pointer. `.brand-strip` in `site-wf/assets/wf.css`; see `/wf/shell/brand-strip`. |
+| `Layout/BrandStrip` | The strip at the top of the sidebar in the client's colours: the Onda Corta round mark (the button that switches pack within the client), the organization's logo, its name in two lines, and the collapse button. Added with the Onda Corta base (2026-12-20). | Reads `--brand-field`, `--brand-on-field` and `--brand-mark`, which the client's skin sets. As tall as the module header beside it and never under `--header-height`, so their bottom edges share one line; on a phone, `--header-height`. The logo box is 36 px: a one-colour SVG drawn as a mask in the name's colour with no tile (`.is-mark`, address in `--brand-logo`), or else the initial in neutral ink on a white tile, never in the strip's colour. The mark is drawn at 14 px; its button runs the strip's full height and widens to `--touch-target-min` under a coarse pointer. `.brand-strip` in `site-wf/assets/wf.css`; see `/wf/shell/brand-strip`. Without the collapse button (core-panels, 2026-12-21): the strip of the one-layer `Navigation/Sidebar` (`.sidebar-strip`, the logo inside a `.brand-link`) is 71 px tall in both states; on the fold the round mark and the name fade and the logo slides to the rail's centre. With one principal the mark is drawn and is not a control. The strip with the collapse button is superseded by it (2026-12-21); kept until consumers switch. |
+| `Layout/Panel` | The loose panel: a raised surface edged by a hairline, with `--radius-2xl` corners, set on the ground `--panel-gap` from everything. Added for Core's loose panels (2026-12-21). | As tall as its content, unless it is the panel of a module that fills the height. No shadow beside another panel; `--elevation-3` when it sits over one (`.is-over`). Not `Layout/Card`, which sits inside a page at `--radius-lg`. `.loose-panel` in `site-wf/assets/wf.css`; see `/wf/shell/desktop`. |
+| `Layout/AppFrame` | Core's frame as loose panels: the ground, the sidebar and the module as panels, and the three numbers that move them (the sidebar's fold, the principals panel, the account; on a phone, the navigation). Added for Core's loose panels (2026-12-21). | The states are attributes on `.frame`: `data-sidebar`, `data-open`, `data-nav`. On the fold the module's panel (an empty box behind its content) changes width and the content moves by a transform, so its far edge is cut for a moment. From 768 to 1023 px the open sidebar goes over the module with today's scrim. A module that fills the height takes the available height (`.is-fill`). A second arrangement for a tool made of panels (`.is-panels`): the module's header is its own panel and the tool's panels sit on the ground under it. Durations are 0 under reduced motion; without `@property` each state changes at once. `.frame` in `site-wf/assets/wf.css`; see `/wf/shell/desktop` and `/wf/shell/desktop-panels`. |
+| `Layout/Cross` | The crossing stage: a first view, a loose panel that changes sides, and a second view, side by side as one strip. On the cross the strip slides by the first view's width plus the gap, so the first view leaves by the inline-start edge as the second enters from the other, and the panel ends where the first view was. First built for the Builder (`Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`, decisions 11, 13, 14, 20 and 22, 2026-12-21). | One number, `--x` on `.cross`, on `--duration-panel` and `--easing-panel`. A push, never a wipe: only the stage's own edge cuts anything. The panel is as tall as its content at every instant, because each part of it that changes height is a `calc()` of `--x`; its head and foot hold a before and an after layer whose opacities sum to 1. The stage takes its height from the page (a tool that fills the height gives it the available height). Under 768 px the three are screens that push on the same clock (`--v`), and before the cross the panel is a sheet that rises from the stage's foot (`--s`, `--duration-menu`); crossing from that sheet runs its exit and the push together, in `--duration-panel`. Flips under `dir="rtl"`. Without `@property` the states change at once. `.cross` in `site-wf/assets/wf.css`; see `/wf/shell/cross` and `/wf/shell/motion`. |
 
 ### 6. Navigation
 
@@ -148,16 +151,20 @@ Components that help users move through the application.
 
 | Component | Description | Notes |
 |-----------|-------------|-------|
-| `Nav/Sidebar` | Desktop sidebar with role-adaptive sections. | Collapsible, grouped items. |
+| `Nav/Sidebar` | Desktop sidebar with role-adaptive sections. | Collapsible, grouped items. Superseded by `Navigation/Sidebar` (2026-12-21); kept until consumers switch (`.sb`, `.rail-item`, `.flyout`). |
 | `Nav/SidebarItem` | Individual navigation item in sidebar. | default, active, with-badge, disabled (offline) |
 | `Nav/SidebarSection` | Collapsible group header in sidebar. | expanded, collapsed |
-| `Nav/BottomTabBar` | Mobile bottom navigation. Role-adaptive tabs. | |
+| `Nav/BottomTabBar` | Mobile bottom navigation. Role-adaptive tabs. | In Core's frame it is drawn inside `Navigation/TabBar`, as a loose panel (2026-12-21). |
 | `Nav/BottomTab` | Individual tab in the bottom bar. | default, active, with-badge |
 | `Nav/Breadcrumb` | Breadcrumb trail for deep navigation. | |
 | `Nav/Pagination` | Page navigation for lists. | |
 | `Nav/StepIndicator` | Wizard/process step indicator. | pending, active, complete, error |
 | `Nav/Tabs` | Horizontal tab bar for content sections. | |
 | `Nav/Tab` | Individual tab. | default, active, disabled |
+| `Navigation/Sidebar` | Core's sidebar as one loose panel that narrows from 272 to 64 px: the brand strip, the sections, and `Navigation/SidebarFoot`. Added for Core's loose panels (2026-12-21). | One number drives it (`--sidebar-fold`: 0 open, 1 rail), and its width, the rows' widths, the section heads' heights and the foot's height are each a `calc()` of it, so the panel's height follows. The rail is the same markup at the other end: every icon stays where it is and the labels fade, on `--duration-panel`. The rail shows the 15 module icons with section rules; each names itself in a tooltip (`.tooltip`) on hover and focus, and on a short screen the rail scrolls. Sections fold on `--duration-fold`: each row rises to the first row's place and fades. `.sidebar` in `site-wf/assets/wf.css`; see `/wf/shell/desktop` and `/wf/shell/desktop-collapsed`. |
+| `Navigation/SidebarFoot` | The sidebar's foot: the account button, the collapse button beside it, and the account's rows, which unfold above the button. Added for Core's loose panels (2026-12-21). | The account has no panel: its rows rise out of the button on `--duration-menu`, the foot grows by their height and the navigation gives up the same height. The button cuts the name at about 18 characters; the full name is the first row, a title and not a control, and the button's tooltip. On the rail the collapse button slides under the avatar. `.sidebar-foot`. |
+| `Navigation/PrincipalPanel` | The principals picker's groups (organization, candidacies, committees, brands) in a loose panel that enters from the inline-start edge. Added for Core's loose panels (2026-12-21). | Opened by the round mark, or by the logo on the rail. It moves the sidebar and the module toward the inline end by its own width, on `--duration-menu`. With one principal there is no panel: the mark is drawn and is not a control. `.principals` in `site-wf/assets/wf.css`; see `/wf/shell/desktop?open=principal`. |
+| `Navigation/TabBar` | On a phone, the tab bar as a loose panel at the foot of the screen: four modules and «Más». Added for Core's loose panels (2026-12-21). | `--panel-gap` from the edges and from the module. «Más» brings the navigation in from the inline-start edge as a loose panel and moves the module toward the inline end, leaving a strip of it; the tab bar stays, with «Más» marked. `.tabbar-panel` around `.tabbar`; see `/wf/shell/mobile-more` and `/wf/shell/mobile-tabs`. |
 
 ### 7. Data Display
 
@@ -206,6 +213,7 @@ Components that appear above the main content layer.
 | `Overlay/ConfirmDialog` | Modal with confirm/cancel for destructive actions. | default, danger |
 | `Overlay/NotificationDrawer` | Notification center slide-out. | |
 | `Overlay/CommandPalette` | Search-everything overlay (Cmd+K). | |
+| `Overlay/PanelSheet` | A sheet that rises from a loose panel's foot, inside the panel, over its rows: the Builder's «Añadir piezas». | One number, `--sh` on the panel (`.panel-sheet-host[data-panel-sheet="open"]`), on `--duration-menu` and `--easing-panel`. The sheet translates up from under the foot; the panel's edge is the only one that cuts it, and a scrim inside the panel covers what it leaves. A short panel grows continuously to the sheet's height, which the page measures once into `--panel-sheet-h`. `.panel-sheet` in `site-wf/assets/wf.css`; see `/wf/shell/cross`. |
 
 ### 10. Messaging
 
@@ -312,18 +320,18 @@ This composability means fewer specialized components and more flexible reuse.
 | Typography | 7 | Text rendering |
 | Buttons | 8 | Interactive triggers |
 | Forms | 16 | Data input |
-| Layout | 16 | Structure |
-| Navigation | 10 | Movement |
+| Layout | 19 | Structure |
+| Navigation | 14 | Movement |
 | Data Display | 12 | Data presentation |
 | Feedback | 7 | Status communication |
-| Overlays | 8 | Layered elements |
+| Overlays | 9 | Layered elements |
 | Messaging | 7 | Chat-specific |
 | Field Mode | 10 | Field-specific |
 | Dashboard | 7 | Dashboard-specific |
 | Specialized | 13 | Feature-specific |
-| **Total** | **~129** | |
+| **Total** | **~137** | |
 
-Approximately **129 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
+Approximately **137 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
 
 ---
 

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loose panels: every number, dragged and frozen · GreenGrass wireframes</title>
+<script>
+// ?n=<number>&t=0..1 freezes one number at that instant of its clock and shows it alone (for screenshots):
+// n = sidebar | principals | account | fold | cross | sheet | phone. ?modo=dark draws dark mode; ?dir=rtl mirrors.
+(function () { var q = new URLSearchParams(location.search), d = document.documentElement;
+  if (q.get('modo') === 'dark') d.setAttribute('data-color-mode', 'dark');
+  if (q.get('dir') === 'rtl') d.setAttribute('dir', 'rtl');
+  if (q.get('n')) d.setAttribute('data-solo', q.get('n')); })();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+ /* The page's own number for the stand-ins. Registered here, set on each specimen's own stage, never on :root. */
+ @property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
+ body { background: var(--color-surface); color: var(--color-text); }
+ .doc { max-width: 72rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-8); }
+ .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); font-family: var(--font-display); letter-spacing: -0.02em; }
+ .doc > p { max-width: 75ch; }
+ .doc code { font-family: var(--font-mono); font-size: var(--text-xs); }
+ .spec { display: flex; flex-direction: column; gap: var(--space-2); }
+ .spec > h2 { font-size: var(--text-lg); line-height: var(--text-lg-leading); font-weight: var(--font-bold); }
+ .spec > .label { font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 75ch; }
+ .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--text-sm); }
+ .ctl label { display: inline-flex; align-items: center; gap: var(--space-2); }
+ .ctl input[type="range"] { width: 12rem; max-width: 40vw; accent-color: var(--color-primary); }
+ .ctl output, .readout { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+ .ground { position: relative; background: var(--color-surface-sunken); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); height: 17rem; overflow: hidden; container-type: size; }
+ .is-snap, .is-snap * { transition: none !important; }
+
+ /* The stand-ins: plain loose panels, sample markup only (the frame's real classes are Layout/AppFrame's). */
+ .mo { position: absolute; inset: 0; --t: 0; --g: var(--panel-gap); --ix: 1; --W: min(272px, 34cqw); --R: 64px; --D: calc(var(--W) - var(--R)); --mwp: min(16rem, 40cqw);
+   transition: --t var(--mo-dur) var(--easing-panel); }
+ [dir="rtl"] .mo { --ix: -1; }
+ .mo[data-on] { --t: 1; }
+ .lp { position: absolute; background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); overflow: hidden; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); }
+ .lp .t { font-size: var(--text-sm); font-weight: var(--font-semibold); white-space: nowrap; }
+ .row { display: flex; align-items: center; gap: var(--space-2); height: var(--space-6); flex: none; font-size: var(--text-sm); white-space: nowrap; }
+ .row i { flex: none; width: var(--space-4); height: var(--space-4); border-radius: var(--radius-sm); background: var(--color-text-secondary); opacity: .5; }
+
+ /* 1 · Sidebar collapse: the sidebar narrows from --W to --R; labels fade; the module's box sits at the rail's
+    edge and only its content moves, by a transform (decision 21: its far edge is cut for a moment). */
+ #m-sidebar .mo { --mo-dur: var(--duration-panel); }
+ #m-sidebar .side { inset-block-start: var(--g); inset-inline-start: var(--g); width: calc(var(--W) - var(--D) * var(--t)); }
+ #m-sidebar .side .row span, #m-sidebar .side .t { opacity: clamp(0, calc(1 - var(--t) * 2.5), 1); }
+ #m-sidebar .side { z-index: 2; }
+ #m-sidebar .mod { inset-block-start: var(--g); inset-inline: calc(2 * var(--g) + var(--R)) var(--g); height: 70%; padding: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+ #m-sidebar .mod-in { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl);
+   padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); width: calc(100% - var(--D) * (1 - var(--t))); transform: translateX(calc(var(--ix) * var(--D) * (1 - var(--t)))); }
+
+ /* 2 · Principals: a menu panel enters from the inline-start edge and moves the sidebar and the module by its width. */
+ #m-principals .mo { --mo-dur: var(--duration-menu); }
+ #m-principals .menu { inset-block-start: var(--g); inset-inline-start: var(--g); width: var(--mwp); z-index: 2; transform: translateX(calc(var(--ix) * (var(--t) - 1) * (100% + var(--g) + 2px))); }
+ #m-principals .side { inset-block-start: var(--g); inset-inline-start: var(--g); width: var(--W); transform: translateX(calc(var(--ix) * var(--t) * (var(--mwp) + var(--g)))); }
+ #m-principals .mod { inset-block-start: var(--g); inset-inline: calc(2 * var(--g) + var(--W)) var(--g); height: 70%; transform: translateX(calc(var(--ix) * var(--t) * (var(--mwp) + var(--g)))); }
+
+ /* 3 · Account: the rows rise out of the account button inside the sidebar's foot; the navigation gives up that height. */
+ #m-account .mo { --mo-dur: var(--duration-menu); --hr: calc(4 * var(--space-6) + 3 * var(--space-2)); }
+ #m-account .side { inset-block-start: var(--g); inset-inline-start: var(--g); width: var(--W); padding: 0; gap: 0; max-height: calc(100% - 2 * var(--g)); }
+ #m-account .nav { flex: none; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); overflow-y: auto; overscroll-behavior: contain; height: calc(9rem - var(--hr) * var(--t) * .6); }
+ #m-account .foot { flex: none; border-block-start: var(--border-width) solid var(--color-border); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); height: calc(var(--space-6) + 2 * var(--space-3) + var(--hr) * var(--t)); overflow: hidden; position: relative; }
+ #m-account .rows { position: relative; height: calc(var(--hr) * var(--t)); flex: none; }
+ #m-account .rows .row { position: absolute; inset-inline: 0; inset-block-start: 0; transform: translateY(calc(var(--i) * (var(--space-6) + var(--space-2)) * var(--t))); opacity: clamp(0, calc(var(--t) * 2 - .6), 1); }
+ #m-account .acct { flex: none; }
+ #m-account .acct b { transform: rotate(calc(180deg * var(--t))); display: inline-block; }
+
+ /* 4 · Fold: each row rises to the first row's place and fades; the section's box shortens continuously. */
+ #m-fold .mo { --mo-dur: var(--duration-fold); }
+ #m-fold .side { inset-block-start: var(--g); inset-inline-start: var(--g); width: var(--W); }
+ #m-fold .sec-h { display: flex; justify-content: space-between; font-size: var(--text-xs); font-weight: var(--font-semibold); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+ #m-fold .sec-h b { display: inline-block; transform: rotate(calc(-90deg * var(--t) * var(--ix))); }
+ #m-fold .items { position: relative; height: calc((4 * (var(--space-6) + var(--space-2)) - var(--space-2)) * (1 - var(--t))); }
+ #m-fold .items .row { position: absolute; inset-inline: 0; inset-block-start: 0; transform: translateY(calc(var(--i) * (var(--space-6) + var(--space-2)) * (1 - var(--t)))); opacity: clamp(0, calc(1 - var(--t) * 1.6), 1); }
+
+ /* 7 · Phone navigation: «Más» brings the navigation in from inline-start and moves the module, leaving a strip of it in view. */
+ #m-phone .ground { height: 22rem; display: flex; justify-content: center; background: var(--color-surface); }
+ #m-phone .phone { position: relative; width: min(100%, 390px); height: 100%; background: var(--color-surface-sunken); overflow: hidden; border-inline: var(--border-width) solid var(--color-border); }
+ #m-phone .mo { --mo-dur: var(--duration-menu); --g: var(--space-2); --W: min(18rem, calc(100% - 2 * var(--g) - var(--space-12))); }
+ #m-phone .nav { inset-block: var(--g) calc(2 * var(--g) + 56px); inset-inline-start: var(--g); width: var(--W); transform: translateX(calc(var(--ix) * (var(--t) - 1) * (var(--W) + var(--g) + 2px))); }
+ #m-phone .mod { inset-block: var(--g) calc(2 * var(--g) + 56px); inset-inline: var(--g); transform: translateX(calc(var(--ix) * var(--t) * (var(--W) + var(--g)))); }
+ #m-phone .mo-tabs { inset-inline: var(--g); inset-block-end: var(--g); height: 56px; flex-direction: row; justify-content: space-around; align-items: center; padding: 0; font-size: var(--text-xs); color: var(--color-text-secondary); }
+
+ /* 5 · The cross and 6 · the sheet use the real classes (.cross, .panel-sheet) */
+ #m-cross .ground, #m-sheet .ground { padding: var(--panel-gap); display: flex; flex-direction: column; height: 23rem; }
+ #m-sheet .cross { --cross-head-b: 52px; }
+ #m-cross .cross, #m-sheet .cross { flex: 1 1 0; }
+ .stub { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+ .stub .t { font-size: var(--text-sm); font-weight: var(--font-semibold); }
+ .ha, .mo-fa { padding: var(--space-3) var(--space-4); display: flex; align-items: center; font-size: var(--text-sm); font-weight: var(--font-semibold); height: 100%; }
+ .cross-row-main i { flex: none; width: var(--space-4); height: var(--space-4); border-radius: var(--radius-sm); border: var(--border-width) solid var(--color-border-strong); }
+ .cross .cross-first, .cross .cross-second, .cross .cross-panel { visibility: visible !important; }
+
+ :root[dir="rtl"] { --ix: -1; }
+ /* One number alone, edge to edge */
+ :root[data-solo] .doc { padding: var(--space-4); max-width: none; gap: var(--space-2); }
+ :root[data-solo] .doc > :not(.spec) { display: none; }
+ :root[data-solo] .spec { display: none; }
+ :root[data-solo="sidebar"] #m-sidebar, :root[data-solo="principals"] #m-principals, :root[data-solo="account"] #m-account, :root[data-solo="fold"] #m-fold,
+ :root[data-solo="cross"] #m-cross, :root[data-solo="sheet"] #m-sheet, :root[data-solo="phone"] #m-phone { display: flex; }
+ @media (max-width: 767.98px) { .doc { padding: var(--space-6) var(--space-4); } }
+</style>
+</head>
+<body>
+<main class="doc">
+<h1>Loose panels: every number, dragged and frozen</h1>
+<p class="muted">Each motion of Core’s loose panels is driven by one number that runs from 0 to 1 on its own element, on a token’s clock and <code>--easing-panel</code> (the platform’s plan <code>docs/plans/core-panels-v1.md</code> in <code>Onda-Corta/Greengrass</code>; <code>foundations.md</code> § Motion). Drag a slider to freeze its number at that instant of its clock (the number itself is printed beside it), «Soltar» to let go, «Repetir» to run it again and time it. The durations are read from <a href="../assets/tokens.css">assets/tokens.css</a>, so with reduced motion set in the system they read 0 and every state changes at once. The frame’s numbers are shown with stand-in boxes; the real classes are <code>Layout/AppFrame</code>’s. The cross and the sheet use <code>.cross</code> and <code>.panel-sheet</code> from <a href="../assets/wf.css">assets/wf.css</a>; see also <a href="cross">the crossing stage</a>. To freeze one number for a screenshot: <code>?n=cross&amp;t=0.5</code>. Add <code>?modo=dark</code> or <code>?dir=rtl</code>.</p>
+<p class="readout" id="tokens"></p>
+
+<section class="spec" id="m-sidebar" data-n="sidebar" data-var="--t" data-tok="panel">
+ <h2>Sidebar collapse</h2>
+ <span class="label">The sidebar narrows to the rail on <code>--duration-panel</code>; its labels fade early. The module’s box stays at the rail’s edge and only its content moves, by a transform.</span>
+ <div class="ctl"></div>
+ <div class="ground"><div class="mo" data-stage>
+  <div class="lp side"><span class="t">Navegación</span><div class="row"><i></i><span>Inicio</span></div><div class="row"><i></i><span>Estrategia</span></div><div class="row"><i></i><span>Contenido</span></div><div class="row"><i></i><span>Resultados</span></div></div>
+  <div class="lp mod"><div class="mod-in"><span class="t">Módulo</span><span class="skel skel-line" style="width:60%"></span><span class="skel skel-line" style="width:85%"></span><span class="skel skel-line" style="width:45%"></span></div></div>
+ </div></div>
+</section>
+
+<section class="spec" id="m-principals" data-n="principals" data-var="--t" data-tok="menu">
+ <h2>Principals</h2>
+ <span class="label">The principals panel enters from the inline-start edge of the screen on <code>--duration-menu</code> and moves the sidebar and the module by its width plus the gap.</span>
+ <div class="ctl"></div>
+ <div class="ground"><div class="mo" data-stage>
+  <div class="lp menu"><span class="t">Titulares</span><div class="row"><i></i><span>Titular A</span></div><div class="row"><i></i><span>Titular B</span></div><div class="row"><i></i><span>Titular C</span></div></div>
+  <div class="lp side"><span class="t">Navegación</span><div class="row"><i></i><span>Inicio</span></div><div class="row"><i></i><span>Estrategia</span></div><div class="row"><i></i><span>Contenido</span></div></div>
+  <div class="lp mod"><span class="t">Módulo</span><span class="skel skel-line" style="width:60%"></span><span class="skel skel-line" style="width:85%"></span></div>
+ </div></div>
+</section>
+
+<section class="spec" id="m-account" data-n="account" data-var="--t" data-tok="menu">
+ <h2>Account</h2>
+ <span class="label">The account has no panel: its rows rise out of the account button inside the sidebar’s foot on <code>--duration-menu</code>, and the navigation gives up that height. The sidebar stays as tall as its content.</span>
+ <div class="ctl"></div>
+ <div class="ground"><div class="mo" data-stage>
+  <div class="lp side">
+   <div class="nav"><span class="t">Navegación</span><div class="row"><i></i><span>Inicio</span></div><div class="row"><i></i><span>Estrategia</span></div><div class="row"><i></i><span>Contenido</span></div><div class="row"><i></i><span>Resultados</span></div></div>
+   <div class="foot"><div class="rows"><div class="row" style="--i:0"><i></i><span>Perfil</span></div><div class="row" style="--i:1"><i></i><span>Preferencias</span></div><div class="row" style="--i:2"><i></i><span>Idioma</span></div><div class="row" style="--i:3"><i></i><span>Salir</span></div></div>
+    <div class="row acct"><i></i><span>Nombre de la cuenta</span> <b aria-hidden="true">⌃</b></div></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="spec" id="m-fold" data-n="fold" data-var="--t" data-tok="fold">
+ <h2>Fold</h2>
+ <span class="label">A section folds on <code>--duration-fold</code>: each row rises to the first row’s place and fades, the section’s box shortens continuously, and the chevron turns.</span>
+ <div class="ctl"></div>
+ <div class="ground"><div class="mo" data-stage>
+  <div class="lp side"><div class="sec-h"><span>Estrategia</span><b aria-hidden="true">⌄</b></div>
+   <div class="items"><div class="row" style="--i:0"><i></i><span>Identidad visual</span></div><div class="row" style="--i:1"><i></i><span>Voz y tono</span></div><div class="row" style="--i:2"><i></i><span>Contenido</span></div><div class="row" style="--i:3"><i></i><span>Calendario</span></div></div>
+   <div class="sec-h"><span>Resultados</span><b aria-hidden="true">⌄</b></div></div>
+ </div></div>
+</section>
+
+<section class="spec" id="m-cross" data-n="cross" data-var="--x" data-tok="panel">
+ <h2>The cross</h2>
+ <span class="label"><code>Layout/Cross</code>: the first view, the panel and the second view slide as one strip on <code>--duration-panel</code>; the panel’s head and foot cross-fade, and its dropped rows shrink while the kept ones grow. Under 768 px the same number pushes whole screens.</span>
+ <div class="ctl"></div>
+ <div class="ground"><div class="cross" data-stage data-mode="second">
+  <div class="cross-strip">
+   <section class="cross-view cross-first"><div class="stub"><span class="t">Primera vista</span><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:50%"></span></div></section>
+   <section class="cross-panel">
+    <div class="cross-head"><div class="cross-a ha">Escoge</div><div class="cross-b ha">‹ Volver</div></div>
+    <div class="cross-body">
+     <div class="cross-row is-kept"><span class="cross-row-main"><i></i>Elemento 1</span></div>
+     <div class="cross-row"><span class="cross-row-main"><i></i>Elemento 2</span></div>
+     <div class="cross-row is-kept"><span class="cross-row-main"><i></i>Elemento 3</span></div>
+     <div class="cross-row"><span class="cross-row-main"><i></i>Elemento 4</span></div>
+     <div class="cross-row is-kept"><span class="cross-row-main"><i></i>Elemento 5</span></div>
+    </div>
+    <div class="cross-foot"><div class="cross-a mo-fa">Continuar</div><div class="cross-b mo-fa">Añadir · Editar</div></div>
+   </section>
+   <section class="cross-view cross-second"><div class="stub"><span class="t">Segunda vista</span><span class="skel skel-line" style="width:80%"></span><span class="skel skel-line" style="width:60%"></span></div></section>
+  </div>
+ </div></div>
+</section>
+
+<section class="spec" id="m-sheet" data-n="sheet" data-var="--sh" data-tok="menu">
+ <h2>The sheet</h2>
+ <span class="label"><code>Overlay/PanelSheet</code>: a sheet rises from the panel’s foot, inside the panel, on <code>--duration-menu</code>; the panel grows to hold it.</span>
+ <div class="ctl"></div>
+ <div class="ground"><div class="cross" data-x="1" data-mode="second" style="--x:1">
+  <div class="cross-strip">
+   <section class="cross-view cross-first"></section>
+   <section class="cross-panel panel-sheet-host" data-stage style="--panel-sheet-h: 15rem">
+    <div class="cross-head"><div class="cross-b ha">‹ Volver</div></div>
+    <div class="cross-body"><div class="cross-row is-kept"><span class="cross-row-main"><i></i>Elemento 1</span></div><div class="cross-row is-kept"><span class="cross-row-main"><i></i>Elemento 3</span></div></div>
+    <div class="cross-foot"><div class="cross-b mo-fa">Añadir · Editar</div></div>
+    <div class="panel-sheet-scrim"></div>
+    <div class="panel-sheet"><div class="panel-sheet-head"><h3>Añadir elementos</h3></div><div class="panel-sheet-body"><div class="stub"><span class="skel skel-line" style="width:60%"></span><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:50%"></span></div></div><div class="panel-sheet-foot"><span class="btn btn-primary btn-sm">Añadir</span></div></div>
+   </section>
+   <section class="cross-view cross-second"><div class="stub"><span class="t">Segunda vista</span><span class="skel skel-line" style="width:80%"></span></div></section>
+  </div>
+ </div></div>
+</section>
+
+<section class="spec" id="m-phone" data-n="phone" data-var="--t" data-tok="menu">
+ <h2>Phone navigation</h2>
+ <span class="label">On a phone, «Más» brings the navigation in from the inline-start edge on <code>--duration-menu</code> and moves the module across, leaving a strip of it in view. Drawn at 390 px.</span>
+ <div class="ctl"></div>
+ <div class="ground"><div class="phone"><div class="mo" data-stage>
+  <div class="lp nav"><span class="t">Navegación</span><div class="row"><i></i><span>Inicio</span></div><div class="row"><i></i><span>Estrategia</span></div><div class="row"><i></i><span>Contenido</span></div><div class="row"><i></i><span>Resultados</span></div></div>
+  <div class="lp mod"><span class="t">Módulo</span><span class="skel skel-line" style="width:60%"></span><span class="skel skel-line" style="width:85%"></span><span class="skel skel-line" style="width:40%"></span></div>
+  <div class="lp mo-tabs"><span>Inicio</span><span>Buscar</span><span>Avisos</span><span>Más</span></div>
+ </div></div></div>
+</section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var d = document.documentElement, Q = new URLSearchParams(location.search), cs = getComputedStyle(d);
+  var tok = function (n) { return cs.getPropertyValue(n).trim(); };
+  var ms = function (n) { var v = parseFloat(tok('--duration-' + n)); return isNaN(v) ? 0 : v; };
+  document.getElementById('tokens').textContent = ['panel', 'menu', 'fold'].map(function (n) { return '--duration-' + n + ' ' + tok('--duration-' + n); }).join(' · ') + ' · --easing-panel ' + tok('--easing-panel');
+  /* --easing-panel as a function of time, to turn an instant of the clock into the number's value */
+  var m = tok('--easing-panel').match(/cubic-bezier\(([^)]+)\)/), P = m ? m[1].split(',').map(parseFloat) : [0, 0, 1, 1];
+  function bz(a, b, s) { return 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s; }
+  function ease(t) { if (t <= 0) return 0; if (t >= 1) return 1; var lo = 0, hi = 1, s = t; for (var i = 0; i < 40; i++) { s = (lo + hi) / 2; if (bz(P[0], P[2], s) < t) lo = s; else hi = s; } return bz(P[1], P[3], s); }
+  var results = {};
+  [].forEach.call(document.querySelectorAll('.spec[data-n]'), function (spec) {
+    var n = spec.dataset.n, v = spec.dataset.var, tk = spec.dataset.tok, stage = spec.querySelector('[data-stage]');
+    var isCross = v === '--x', isSheet = v === '--sh';
+    var ctl = spec.querySelector('.ctl');
+    ctl.innerHTML = '<button class="btn btn-primary btn-sm" type="button" data-c="play">Repetir</button>' +
+      '<label>Instante <input type="range" min="0" max="1" step="0.01" value="0" aria-label="Instante del reloj: ' + n + '"></label><output>—</output>' +
+      '<button class="btn btn-secondary btn-sm" type="button" data-c="thaw">Soltar</button>' +
+      '<span class="readout">' + v + ' · --duration-' + tk + ' ' + tok('--duration-' + tk) + '<span class="meas"></span></span>';
+    var range = ctl.querySelector('input'), out = ctl.querySelector('output'), meas = ctl.querySelector('.meas');
+    function on(b) {
+      if (isCross) { stage.dataset.x = b ? '1' : '0'; }
+      else if (isSheet) { if (b) stage.dataset.panelSheet = 'open'; else delete stage.dataset.panelSheet; }
+      else stage.toggleAttribute('data-on', b);
+    }
+    function snap(fn) { stage.classList.add('is-snap'); fn(); void stage.offsetWidth; stage.classList.remove('is-snap'); }
+    function freeze(t) {
+      var x = ease(t);
+      stage.classList.add('is-snap'); on(t > 0); stage.style.setProperty(v, x.toFixed(4));
+      range.value = t; out.textContent = 't ' + (+t).toFixed(2) + ' → ' + x.toFixed(3);
+    }
+    function thaw() { stage.style.removeProperty(v); stage.classList.remove('is-snap'); out.textContent = '—'; }
+    function play() {
+      thaw(); snap(function () { on(false); });
+      var t0 = performance.now(), want = ms(tk);
+      requestAnimationFrame(function () {
+        on(true); t0 = performance.now();
+        (function poll() {
+          var val = parseFloat(getComputedStyle(stage).getPropertyValue(v));
+          if (val >= 0.999 || performance.now() - t0 > want + 1500) {
+            var got = Math.round(performance.now() - t0); results[n] = { token: want, measured: got };
+            meas.textContent = ' · measured ' + got + ' ms'; return;
+          }
+          requestAnimationFrame(poll);
+        })();
+      });
+    }
+    ctl.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === 'play') play(); else thaw(); });
+    range.addEventListener('input', function () { freeze(+range.value); });
+    spec.__api = { freeze: freeze, thaw: thaw, play: play };
+    if (Q.get('n') === n && Q.has('t')) freeze(Math.max(0, Math.min(1, +Q.get('t'))));
+  });
+  window.__motion = { results: results, play: function (n) { document.querySelector('.spec[data-n="' + n + '"]').__api.play(); }, ease: ease };
+})();
+</script>
+</body>
+</html>
