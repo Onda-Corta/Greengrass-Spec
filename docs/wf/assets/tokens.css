@@ -87,6 +87,11 @@
   --brand-field: #C81E28;
   --brand-on-field: #FFFFFF;
   --brand-mark: #FFFFFF;
+  /* The strip's one-colour logo, painted as a mask in the name's colour. The default is
+     Core's own: Onda Corta's mark, O over C in Morse (Pablo's drawing, 2026-12-22). It
+     shows wherever an organization has no logo of its own; a skin with a logo sets this
+     to its file. The address is relative to this file: copy brand/ along with it. */
+  --brand-logo: url("brand/onda-corta.svg");
 
   /* AA for status text (2026-12-19): success and warning go one step darker (were
      #16a34a, #d97706: 3.30 and 3.19:1); error moves just enough to pass on its
