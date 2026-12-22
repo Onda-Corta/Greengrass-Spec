@@ -1554,12 +1554,23 @@ enmiendas que la revisión deja en los demás documentos.
 ## Reglas resueltas
 
 - `rail` es **el riel**: la barra lateral plegada a 64 px, con un icono por módulo. No es otra barra: es la misma en el otro extremo de su número.
-- `scrim` es **el velo**: la capa oscura que queda debajo de la barra lateral abierta entre 768 y 1023 px.
 - Se reusan *panel suelto*, *el suelo* y *panel de titulares*, de la sección anterior, y *marco de la aplicación* (`app frame`). Los nombres de los componentes (`Layout/AppFrame`, `Navigation/SidebarFoot`…) y de las clases se quedan en inglés dentro de `código`.
+
+# Términos añadidos para los paneles sueltos (el escenario del cruce y la hoja del panel)
+
+## Reglas resueltas
+
+- `crossing stage` es **el escenario del cruce** (`Layout/Cross`): la caja donde la primera vista, el panel suelto y la segunda vista se deslizan como una sola tira. *El cruce* es el movimiento de esa tira. No se confunde con *cruce* como traducción de `match` (cruzar registros de personas, más arriba): en el sistema de diseño *cruce* siempre lleva *escenario* o *panel* al lado, o va en una frase sobre movimiento.
+- `panel sheet` es **la hoja del panel** (`Overlay/PanelSheet`): sube desde el pie de un panel suelto, dentro del panel. Es distinta de la *hoja inferior* (`bottom sheet`), que sube desde el borde de la pantalla.
+- `cross-fade` es **fundido cruzado**: dos capas cuyas opacidades suman 1 en todo momento.
+- `scrim` sigue siendo **el fondo de la superposición**, como en `foundations.md`.
 
 ## Tabla
 
 | Inglés | Español | Nota |
 |---|---|---|
 | rail | **riel** | La barra lateral plegada; cada icono dice su nombre en un globo de ayuda. |
-| scrim | **velo** | Debajo de la barra lateral abierta cuando pasa por encima del módulo. |
+| crossing stage | **escenario del cruce** | `Layout/Cross`. Un solo número, `--x`, en el escenario. |
+| the cross | **el cruce** | El movimiento: un empuje, nunca un barrido. |
+| panel sheet | **hoja del panel** | `Overlay/PanelSheet`; «Añadir piezas» en el Builder. |
+| cross-fade | **fundido cruzado** | Decisión 20 del plan `core-panels-v1`: sin hueco en blanco. |
