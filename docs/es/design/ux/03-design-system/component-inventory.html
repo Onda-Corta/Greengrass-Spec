@@ -384,7 +384,7 @@ Button/Danger
 <tr>
 <td><code>Layout/Shell</code></td>
 <td>El marco de la aplicación de nivel superior (barra superior + barra lateral + contenido).</td>
-<td>Barra lateral adaptable al rol. Ver <a href="http://navigation-model.md" target="_blank" rel="noopener noreferrer">navigation-model.md</a>.</td>
+<td>Barra lateral adaptable al rol. Ver <a href="http://navigation-model.md" target="_blank" rel="noopener noreferrer">navigation-model.md</a>. Lo sustituye <code>Layout/AppFrame</code> en el marco de Core (2026-12-21); se conserva hasta que los consumidores cambien, y los wireframes del corpus todavía lo dibujan (<code>.app</code>, <code>.hdr</code>, <code>.sb</code>).</td>
 </tr>
 <tr>
 <td><code>Layout/FieldShell</code></td>
@@ -459,7 +459,22 @@ Button/Danger
 <tr>
 <td><code>Layout/BrandStrip</code></td>
 <td>La franja arriba de la barra lateral, en los colores del cliente: la redonda de Onda Corta (el botón que cambia de pack dentro del cliente), el logo de la organización, su nombre en dos líneas y el botón de contraer. Llegó con la base de Onda Corta (2026-12-20).</td>
-<td>Lee <code>--brand-field</code>, <code>--brand-on-field</code> y <code>--brand-mark</code>, que fija la piel del cliente. Mide lo mismo que la cabecera del módulo que tiene al lado y nunca menos de <code>--header-height</code>, así que sus bordes de abajo caen en la misma línea; en el teléfono, <code>--header-height</code>. La caja del logo mide 36 px: un SVG de una tinta dibujado como máscara en el color del nombre, sin recuadro (<code>.is-mark</code>, la dirección en <code>--brand-logo</code>), o si no la inicial en tinta neutra sobre un recuadro blanco, nunca en el color de la franja. La redonda se dibuja a 14 px; su botón ocupa todo el alto de la franja y se ensancha a <code>--touch-target-min</code> con un puntero grueso. <code>.brand-strip</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/brand-strip</code>.</td>
+<td>Lee <code>--brand-field</code>, <code>--brand-on-field</code> y <code>--brand-mark</code>, que fija la piel del cliente. Mide lo mismo que la cabecera del módulo que tiene al lado y nunca menos de <code>--header-height</code>, así que sus bordes de abajo caen en la misma línea; en el teléfono, <code>--header-height</code>. La caja del logo mide 36 px: un SVG de una tinta dibujado como máscara en el color del nombre, sin recuadro (<code>.is-mark</code>, la dirección en <code>--brand-logo</code>), o si no la inicial en tinta neutra sobre un recuadro blanco, nunca en el color de la franja. La redonda se dibuja a 14 px; su botón ocupa todo el alto de la franja y se ensancha a <code>--touch-target-min</code> con un puntero grueso. <code>.brand-strip</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/brand-strip</code>. Sin el botón de contraer (paneles sueltos, 2026-12-21): la franja de la <code>Navigation/Sidebar</code> de una sola capa (<code>.sidebar-strip</code>, el logo dentro de un <code>.brand-link</code>) mide 71 px en los dos estados; al plegarse, la redonda y el nombre se desvanecen y el logo se desliza al centro del riel. Con un solo titular la redonda se dibuja y no es un control. Sustituye a la franja con el botón de contraer (2026-12-21), que se conserva hasta que los consumidores cambien.</td>
+</tr>
+<tr>
+<td><code>Layout/Panel</code></td>
+<td>El panel suelto: una superficie elevada con borde fino y esquinas de <code>--radius-2xl</code>, apoyada sobre el suelo a <code>--panel-gap</code> de todo. Llegó con los paneles sueltos de Core (2026-12-21).</td>
+<td>Mide lo que su contenido, salvo que sea el panel de un módulo que ocupa todo el alto. Sin sombra al lado de otro panel; <code>--elevation-3</code> cuando queda encima de uno (<code>.is-over</code>). No es <code>Layout/Card</code>, que va dentro de una página con <code>--radius-lg</code>. <code>.loose-panel</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop</code>.</td>
+</tr>
+<tr>
+<td><code>Layout/AppFrame</code></td>
+<td>El marco de Core como paneles sueltos: el suelo, la barra lateral y el módulo como paneles, y los tres números que los mueven (el plegado de la barra lateral, el panel de titulares, la cuenta; en el teléfono, la navegación). Llegó con los paneles sueltos de Core (2026-12-21).</td>
+<td>Los estados son atributos de <code>.frame</code>: <code>data-sidebar</code>, <code>data-open</code>, <code>data-nav</code>. Al plegarse, el panel del módulo (una caja vacía detrás de su contenido) cambia de ancho y el contenido se mueve con una transformación, así que su borde lejano queda cortado un instante. De 768 a 1023 px la barra lateral abierta pasa por encima del módulo con el fondo de la superposición de hoy. Un módulo que ocupa todo el alto toma el alto disponible (<code>.is-fill</code>). Una segunda disposición para una herramienta hecha de paneles (<code>.is-panels</code>): el encabezado del módulo es su propio panel y los paneles de la herramienta van sobre el suelo, debajo. Las duraciones son 0 con movimiento reducido; sin <code>@property</code> cada estado cambia de golpe. <code>.frame</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop</code> y <code>/wf/shell/desktop-panels</code>.</td>
+</tr>
+<tr>
+<td><code>Layout/Cross</code></td>
+<td>El escenario del cruce: una primera vista, un panel suelto que cambia de lado y una segunda vista, uno al lado del otro en una sola tira. En el cruce la tira se desliza lo que mide la primera vista más el hueco, así que la primera vista sale por el borde <code>inline-start</code> mientras la segunda entra por el otro, y el panel termina donde estaba la primera vista. Se construyó primero para el Builder (<code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>, decisiones 11, 13, 14, 20 y 22, 2026-12-21).</td>
+<td>Un solo número, <code>--x</code> en <code>.cross</code>, con <code>--duration-panel</code> y <code>--easing-panel</code>. Empuja, nunca barre: solo recorta el canto del propio escenario. El panel mide lo que su contenido en cada instante, porque cada parte suya que cambia de alto es un <code>calc()</code> de <code>--x</code>; su cabecera y su pie llevan una capa de antes y otra de después cuyas opacidades suman 1. El escenario toma su alto de la página (una herramienta que ocupa el alto le da el alto disponible). Por debajo de 768 px las tres son pantallas que se empujan con el mismo reloj (<code>--v</code>), y antes del cruce el panel es una hoja que sube desde el pie del escenario (<code>--s</code>, <code>--duration-menu</code>); cruzar desde esa hoja hace su salida y el empuje a la vez, en <code>--duration-panel</code>. Se invierte con <code>dir=&quot;rtl&quot;</code>. Sin <code>@property</code> los estados cambian de golpe. <code>.cross</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/cross</code> y <code>/wf/shell/motion</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -477,7 +492,7 @@ Button/Danger
 <tr>
 <td><code>Nav/Sidebar</code></td>
 <td>Barra lateral de escritorio con secciones adaptables al rol.</td>
-<td>Plegable, con elementos agrupados.</td>
+<td>Plegable, con elementos agrupados. La sustituye <code>Navigation/Sidebar</code> (2026-12-21); se conserva hasta que los consumidores cambien (<code>.sb</code>, <code>.rail-item</code>, <code>.flyout</code>).</td>
 </tr>
 <tr>
 <td><code>Nav/SidebarItem</code></td>
@@ -492,7 +507,7 @@ Button/Danger
 <tr>
 <td><code>Nav/BottomTabBar</code></td>
 <td>Navegación inferior de móvil. Pestañas adaptables al rol.</td>
-<td></td>
+<td>En el marco de Core se dibuja dentro de <code>Navigation/TabBar</code>, como panel suelto (2026-12-21).</td>
 </tr>
 <tr>
 <td><code>Nav/BottomTab</code></td>
@@ -523,6 +538,26 @@ Button/Danger
 <td><code>Nav/Tab</code></td>
 <td>Pestaña individual.</td>
 <td>default, active, disabled</td>
+</tr>
+<tr>
+<td><code>Navigation/Sidebar</code></td>
+<td>La barra lateral de Core como un solo panel suelto que se estrecha de 272 a 64 px: la franja de marca, las secciones y <code>Navigation/SidebarFoot</code>. Llegó con los paneles sueltos de Core (2026-12-21).</td>
+<td>La mueve un solo número (<code>--sidebar-fold</code>: 0 abierta, 1 riel), y su ancho, el de las filas, el alto de los encabezados de sección y el del pie son cada uno un <code>calc()</code> de ese número, así que el alto del panel lo sigue solo. El riel es el mismo marcado en el otro extremo: cada icono se queda donde está y las etiquetas se desvanecen, en <code>--duration-panel</code>. El riel muestra los 15 iconos de módulo con reglas entre secciones; cada uno dice su nombre en un globo de ayuda (<code>.tooltip</code>) al pasar el puntero y al recibir el foco, y en una pantalla baja el riel se desplaza. Las secciones se pliegan en <code>--duration-fold</code>: cada fila sube al lugar de la primera y se desvanece. <code>.sidebar</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop</code> y <code>/wf/shell/desktop-collapsed</code>.</td>
+</tr>
+<tr>
+<td><code>Navigation/SidebarFoot</code></td>
+<td>El pie de la barra lateral: el botón de la cuenta, el de contraer a su lado y las filas de la cuenta, que se despliegan encima del botón. Llegó con los paneles sueltos de Core (2026-12-21).</td>
+<td>La cuenta no tiene panel: sus filas salen del botón en <code>--duration-menu</code>, el pie crece lo que miden y la navegación cede ese mismo alto. El botón corta el nombre hacia los 18 caracteres; el nombre completo es la primera fila, un título y no un control, y el globo de ayuda del botón. En el riel, el botón de contraer se desliza debajo del avatar. <code>.sidebar-foot</code>.</td>
+</tr>
+<tr>
+<td><code>Navigation/PrincipalPanel</code></td>
+<td>Los grupos del selector de titulares (organización, candidaturas, comités, marcas) en un panel suelto que entra desde el borde <code>inline-start</code>. Llegó con los paneles sueltos de Core (2026-12-21).</td>
+<td>Lo abre la redonda, o el logo en el riel. Desplaza la barra lateral y el módulo hacia el final de la línea lo que mide él, en <code>--duration-menu</code>. Con un solo titular no hay panel: la redonda se dibuja y no es un control. <code>.principals</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/desktop?open=principal</code>.</td>
+</tr>
+<tr>
+<td><code>Navigation/TabBar</code></td>
+<td>En el teléfono, la barra de pestañas como panel suelto al pie de la pantalla: cuatro módulos y «Más». Llegó con los paneles sueltos de Core (2026-12-21).</td>
+<td>A <code>--panel-gap</code> de los bordes y del módulo. «Más» trae la navegación desde el borde <code>inline-start</code> como panel suelto y desplaza el módulo hacia el final de la línea, dejando a la vista una tira de él; la barra de pestañas se queda, con «Más» marcado. <code>.tabbar-panel</code> alrededor de <code>.tabbar</code>; ver <code>/wf/shell/mobile-more</code> y <code>/wf/shell/mobile-tabs</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -697,6 +732,11 @@ Button/Danger
 <td><code>Overlay/CommandPalette</code></td>
 <td>Superposición para buscarlo todo (Cmd+K).</td>
 <td></td>
+</tr>
+<tr>
+<td><code>Overlay/PanelSheet</code></td>
+<td>Una hoja que sube desde el pie de un panel suelto, dentro del panel, sobre sus filas: «Añadir piezas» en el Builder.</td>
+<td>Un solo número, <code>--sh</code> en el panel (<code>.panel-sheet-host[data-panel-sheet=&quot;open&quot;]</code>), con <code>--duration-menu</code> y <code>--easing-panel</code>. La hoja sube desde debajo del pie; solo la recorta el canto del panel, y el fondo de la superposición, dentro del panel, cubre lo que deja a la vista. Un panel corto crece de forma continua hasta el alto de la hoja, que la página mide una vez en <code>--panel-sheet-h</code>. <code>.panel-sheet</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/cross</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1016,12 +1056,12 @@ Button/Danger
 </tr>
 <tr>
 <td>Maquetación</td>
-<td>16</td>
+<td>19</td>
 <td>Estructura</td>
 </tr>
 <tr>
 <td>Navegación</td>
-<td>10</td>
+<td>14</td>
 <td>Movimiento</td>
 </tr>
 <tr>
@@ -1036,7 +1076,7 @@ Button/Danger
 </tr>
 <tr>
 <td>Superposiciones</td>
-<td>8</td>
+<td>9</td>
 <td>Elementos en capas</td>
 </tr>
 <tr>
@@ -1061,12 +1101,12 @@ Button/Danger
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~129</strong></td>
+<td><strong>~137</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Unos <strong>129 componentes</strong> componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.</p>
+<p>Unos <strong>137 componentes</strong> componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.</p>
 <hr>
 <h2 id="preguntas-abiertas" tabindex="-1"><a class="heading-anchor" href="#preguntas-abiertas" aria-hidden="true">#</a> Preguntas abiertas</h2>
 <ol>

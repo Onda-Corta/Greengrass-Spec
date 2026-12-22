@@ -1,18 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GreenGrass wireframes</title>
+<title>Mobile: the tab bar as a loose panel · GreenGrass wireframes</title>
+<!--
+  Navigation/TabBar on a phone as a loose panel (core-panels phase 3A, 2026-12-21): Core's four modules and «Más».
+  Until that date this page showed one edge-to-edge bar per corpus persona; Core's tabs come from the platform's
+  navigation (nav.ts tabs()), the same for every role today.
+-->
+<script>
+(function () { var q = new URLSearchParams(location.search), d = document.documentElement;
+  if (q.get('modo') === 'dark') d.setAttribute('data-color-mode', 'dark');
+  if (q.get('dir') === 'rtl') d.dir = 'rtl';
+  if (q.get('solo')) d.setAttribute('data-solo', q.get('solo')); })();
+</script>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/wf.css">
+<style>
+ body { background: var(--color-surface); color: var(--color-text); }
+ .doc { max-width: 80rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+ .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); font-family: var(--font-display); letter-spacing: -0.02em; }
+ .doc > h2 { font-size: var(--text-xl); line-height: var(--text-xl-leading); margin-block-start: var(--space-4); font-family: var(--font-display); }
+ .doc > p { max-width: 75ch; }
+ .doc code { font-family: var(--font-mono); font-size: var(--text-xs); }
+ .frames { display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: flex-start; }
+ .frames figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); max-width: 100%; }
+ .frames figcaption { font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); max-width: 390px; }
+ iframe { max-width: 100%; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+ @media (max-width: 767.98px) { .doc { padding: var(--space-6) var(--space-4); } }
+</style>
+<style>
+ .ground { background: var(--color-surface-sunken); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--panel-gap); max-width: 390px; }
+ .spec { display: flex; flex-direction: column; gap: var(--space-2); }
+ .spec > .label { font-size: var(--text-sm); color: var(--color-text-secondary); }
+ .specs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--space-6); }
+ :root[data-solo] .doc { padding: var(--space-4) var(--space-2); }
+ :root[data-solo] .doc > :not(.specs) { display: none; }
+</style>
 </head>
 <body>
+<main class="doc">
+<h1>The tab bar as a loose panel</h1>
+<p class="muted">On a phone the tab bar is a loose panel at the foot of the screen, 8 px (<code>--panel-gap</code>) from the edges and from the module above it: four modules and «Más», each a 56 px target. The current module carries the primary rule; while the navigation is out, «Más» carries it instead and the module's tab goes quiet. <code>.tabbar-panel</code> wraps the existing <code>.tabbar</code>, in <a href="../assets/wf.css">assets/wf.css</a>. Until 2026-12-21 this page showed one edge-to-edge bar per corpus persona; Core's tabs come from the platform's navigation and are the same for every role today.</p>
+<div class="specs">
+ <section class="spec" id="current"><span class="label">A module current (Monitor de difusión)</span><div class="ground" data-tabs="monitor"></div></section>
+ <section class="spec" id="more"><span class="label">«Más» open: the navigation is out</span><div class="ground frame-like" data-tabs="monitor" data-more></div></section>
+ <section class="spec" id="none"><span class="label">A page that is no tab (a module reached from «Más»)</span><div class="ground" data-tabs=""></div></section>
+</div>
+<h2>Dark mode and right to left</h2>
+<div class="frames">
+ <figure><iframe data-src="?solo=1&amp;modo=dark" width="390" height="420" title="The tab bar, dark"></iframe><figcaption>Dark</figcaption></figure>
+ <figure><iframe data-src="?solo=1&amp;dir=rtl" width="390" height="420" title="The tab bar, right to left"></iframe><figcaption>Right to left: the order mirrors</figcaption></figure>
+</div>
+<h2>In the frame</h2>
+<div class="frames">
+ <figure><iframe data-src="mobile-more.html?nav=0" width="390" height="844" title="The tab bar under the module"></iframe><figcaption>The tab bar under the module</figcaption></figure>
+</div>
+</main>
 <script src="../assets/icons.js"></script>
-<script src="../assets/wf.js"></script>
-<script src="../assets/shell-desktop.js"></script>
-<script src="../assets/shell-mobile.js"></script>
-<script src="../assets/dashboards.js"></script>
-<script>WF.boot('shell/mobile-tabs');</script>
+<script src="../assets/frame-demo.js"></script>
+<script>
+document.querySelectorAll('[data-tabs]').forEach(function (g) {
+  g.innerHTML = FrameDemo.tabsHtml(g.getAttribute('data-tabs'));
+  if (g.hasAttribute('data-more')) { var b = g.querySelector('[data-act="nav"]'); b.setAttribute('aria-expanded', 'true'); var c = g.querySelector('[aria-current]'); if (c) { c.style.color = 'var(--color-text-secondary)'; c.style.borderBlockStartColor = 'transparent'; c.style.fontWeight = 'var(--font-medium)'; } }
+});
+</script>
+<script>
+// The phone frames load only on the full page; inside a 390 px frame this page draws the frame itself, so frames never nest.
+if (!document.documentElement.hasAttribute('data-solo')) document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); });
+</script>
 </body>
 </html>

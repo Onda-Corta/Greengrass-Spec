@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Desktop: a tool made of panels · GreenGrass wireframes</title>
+<!--
+  Core's frame as loose panels (core-panels phase 3A, 2026-12-21), the second arrangement (decision 12): the module's header is its own panel and the tool's panels sit on the ground under it; the brief's panel fills the height (decision 2), the list is as tall as its content.
+  Layout/AppFrame with Layout/Panel, Navigation/Sidebar, Layout/BrandStrip (no collapse button), Navigation/SidebarFoot,
+  Navigation/PrincipalPanel and, under 768 px, Navigation/TabBar as a loose panel: classes in ../assets/wf.css
+  («Loose panels: the frame»), drawn by ../assets/frame-demo.js (sample pages only). The Demo client; module content
+  and the principals' rows are sample («Muestra»). Interactive: the collapse button, the round mark (principals), the
+  account, the section heads, «Más» on a phone, Escape. URL: ?modo=dark, dir=rtl, sb=collapsed|expanded,
+  open=principal|account, nav=1, uno=1, largo=1, fill=1, tip=<module id>|account|toggle; fp, fm, fu, fn, fc (0..1)
+  freeze an instant of each number.
+-->
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/wf.css">
+</head>
+<body>
+<script src="../assets/icons.js"></script>
+<script src="../assets/frame-demo.js"></script>
+<script>FrameDemo.boot({ panels: true, current: 'builder', title: 'Constructor', desc: 'Un encargo, sus piezas y cada versión' });</script>
+</body>
+</html>
