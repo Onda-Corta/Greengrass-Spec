@@ -141,6 +141,7 @@ Componentes estructurales que organizan el contenido de la página.
 | `Layout/ModuleToolbar` | Los controles propios de un módulo, en una fila bajo su encabezado: sus pestañas al principio, sus herramientas al final. | La superficie y el margen lateral del encabezado, para que las pestañas queden alineadas bajo el nombre del módulo. Un módulo sin controles propios no la dibuja. `.module-toolbar`. |
 | `Layout/ModuleFooter` | La firma al pie de cada página del marco de la aplicación, después del contenido del módulo: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Cada módulo la lleva, como lleva su encabezado, y también las páginas propias del marco y las de inicio de sesión. | La regla: una línea, literal y sin traducir en todos los idiomas, nunca fija a la ventana, nada dibujado debajo. Un módulo enmarcado dentro de otra página no la dibuja, porque el marco ya tiene una. La bandera es el emoji, así que un lector de pantalla la lee como «bandera: Puerto Rico». `.module-foot` en `site-wf/assets/wf.css`; ver `/wf/shell/module-header`. |
 | `Layout/BrandStrip` | La franja arriba de la barra lateral, en los colores del cliente: la redonda de Onda Corta (el botón que cambia de pack dentro del cliente), el logo de la organización, su nombre en dos líneas y el botón de contraer. Llegó con la base de Onda Corta (2026-12-20). | Lee `--brand-field`, `--brand-on-field` y `--brand-mark`, que fija la piel del cliente. Mide lo mismo que la cabecera del módulo que tiene al lado y nunca menos de `--header-height`, así que sus bordes de abajo caen en la misma línea; en el teléfono, `--header-height`. La caja del logo mide 36 px: un SVG de una tinta dibujado como máscara en el color del nombre, sin recuadro (`.is-mark`, la dirección en `--brand-logo`), o si no la inicial en tinta neutra sobre un recuadro blanco, nunca en el color de la franja. La redonda se dibuja a 14 px; su botón ocupa todo el alto de la franja y se ensancha a `--touch-target-min` con un puntero grueso. `.brand-strip` en `site-wf/assets/wf.css`; ver `/wf/shell/brand-strip`. |
+| `Layout/Cross` | El escenario del cruce: una primera vista, un panel suelto que cambia de lado y una segunda vista, uno al lado del otro en una sola tira. En el cruce la tira se desliza lo que mide la primera vista más el hueco, así que la primera vista sale por el borde `inline-start` mientras la segunda entra por el otro, y el panel termina donde estaba la primera vista. Se construyó primero para el Builder (`Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`, decisiones 11, 13, 14, 20 y 22, 2026-12-21). | Un solo número, `--x` en `.cross`, con `--duration-panel` y `--easing-panel`. Empuja, nunca barre: solo recorta el canto del propio escenario. El panel mide lo que su contenido en cada instante, porque cada parte suya que cambia de alto es un `calc()` de `--x`; su cabecera y su pie llevan una capa de antes y otra de después cuyas opacidades suman 1. El escenario toma su alto de la página (una herramienta que ocupa el alto le da el alto disponible). Por debajo de 768 px las tres son pantallas que se empujan con el mismo reloj (`--v`), y antes del cruce el panel es una hoja que sube desde el pie del escenario (`--s`, `--duration-menu`); cruzar desde esa hoja hace su salida y el empuje a la vez, en `--duration-panel`. Se invierte con `dir="rtl"`. Sin `@property` los estados cambian de golpe. `.cross` en `site-wf/assets/wf.css`; ver `/wf/shell/cross` y `/wf/shell/motion`. |
 
 ### 6. Navegación
 
@@ -206,6 +207,7 @@ Componentes que aparecen sobre la capa de contenido principal.
 | `Overlay/ConfirmDialog` | Modal con confirmar y cancelar para las acciones destructivas. | default, danger |
 | `Overlay/NotificationDrawer` | Bandeja de notificaciones que se despliega. | |
 | `Overlay/CommandPalette` | Superposición para buscarlo todo (Cmd+K). | |
+| `Overlay/PanelSheet` | Una hoja que sube desde el pie de un panel suelto, dentro del panel, sobre sus filas: «Añadir piezas» en el Builder. | Un solo número, `--sh` en el panel (`.panel-sheet-host[data-panel-sheet="open"]`), con `--duration-menu` y `--easing-panel`. La hoja sube desde debajo del pie; solo la recorta el canto del panel, y el fondo de la superposición, dentro del panel, cubre lo que deja a la vista. Un panel corto crece de forma continua hasta el alto de la hoja, que la página mide una vez en `--panel-sheet-h`. `.panel-sheet` en `site-wf/assets/wf.css`; ver `/wf/shell/cross`. |
 
 ### 10. Mensajería
 
@@ -312,18 +314,18 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Tipografía | 7 | Renderizado de texto |
 | Botones | 8 | Disparadores interactivos |
 | Formularios | 16 | Entrada de datos |
-| Maquetación | 16 | Estructura |
+| Maquetación | 17 | Estructura |
 | Navegación | 10 | Movimiento |
 | Presentación de datos | 12 | Presentación de datos |
 | Retroalimentación | 7 | Comunicación de estado |
-| Superposiciones | 8 | Elementos en capas |
+| Superposiciones | 9 | Elementos en capas |
 | Mensajería | 7 | Propios del chat |
 | Modo de campo | 10 | Propios del campo |
 | Panel | 7 | Propios del panel |
 | Especializados | 13 | Propios de una funcionalidad |
-| **Total** | **~129** | |
+| **Total** | **~131** | |
 
-Unos **129 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
+Unos **131 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
 
 ---
 

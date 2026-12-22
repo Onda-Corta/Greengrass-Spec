@@ -141,6 +141,7 @@ Structural components that organize page content.
 | `Layout/ModuleToolbar` | A module's own controls, in one row under its header: its tabs at the start, its tools at the end. | The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. `.module-toolbar`. |
 | `Layout/ModuleFooter` | The signature at the foot of every page of the app frame, after the module's content: «Hecho en el archipiélago de Puerto Rico 🇵🇷». Every module carries it, as every module carries its header, and so do the frame's own pages and the sign-in pages. | The rule: one line, verbatim and untranslated in every language, never fixed to the viewport, nothing drawn below it. A module framed inside another page draws none, since the frame already has one. The flag is the emoji, so it reads as "flag: Puerto Rico" to a screen reader. `.module-foot` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
 | `Layout/BrandStrip` | The strip at the top of the sidebar in the client's colours: the Onda Corta round mark (the button that switches pack within the client), the organization's logo, its name in two lines, and the collapse button. Added with the Onda Corta base (2026-12-20). | Reads `--brand-field`, `--brand-on-field` and `--brand-mark`, which the client's skin sets. As tall as the module header beside it and never under `--header-height`, so their bottom edges share one line; on a phone, `--header-height`. The logo box is 36 px: a one-colour SVG drawn as a mask in the name's colour with no tile (`.is-mark`, address in `--brand-logo`), or else the initial in neutral ink on a white tile, never in the strip's colour. The mark is drawn at 14 px; its button runs the strip's full height and widens to `--touch-target-min` under a coarse pointer. `.brand-strip` in `site-wf/assets/wf.css`; see `/wf/shell/brand-strip`. |
+| `Layout/Cross` | The crossing stage: a first view, a loose panel that changes sides, and a second view, side by side as one strip. On the cross the strip slides by the first view's width plus the gap, so the first view leaves by the inline-start edge as the second enters from the other, and the panel ends where the first view was. First built for the Builder (`Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`, decisions 11, 13, 14, 20 and 22, 2026-12-21). | One number, `--x` on `.cross`, on `--duration-panel` and `--easing-panel`. A push, never a wipe: only the stage's own edge cuts anything. The panel is as tall as its content at every instant, because each part of it that changes height is a `calc()` of `--x`; its head and foot hold a before and an after layer whose opacities sum to 1. The stage takes its height from the page (a tool that fills the height gives it the available height). Under 768 px the three are screens that push on the same clock (`--v`), and before the cross the panel is a sheet that rises from the stage's foot (`--s`, `--duration-menu`); crossing from that sheet runs its exit and the push together, in `--duration-panel`. Flips under `dir="rtl"`. Without `@property` the states change at once. `.cross` in `site-wf/assets/wf.css`; see `/wf/shell/cross` and `/wf/shell/motion`. |
 
 ### 6. Navigation
 
@@ -206,6 +207,7 @@ Components that appear above the main content layer.
 | `Overlay/ConfirmDialog` | Modal with confirm/cancel for destructive actions. | default, danger |
 | `Overlay/NotificationDrawer` | Notification center slide-out. | |
 | `Overlay/CommandPalette` | Search-everything overlay (Cmd+K). | |
+| `Overlay/PanelSheet` | A sheet that rises from a loose panel's foot, inside the panel, over its rows: the Builder's «Añadir piezas». | One number, `--sh` on the panel (`.panel-sheet-host[data-panel-sheet="open"]`), on `--duration-menu` and `--easing-panel`. The sheet translates up from under the foot; the panel's edge is the only one that cuts it, and a scrim inside the panel covers what it leaves. A short panel grows continuously to the sheet's height, which the page measures once into `--panel-sheet-h`. `.panel-sheet` in `site-wf/assets/wf.css`; see `/wf/shell/cross`. |
 
 ### 10. Messaging
 
@@ -312,18 +314,18 @@ This composability means fewer specialized components and more flexible reuse.
 | Typography | 7 | Text rendering |
 | Buttons | 8 | Interactive triggers |
 | Forms | 16 | Data input |
-| Layout | 16 | Structure |
+| Layout | 17 | Structure |
 | Navigation | 10 | Movement |
 | Data Display | 12 | Data presentation |
 | Feedback | 7 | Status communication |
-| Overlays | 8 | Layered elements |
+| Overlays | 9 | Layered elements |
 | Messaging | 7 | Chat-specific |
 | Field Mode | 10 | Field-specific |
 | Dashboard | 7 | Dashboard-specific |
 | Specialized | 13 | Feature-specific |
-| **Total** | **~129** | |
+| **Total** | **~131** | |
 
-Approximately **129 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
+Approximately **131 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
 
 ---
 

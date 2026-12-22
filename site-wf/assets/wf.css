@@ -549,3 +549,122 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 
 /* Map widgets */
 .map { width: 100%; height: auto; display: block; border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+
+/* ---------- Loose panels: the cross and the sheet (core-panels phase 3B) ---------- */
+/* Layout/Cross: the crossing stage (Onda-Corta/Greengrass docs/plans/core-panels-v1.md, decisions 11, 13, 14, 20
+   and 22, Pablo 2026-12-21). Three loose panels side by side make one strip: a first view, a panel that changes
+   sides, and a second view. On the cross the whole strip slides by the first view's width plus the gap, so the
+   first view leaves by the inline-start edge as the second enters by the other; the panel ends on the
+   inline-start side. Only the stage's own edge cuts anything. One number moves it, --x on .cross (0 before the
+   cross, 1 after), on --duration-panel and --easing-panel. The panel is as tall as its content at every instant:
+   each part of it that changes height is a calc() of --x, so its height follows by itself. Its head and foot
+   hold two layers each, .cross-a (before) and .cross-b (after), whose opacities are 1 - x and x and so always
+   sum to 1 (decision 20: no blank moment).
+   Markup: .cross[data-x][data-mode] > .cross-strip > .cross-first.cross-view + .cross-panel + .cross-second.cross-view.
+   data-x is the number's target; data-mode ("first" or "second") says which arrangement the panel is in, and the
+   page sets it when a push back has landed. The stage needs a height from its page (it is a size container); a
+   tool that fills the height gives it the available height (decision 2). Sizes the content decides are custom
+   properties on .cross: --cross-head-a and -b, --cross-foot-a and -b, --cross-row, --cross-row-kept, --cross-group.
+   Under 768 px the three are screens that push on the same clock (--v on .cross: 1 shows the second view), and
+   before the cross the panel is a sheet that rises from the stage's foot over the first view (--s, on
+   --duration-menu). Crossing from that sheet (data-from="sheet") runs the sheet's exit and the push together
+   on --x (decision 22), so the whole move takes --duration-panel. Without @property the states change at once.
+   The flex basis is 0 on purpose: in Chrome a size container that a column grows from flex-basis auto reads
+   100cqh as 0, and the phone's sheet rides on 100cqh.
+   The views' surface is Layout/Panel's; the reference is the Builder's (core-panels-v1/integrada). */
+@property --x { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --s { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --k { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --sh { syntax: '<number>'; inherits: true; initial-value: 0; }
+.cross { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size;
+  --cross-ix: 1; --cross-gap: var(--panel-gap);
+  --cross-head-a: 52px; --cross-head-b: 93px; --cross-foot-a: 73px; --cross-foot-b: 65px;
+  --cross-row: 36px; --cross-row-kept: 60px; --cross-group: 24px;
+  --x: 0; --v: 0; --s: 0;
+  transition: --x var(--duration-panel) var(--easing-panel), --v var(--duration-panel) var(--easing-panel), --s var(--duration-menu) var(--easing-panel); }
+[dir="rtl"] .cross, .cross[dir="rtl"] { --cross-ix: -1; }
+.cross[data-x="1"] { --x: 1; }
+.cross[data-v="1"] { --v: 1; }
+.cross[data-sheet="1"] { --s: 1; }
+@media (pointer: coarse) { .cross { --cross-row: var(--touch-target-min); } }
+.cross-strip { position: absolute; inset: 0;
+  --cross-lw: max(calc((100cqw - var(--cross-gap)) / 3), 18rem);
+  --cross-vw: calc(100cqw - var(--cross-lw) - var(--cross-gap));
+  transform: translateX(calc(-1 * var(--cross-ix) * (var(--cross-vw) + var(--cross-gap)) * var(--x))); }
+.cross-view, .cross-panel { position: absolute; inset-block-start: 0; max-height: 100%; min-height: 0; display: flex; flex-direction: column;
+  background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); overflow: hidden; }
+.cross-first { inset-inline-start: 0; width: var(--cross-vw); }
+.cross-panel { inset-inline-start: calc(var(--cross-vw) + var(--cross-gap)); width: var(--cross-lw); }
+.cross-second { inset-inline-start: calc(var(--cross-vw) + var(--cross-lw) + 2 * var(--cross-gap)); width: var(--cross-vw); }
+.cross-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* What ends outside the stage is hidden once the push has finished, never before: no fade, no clip */
+.cross-first { transition: visibility 0s; }
+.cross[data-x="1"] .cross-first { visibility: hidden; transition: visibility 0s linear var(--duration-panel); }
+.cross-second { visibility: hidden; transition: visibility 0s linear var(--duration-panel); }
+.cross[data-x="1"] .cross-second { visibility: visible; transition: visibility 0s; }
+/* The panel's head and foot: two layers, a straight cross-fade (decision 20) */
+.cross-head, .cross-foot { flex: none; position: relative; overflow: hidden; }
+.cross-head { height: calc(var(--cross-head-a) + (var(--cross-head-b) - var(--cross-head-a)) * var(--x)); border-block-end: var(--border-width) solid var(--color-border); }
+.cross-foot { height: calc(var(--cross-foot-a) + (var(--cross-foot-b) - var(--cross-foot-a)) * var(--x)); border-block-start: var(--border-width) solid var(--color-border); }
+.cross-head > .cross-a, .cross-head > .cross-b, .cross-foot > .cross-a, .cross-foot > .cross-b { position: absolute; inset-inline: 0; inset-block-start: 0; }
+.cross-a { opacity: calc(1 - var(--x)); }
+.cross-b { opacity: var(--x); }
+/* The panel's rows. Before the cross, every row is a choice; after it, only the kept ones remain, taller.
+   --k on a row is 1 when it is kept and moves on --duration-fold, so a row kept or dropped after the cross
+   grows or shrinks instead of jumping. .cross-out fades out early in the cross, .cross-in late. */
+.cross-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.cross-group { flex: none; height: calc(var(--cross-group) * (1 - var(--x))); display: flex; align-items: flex-end; padding-inline: var(--space-4); overflow: hidden;
+  font-size: var(--text-xs); line-height: var(--text-xs-leading); font-weight: var(--font-bold); color: var(--color-text-secondary); opacity: clamp(0, calc(1 - var(--x) * 2.5), 1); }
+.cross-row { --k: 0; flex: none; position: relative; display: flex; align-items: stretch; overflow: hidden; transition: --k var(--duration-fold) var(--easing-panel);
+  height: calc((1 - var(--k)) * var(--cross-row) * (1 - var(--x)) + var(--k) * (var(--cross-row) + (var(--cross-row-kept) - var(--cross-row)) * var(--x)));
+  opacity: calc((1 - var(--k)) * clamp(0, calc(1 - var(--x) * 2.5), 1) + var(--k));
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 color-mix(in srgb, var(--color-border) calc(var(--x) * var(--k) * 100%), transparent); }
+.cross-row.is-kept { --k: 1; }
+.cross-row-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-4); text-align: start; outline-offset: -2px;
+  font-size: var(--text-sm); line-height: var(--text-sm-leading); }
+.cross-row:hover { background: var(--color-surface-sunken); }
+.cross-row[aria-current="true"], .cross-row[aria-current="true"]:hover { background: var(--color-primary-subtle); }
+.cross-out { opacity: clamp(0, calc(1 - var(--x) * 2.5), 1); }
+.cross-in { opacity: clamp(0, calc(var(--x) * 2.5 - 1.5), 1); }
+.cross-scrim { display: none; }
+@media (max-width: 767.98px) {
+  .cross-strip { --cross-lw: 100cqw; --cross-vw: 100cqw;
+    transform: translateX(calc(-1 * var(--cross-ix) * (100cqw + var(--cross-gap)) * (var(--x) + var(--v)))); }
+  .cross-first, .cross-second { height: 100%; }
+  .cross-first > .cross-scroll, .cross-second > .cross-scroll { flex: 1 1 auto; }
+  /* Before the cross the panel is a sheet over the first screen, risen from the stage's foot by --s */
+  .cross[data-mode="first"] .cross-panel { inset-block: auto 0; max-height: 86%; z-index: 2; box-shadow: var(--elevation-3);
+    transform: translateX(calc(-1 * var(--cross-ix) * (100cqw + var(--cross-gap)))) translateY(calc((1 - var(--s)) * (100% + var(--cross-gap) + 2px))); }
+  .cross[data-mode="first"]:not([data-sheet="1"]) .cross-panel { visibility: hidden; transition: visibility 0s linear var(--duration-menu); }
+  /* Crossing from the sheet: the panel stays put across while the first screen leaves, and rises from the
+     sheet's place to the stage's head, all on --x. At x = 0 it matches the open sheet; at x = 1, the panel. */
+  .cross[data-from="sheet"] .cross-panel { z-index: 2; max-height: calc(86% + 14% * var(--x));
+    transform: translateX(calc(-1 * var(--cross-ix) * (1 - var(--x)) * (100cqw + var(--cross-gap)))) translateY(calc((1 - var(--x)) * (100cqh - 100%))); }
+  .cross-scrim { display: block; position: absolute; inset-block: 0; inset-inline-start: 0; width: 100cqw; z-index: 1; border-radius: var(--radius-2xl);
+    background: var(--color-surface-overlay); opacity: var(--s); pointer-events: none; }
+  .cross[data-sheet="1"] .cross-scrim { pointer-events: auto; }
+}
+
+/* Overlay/PanelSheet: a sheet that rises from a loose panel's foot, inside the panel, over its rows (the
+   Builder's «Añadir piezas»; plan core-panels-v1, Components). The panel is the host: .panel-sheet-host
+   [data-panel-sheet="open"] holds the number, --sh, on --duration-menu and --easing-panel; the sheet
+   translates up from under the panel's foot and the panel's own edge is the only one that cuts it. A panel
+   stays as tall as its content, so a short one grows, continuously, to fit the sheet: the page measures the
+   sheet's height once into --panel-sheet-h. Without it, or in a host with no definite height above it, the
+   sheet stays inside the panel's height and scrolls. A scrim inside the panel covers what the sheet leaves. */
+.panel-sheet-host { position: relative; overflow: hidden; --sh: 0; transition: --sh var(--duration-menu) var(--easing-panel);
+  min-height: min(calc(var(--panel-sheet-h, 0px) * var(--sh)), 100%); }
+.cross-panel.panel-sheet-host { position: absolute; }
+.panel-sheet-host[data-panel-sheet="open"] { --sh: 1; }
+.panel-sheet-scrim { position: absolute; inset: 0; z-index: 3; background: var(--color-surface-overlay); opacity: calc(var(--sh) * .6); pointer-events: none; }
+.panel-sheet-host[data-panel-sheet="open"] .panel-sheet-scrim { pointer-events: auto; }
+.panel-sheet { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 4; max-height: calc(100% - var(--space-6)); display: flex; flex-direction: column;
+  background: var(--color-surface-raised); border-block-start: var(--border-width) solid var(--color-border);
+  border-start-start-radius: var(--radius-2xl); border-start-end-radius: var(--radius-2xl); box-shadow: var(--elevation-3);
+  transform: translateY(calc((1 - var(--sh)) * (100% + var(--space-4)))); visibility: hidden; transition: visibility 0s linear var(--duration-menu); }
+.panel-sheet-host[data-panel-sheet="open"] .panel-sheet { visibility: visible; transition: visibility 0s; }
+.panel-sheet-head { flex: none; display: flex; align-items: center; gap: var(--space-2); min-height: 52px; padding-inline: var(--space-4) var(--space-2); border-block-end: var(--border-width) solid var(--color-border); }
+.panel-sheet-head h3 { flex: 1; min-width: 0; font-size: var(--text-base); line-height: var(--text-base-leading); font-weight: var(--font-bold); }
+.panel-sheet-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.panel-sheet-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-block-start: var(--border-width) solid var(--color-border); }

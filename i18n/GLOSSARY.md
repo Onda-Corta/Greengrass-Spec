@@ -1548,3 +1548,21 @@ enmiendas que la revisión deja en los demás documentos.
 | push | **empujar** | Un panel que cruza a otro lo desplaza en vez de taparlo. |
 | crossing panel (Builder) | **panel del cruce** | La lista de piezas que pasa de un lado al otro del escenario del Builder. |
 | principals panel | **panel de titulares** | Entra desde el borde `inline-start` (la izquierda en LTR) y desplaza la barra lateral y el módulo. |
+
+# Términos añadidos para los paneles sueltos (el escenario del cruce y la hoja del panel)
+
+## Reglas resueltas
+
+- `crossing stage` es **el escenario del cruce** (`Layout/Cross`): la caja donde la primera vista, el panel suelto y la segunda vista se deslizan como una sola tira. *El cruce* es el movimiento de esa tira. No se confunde con *cruce* como traducción de `match` (cruzar registros de personas, más arriba): en el sistema de diseño *cruce* siempre lleva *escenario* o *panel* al lado, o va en una frase sobre movimiento.
+- `panel sheet` es **la hoja del panel** (`Overlay/PanelSheet`): sube desde el pie de un panel suelto, dentro del panel. Es distinta de la *hoja inferior* (`bottom sheet`), que sube desde el borde de la pantalla.
+- `cross-fade` es **fundido cruzado**: dos capas cuyas opacidades suman 1 en todo momento.
+- `scrim` sigue siendo **el fondo de la superposición**, como en `foundations.md`.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| crossing stage | **escenario del cruce** | `Layout/Cross`. Un solo número, `--x`, en el escenario. |
+| the cross | **el cruce** | El movimiento: un empuje, nunca un barrido. |
+| panel sheet | **hoja del panel** | `Overlay/PanelSheet`; «Añadir piezas» en el Builder. |
+| cross-fade | **fundido cruzado** | Decisión 20 del plan `core-panels-v1`: sin hueco en blanco. |
