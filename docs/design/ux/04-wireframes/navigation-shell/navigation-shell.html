@@ -250,13 +250,20 @@
 └────────┴────────────────────────────────────────────────────────────────────────┘
 </code></pre>
 <h3 id="collapseexpand-behavior" tabindex="-1"><a class="heading-anchor" href="#collapseexpand-behavior" aria-hidden="true">#</a> Collapse/Expand Behavior</h3>
+<p><strong>Decided</strong> (Pablo, 2026-12-21) for the design system: iteration 24 of the navigation's motion prototype. The decisions are in the platform's plan, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/core-panels-v1.md</code>; the tokens and the rules of motion are in <code>foundations.md</code> § Motion, and the loose panels in <code>foundations.md</code> § Loose Panels.</p>
 <ul>
-<li>Toggle: Click the collapse button at the top of the sidebar (hamburger icon or «/» chevrons)</li>
-<li>Preference persisted to local storage</li>
-<li>Collapsed sidebar shows: section dividers (thin lines), icon per item, tooltip on hover</li>
-<li>Active item: icon highlighted with primary color background circle</li>
-<li>Hovering a collapsed section shows a flyout with the full section items</li>
+<li><strong>One piece that narrows.</strong> The expanded sidebar and the rail are one loose panel at the two ends of one movement, from 272 to 64 px (<code>--sidebar-width</code>, <code>--sidebar-width-collapsed</code>). Every item's icon stays where it is and the labels fade. Nothing is swapped for something else.</li>
+<li><strong>The rail shows every item.</strong> One icon per item with section dividers: 15 module icons in Core's sidebar today. Each icon names itself in a tooltip on hover and on focus. On a short screen, such as the foldable at 543 px tall, the rail scrolls.</li>
+<li><strong>The brand strip</strong> is 71 px tall in both states. The organization's name and the round mark fade, and the logo slides to the centre of the rail.</li>
+<li><strong>Toggle:</strong> the collapse button sits in the sidebar's foot, beside the account button. The account's name is cut at about 18 characters to make room; the full name shows in the button's tooltip and as the first row when the account unfolds. On the rail the logo opens the principals panel.</li>
+<li><strong>Active item:</strong> icon highlighted with the primary colour's background.</li>
+<li><strong>Sections fold</strong> by each row rising to the first row's place and fading, while the section's box shortens.</li>
+<li><strong>The principals panel</strong> is a loose panel that enters from the inline-start edge of the screen and moves the sidebar and the module toward the inline end by its own width. With one principal the mark is drawn and is not a control.</li>
+<li><strong>The account</strong> has no panel. Its rows unfold out of the account button, inside the sidebar's foot, and the navigation above gives up that height.</li>
+<li><strong>From 768 to 1023 px</strong> the open sidebar goes over the module, with the scrim under it and <code>--elevation-3</code>.</li>
+<li><strong>The state persists</strong> per user: collapsed or expanded, and which sections are folded. Without JavaScript the collapse button and the section heads are forms, and the page comes back in the new state.</li>
 </ul>
+<p><em>Until 2026-12-21 the toggle sat at the top of the sidebar, the preference was kept in local storage, and hovering a collapsed section opened a flyout with its items.</em></p>
 <hr>
 <h2 id="desktop-shell-with-detail-panel" tabindex="-1"><a class="heading-anchor" href="#desktop-shell-with-detail-panel" aria-hidden="true">#</a> Desktop Shell — With Detail Panel</h2>
 <p>When viewing a record in split-view mode (e.g., clicking a contact in a list):</p>
@@ -583,31 +590,30 @@ Touch targets: 48px minimum height. Tab bar height: 56px + safe area inset botto
 </tbody>
 </table>
 <h3 id="mobile-more-menu" tabindex="-1"><a class="heading-anchor" href="#mobile-more-menu" aria-hidden="true">#</a> Mobile &quot;More&quot; Menu</h3>
-<p>Tapping &quot;More&quot; opens a bottom sheet with all remaining nav items:</p>
-<pre><code>                              ┌──────────────────────────────┐
-                              │  ─── (drag handle)           │
-                              │                              │
-                              │  FIELD                       │
-                              │  ◦ Canvassing                │
-                              │  ◦ Phone Banking             │
-                              │  ◦ Voter Registration        │
-                              │  ◦ Turfs                     │
-                              │                              │
-                              │  COMMUNICATIONS              │
-                              │  ◦ Email                     │
-                              │  ◦ SMS/WhatsApp              │
-                              │  ◦ Social Media              │
-                              │                              │
-                              │  EVENTS                      │
-                              │  ◦ Events                    │
-                              │  ◦ Check-in                  │
-                              │                              │
-                              │  ───────────────             │
-                              │  ⚙ Settings                  │
-                              │  ? Help                      │
-                              │  🌐 Language                  │
-                              └──────────────────────────────┘
+<p><strong>Decided</strong> (Pablo, 2026-12-21), with the desktop's collapse (§ Collapse/Expand Behavior). On a phone the module and the tab bar are loose panels on the ground, 8 px (<code>--panel-gap</code>) from the screen's edges. Tapping &quot;More&quot; («Más») brings the navigation in from the inline-start edge as a loose panel, on <code>--duration-menu</code>, and moves the module toward the inline end, leaving a strip of it in view. The tab bar stays where it is, with &quot;More&quot; marked as open. The navigation is the desktop's sidebar: the brand strip, the sections, and the account in the foot. The principals panel and the account's rows behave as on desktop. Tapping &quot;More&quot; again, the strip of the module or Escape puts the navigation away.</p>
+<pre><code>┌──────────────────────────────┐
+│ ┌──────────────────────┐ ┌───│
+│ │ ▓▓ Brand strip ▓▓▓▓▓ │ │ Mo│
+│ │                      │ │ du│
+│ │ FIELD              ▾ │ │ le│
+│ │ ◦ Canvassing         │ │   │
+│ │ ◦ Phone Banking      │ │   │
+│ │ ◦ Voter Registration │ │   │
+│ │                      │ │   │
+│ │ COMMUNICATIONS     ▾ │ │   │
+│ │ ◦ Email              │ │   │
+│ │ ◦ SMS/WhatsApp       │ │   │
+│ │                      │ │   │
+│ │ ──────────────────── │ │   │
+│ │ [PD] Account         │ │   │
+│ └──────────────────────┘ └───│
+│ ┌──────────────────────────┐ │
+│ │  ⌂    👥    💬    ⋯ More │ │
+│ └──────────────────────────┘ │
+└──────────────────────────────┘
 </code></pre>
+<p>Without JavaScript, &quot;More&quot; and the account are links to their own pages, which list the same items; the pages stay as that route.</p>
+<p><em>Until 2026-12-21 &quot;More&quot; opened a bottom sheet with the remaining items.</em></p>
 <h3 id="mobile-hamburger-menu" tabindex="-1"><a class="heading-anchor" href="#mobile-hamburger-menu" aria-hidden="true">#</a> Mobile Hamburger Menu</h3>
 <p>Tapping ≡ at root level. Full-screen overlay with the same section structure as the desktop sidebar:</p>
 <pre><code>┌──────────────────────────────┐
@@ -1009,10 +1015,14 @@ Screen 2: Debrief (after sync)
 <h2 id="interaction-specifications" tabindex="-1"><a class="heading-anchor" href="#interaction-specifications" aria-hidden="true">#</a> Interaction Specifications</h2>
 <h3 id="sidebar-collapse-animation" tabindex="-1"><a class="heading-anchor" href="#sidebar-collapse-animation" aria-hidden="true">#</a> Sidebar Collapse Animation</h3>
 <ul>
-<li>Duration: 200ms</li>
-<li>Easing: ease-out</li>
-<li>Items fade out, then sidebar width animates</li>
-<li>Reduced motion: instant, no animation</li>
+<li><strong>Decided</strong> (Pablo, 2026-12-21); see § Collapse/Expand Behavior</li>
+<li>Duration: <code>--duration-panel</code> (600ms)</li>
+<li>Easing: <code>--easing-panel</code></li>
+<li>One movement: the sidebar's width, each row's width, the heads' heights and the foot follow one number from expanded to collapsed, so the panel's height follows by itself. The labels and the strip's name fade as the width narrows, and the logo translates. Nothing is clipped.</li>
+<li>The module's panel widens in the same movement. Its content takes its end width at once and slides by a transform, so its far edge is cut by its own panel for the length of the movement (accepted on 2026-12-21 as the cheaper frame).</li>
+<li>Sections fold on <code>--duration-fold</code>; the principals panel, the account's rows and the phone's navigation move on <code>--duration-menu</code></li>
+<li>Reduced motion: instant, no animation. Field mode: <code>--duration-fast</code>. Where the browser can't animate registered custom properties (<code>@property</code>: Safari before 16.4, Firefox before 128) the states change at once</li>
+<li><em>Was 200ms ease-out until 2026-12-21, the items fading out before the width animated</em></li>
 </ul>
 <h3 id="detail-panel-slide" tabindex="-1"><a class="heading-anchor" href="#detail-panel-slide" aria-hidden="true">#</a> Detail Panel Slide</h3>
 <ul>
