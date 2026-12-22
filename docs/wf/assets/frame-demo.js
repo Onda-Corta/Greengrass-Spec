@@ -37,7 +37,7 @@
     }).join('');
     return '<aside class="sidebar loose-panel" id="sidebar"><div class="sidebar-top">' +
       '<div class="sidebar-part"><div class="sidebar-part-in sidebar-strip"><div class="brand-strip">' + mark +
-      '<a class="brand-link" href="#"' + (o.uno ? '' : ' data-rail-menu="principal"') + ' aria-label="Panel: Demo"><span class="brand-org-logo" aria-hidden="true">D</span><span class="brand-org-name">Demo</span></a></div></div></div>' +
+      '<a class="brand-link" href="#"' + (o.uno ? '' : ' data-rail-menu="principal"') + ' aria-label="Panel: Demo"><span class="brand-org-logo is-mark" aria-hidden="true"></span><span class="brand-org-name">Demo</span></a></div></div></div>' +
       '<nav class="sidebar-part sidebar-nav" aria-label="Navegación principal"><div class="sidebar-nav-in">' + nav + '</div></nav></div>' +
       '<footer class="sidebar-part"><div class="sidebar-part-in sidebar-foot"><div class="sidebar-account-rows" id="account-rows" role="group" aria-label="Menú de la cuenta">' + acct + '</div>' +
       '<button class="sidebar-account" type="button" data-menu-btn="account" aria-expanded="false" aria-controls="account-rows" aria-label="Menú de la cuenta: ' + esc(o.user) + '" data-tip="' + esc(o.user) + ' · Administración" data-tip-always><span class="avatar">' + ic('user', 'sm') + '</span><span class="sidebar-account-text"><span class="semibold t-sm">' + esc(o.user) + '</span><span class="t-xs">Administración</span></span>' + ic('chevron-up', 'sm') + '</button>' +

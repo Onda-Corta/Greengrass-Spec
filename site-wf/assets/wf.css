@@ -243,8 +243,9 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
    one line; the strip grows to the header, never the other way round (the frame puts both in one row of its layout).
    With no header beside it (a phone) it is --header-height tall. It holds the Onda Corta round mark (drawn at 14 px;
    the button that switches pack within the client), the organization's logo in a 36 px box, and its name in two
-   lines. Without a logo, the initial in neutral ink on a white tile, never in the strip's colour (lime on white is
-   1.5:1). Reads three tokens: --brand-field, --brand-on-field, --brand-mark.
+   lines. Without a logo of its own, Core's: the Onda Corta mark in the name's colour (--brand-logo's default,
+   2026-12-22). A full-colour logo, or an initial, goes in neutral ink on a white tile, never in the strip's colour
+   (lime on white is 1.5:1). Reads four tokens: --brand-field, --brand-on-field, --brand-mark, --brand-logo.
    The strip with its collapse button is superseded by the strip of Navigation/Sidebar, .sidebar-strip below, which
    has none (2026-12-21); kept until consumers switch. */
 .brand-strip { min-height: var(--header-height); flex: none; display: flex; align-items: center;
@@ -260,7 +261,8 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 /* The logo as a one-colour mark: an SVG the pack publishes (the skin's `logo`), painted as a mask in the name's
    colour, straight on the strip, with no tile. Only its shape counts: its own fills never show, and it changes
    ink with the colour mode. The box stays 36 px, so the name doesn't move; the drawing takes up to 32 px.
-   The shell sets --brand-logo to the file's address. Without one, the tile above. */
+   The shell sets --brand-logo to the file's address. Without one, the token's default draws Core's own mark
+   (tokens.css, brand/onda-corta.svg). */
 .brand-org-logo.is-mark { background: none; border-radius: 0; color: inherit; }
 .brand-org-logo.is-mark::before { content: ""; width: var(--space-8); height: var(--space-8); background: currentColor;
   -webkit-mask: var(--brand-logo) center / contain no-repeat; mask: var(--brand-logo) center / contain no-repeat; }
