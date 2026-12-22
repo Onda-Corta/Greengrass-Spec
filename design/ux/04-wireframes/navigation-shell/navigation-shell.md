@@ -469,7 +469,7 @@ Touch targets: 48px minimum height. Tab bar height: 56px + safe area inset botto
 
 ### Mobile "More" Menu
 
-**Decided** (Pablo, 2026-12-21), with the desktop's collapse (§ Collapse/Expand Behavior). On a phone the module and the tab bar are loose panels on the ground, 8 px (`--panel-gap`) from the screen's edges. Tapping "More" («Más») brings the navigation in from the inline-start edge as a loose panel, on `--duration-menu`, and moves the module toward the inline end, leaving a strip of it in view. The tab bar stays where it is, with "More" marked as open. The navigation is the desktop's sidebar: the brand strip, the sections, and the account in the foot. The principals panel and the account's rows behave as on desktop. Tapping "More" again, the strip of the module or Escape puts the navigation away.
+**Decided** (Pablo, 2026-12-21), with the desktop's collapse (§ Collapse/Expand Behavior). On a phone the tab bar is a loose panel on the ground and the module stands on the ground with no panel of its own (2026-12-22; `foundations.md` § Loose Panels), both 8 px (`--panel-gap`) from the screen's edges. Tapping "More" («Más») brings the navigation in from the inline-start edge as a loose panel, on `--duration-menu`, and moves the module toward the inline end, leaving a strip of it in view. The tab bar stays where it is, with "More" marked as open. The navigation is the desktop's sidebar: the brand strip, the sections, and the account in the foot. The principals panel and the account's rows behave as on desktop. Tapping "More" again, the strip of the module or Escape puts the navigation away.
 
 ```
 ┌──────────────────────────────┐
@@ -946,7 +946,7 @@ Minimal navigation. Tenant-branded. Public-facing.
 - Duration: `--duration-panel` (600ms)
 - Easing: `--easing-panel`
 - One movement: the sidebar's width, each row's width, the heads' heights and the foot follow one number from expanded to collapsed, so the panel's height follows by itself. The labels and the strip's name fade as the width narrows, and the logo translates. Nothing is clipped.
-- The module's panel widens in the same movement. Its content takes its end width at once and slides by a transform, so its far edge is cut by its own panel for the length of the movement (accepted on 2026-12-21 as the cheaper frame).
+- The module's content takes its end width at once and slides by a transform, so its far edge is cut for the length of the movement (accepted on 2026-12-21 as the cheaper frame). Since 2026-12-22 the module has no panel, so the edge that cuts it is the window's.
 - Sections fold on `--duration-fold`; the principals panel, the account's rows and the phone's navigation move on `--duration-menu`
 - Reduced motion: instant, no animation. Field mode: `--duration-fast`. Where the browser can't animate registered custom properties (`@property`: Safari before 16.4, Firefox before 128) the states change at once
 - *Was 200ms ease-out until 2026-12-21, the items fading out before the width animated*

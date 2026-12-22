@@ -107,8 +107,9 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .radio.on { border-color: var(--color-primary); }
 .radio.on::after { content: ""; width: var(--space-2); height: var(--space-2); border-radius: var(--radius-full); background: var(--color-primary); }
 
-/* Layout/Card, Dashboard/Widget */
-.card { background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--elevation-1); }
+/* Layout/Card, Dashboard/Widget. A card is a panel on the ground, so it takes the loose panel's corners,
+   --radius-2xl (Pablo, 2026-12-22: every panel takes 16 px). */
+.card { background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); box-shadow: var(--elevation-1); }
 a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-decoration: none; }
 .widget { display: flex; flex-direction: column; padding: var(--space-6); gap: var(--space-4); min-width: 0; }
 .widget-head { display: flex; align-items: center; gap: var(--space-2); }
@@ -187,7 +188,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .timeline li.live::before { background: var(--color-success); }
 
 /* Feedback/Alert (banner) */
-.banner { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-sm); line-height: var(--text-sm-leading); border: var(--border-width) solid transparent; }
+.banner { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-2xl); font-size: var(--text-sm); line-height: var(--text-sm-leading); border: var(--border-width) solid transparent; }
 .banner-warning { background: var(--color-warning-subtle); border-color: var(--color-warning); }
 .banner-warning > .icon { color: var(--color-warning); }
 .banner-info { background: var(--color-info-subtle); }
@@ -317,7 +318,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
      --account-nav      the same, for the navigation      on .sidebar-nav (not inherited)
      --principals-open  the principals panel              on .frame-side, .frame-module, .principals (not inherited)
      --nav-open         the phone's navigation («Más»)    on .frame-side, .frame-module (not inherited)
-     --module-fold      the module's side of the fold     on .frame-module-ground, .frame-module-in (not inherited)
+     --module-fold      the module's side of the fold     on .frame-module-in (not inherited)
    Things translate, rotate, fade or change size continuously; nothing is clipped to reveal it. Horizontal moves are
    signed by --fr-ix (-1 under dir="rtl"). The durations are 0 under reduced motion, and without @property each state
    changes at once. The shell sets the state as attributes on .frame: data-sidebar (expanded | collapsed),
@@ -337,8 +338,8 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .loose-panel { background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); }
 .loose-panel.is-over { box-shadow: var(--elevation-3); }
 
-/* The frame's measures, static (nothing here changes per frame). The strip is as tall as the module header with its
-   description line, 71 px, so the two bottom edges meet. Under a coarse pointer and on a phone the controls take
+/* The frame's measures, static (nothing here changes per frame). The strip is 71 px tall; the module's header,
+   on the ground beside it, is three lines of text and no longer tied to it. Under a coarse pointer and on a phone the controls take
    44 px, the phone target in foundations.md. */
 :where(.frame, .sidebar, .principals) {
   --fr-ix: 1; --fr-gap: var(--panel-gap);
@@ -450,34 +451,38 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
    frame starts on the rail in that range. */
 .scrim.frame-scrim { z-index: 2; display: none; opacity: 0; pointer-events: none; transition: opacity var(--duration-panel) var(--easing-panel); }
 
-/* The module: a loose panel whose box sits at the rail's edge. On the fold its ground (.frame-module-ground, an
-   empty box) changes width continuously and its content (.frame-module-in), laid out once at the width it ends at,
-   moves only by a transform, so its far edge is cut by the panel for a moment (decision 21). */
-.frame-module { position: absolute; z-index: 1; inset-block-start: var(--fr-gap); inset-inline: calc(2 * var(--fr-gap) + var(--fr-r)) var(--fr-gap);
-  max-height: calc(100cqh - 2 * var(--fr-gap) - var(--fr-tabs)); display: flex; flex-direction: column; border-radius: var(--radius-2xl); overflow: clip;
+/* The module: no panel (Pablo, 2026-12-22). Its header (Layout/ModuleHeader) and its content stand on the ground,
+   the content as panels and controls --panel-gap apart, in line with the header's text. The module is one scrolling
+   piece, header and footer included, from the window's top edge to its bottom edge (on a phone, to the tab bar), so
+   nothing cuts it but the window. On the fold its content (.frame-module-in), laid out once at the width it ends at,
+   moves only by a transform (decision 21). */
+.frame-module { position: absolute; z-index: 1; inset-block: 0 var(--fr-tabs); inset-inline: calc(2 * var(--fr-gap) + var(--fr-r)) 0;
+  display: flex; flex-direction: column; overflow: clip;
   --principals-open: 0; --nav-open: 0;
   transform: translateX(calc(var(--fr-ix) * (var(--principals-open) * (var(--fr-pw) + var(--fr-gap)) + var(--fr-phone) * var(--nav-open) * (var(--fr-w) + var(--fr-gap)))));
   transition: --principals-open var(--duration-menu) var(--easing-panel), --nav-open var(--duration-menu) var(--easing-panel); }
-.frame-module-ground, .frame-module-in { --module-fold: 0; --fr-travel: 0px; transition: --module-fold var(--duration-panel) var(--easing-panel); }
-.frame[data-sidebar="collapsed"] :is(.frame-module-ground, .frame-module-in) { --module-fold: 1; }
-.frame-module-ground { position: absolute; inset-block: 0; inset-inline-end: 0; inset-inline-start: calc(var(--fr-travel) * (1 - var(--module-fold))); }
-.frame-module-ground::after { content: ""; position: absolute; inset: calc(-1 * var(--border-width)); z-index: 2; border: inherit; border-radius: inherit; pointer-events: none; }
-.frame-module-in { position: relative; z-index: 1; flex: 0 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column;
-  border: var(--border-width) solid transparent; border-radius: var(--radius-2xl); overflow: clip;
+.frame-module-in { --module-fold: 0; --fr-travel: 0px; transition: --module-fold var(--duration-panel) var(--easing-panel);
+  position: relative; flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column;
   transform: translateX(calc(var(--fr-ix) * var(--fr-travel) * (1 - var(--module-fold)))); }
-.frame-module-in > .module-head { flex: none; }
-.frame-module-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.frame[data-sidebar="collapsed"] .frame-module-in { --module-fold: 1; }
+.frame-module-body { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column;
+  padding-block-start: var(--fr-gap); padding-inline-end: var(--fr-gap); }
+.frame-module-body > * { flex: none; }
 .module-head-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40rem; font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); }
-/* A module that fills the height (the Monitor's day grid, the Builder's stage): its panel takes the available
-   height and the tool scrolls inside it (decision 2). */
-.frame-module.is-fill { height: calc(100cqh - 2 * var(--fr-gap) - var(--fr-tabs)); }
-.frame-module.is-fill > .frame-module-in, .frame-module.is-fill .frame-module-body, .frame-module.is-fill .frame-module-panels { flex: 1 1 auto; }
-/* A tool made of panels (decision 12): no ground; the module's header is its own panel (.frame-module-head) and the
-   tool's panels sit on the ground under it, each as tall as its content unless it fills (.is-fill). */
-.frame-module.is-panels > .frame-module-ground { display: none; }
-.frame-module.is-panels > .frame-module-in { gap: var(--fr-gap); border: 0; border-radius: 0; }
-.frame-module-head { flex: none; overflow: hidden; }
-.frame-module-head > .module-head { border-block-end: 0; background: none; }
+/* On the ground the page has no padding of its own, starts in line with the header's text, and sets its blocks
+   --panel-gap apart, the toolbar's row included; the toolbar and the footer lose the surface they had inside the
+   panel, and the footer its rule. */
+.frame .page { margin-inline: 0; padding: 0; gap: var(--fr-gap); }
+.frame .module-toolbar { padding-inline: 0; background: none; margin-block-end: var(--fr-gap); }
+.frame .module-foot { padding-inline: 0; border-block-start: 0; }
+/* A tool that lays itself out to the height (the Monitor's day grid): its page takes what the window leaves, and
+   never less than its content's own minimum (the flex item's automatic minimum). The tool sets that minimum and
+   scrolls inside; when the window is too short for it, the module scrolls (decision 2). */
+.frame-module.is-fill .page { flex: 1 1 0; }
+/* A tool made of panels (decision 12): the header (.frame-module-head) on the ground, as everywhere, and the tool's
+   panels under it, each as tall as its content unless it fills (.is-fill). The tool's panels scroll, not the module. */
+.frame-module.is-panels > .frame-module-in { gap: var(--fr-gap); padding: var(--fr-gap) var(--fr-gap) var(--fr-gap) 0; }
+.frame-module-head { flex: none; }
 .frame-module-panels { flex: 0 1 auto; min-height: 0; display: flex; gap: var(--fr-gap); align-items: flex-start; }
 .frame-module-panels > .loose-panel { min-width: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .frame-module-panels > .loose-panel.is-fill { align-self: stretch; }
@@ -520,17 +525,17 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 /* The rail's tooltip (Primitives/Tooltip, .tooltip), placed by the shell beside the sidebar's inline-end edge. */
 .tooltip.frame-tip { position: absolute; inset: auto; z-index: 30; pointer-events: none; max-width: 22rem; white-space: normal; }
 
-@media (min-width: 768px) { .frame .module-head { min-height: var(--fr-strip); } }
+@media (min-width: 768px) { .frame .module-head { min-height: calc(2 * var(--space-2) + 2 * var(--text-xs-leading) + var(--text-base-leading)); } }
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .scrim.frame-scrim { display: block; }
   .frame:not([data-sidebar="collapsed"]) .frame-scrim { opacity: 1; pointer-events: auto; }
   .frame:not([data-sidebar="collapsed"]) .sidebar { box-shadow: var(--elevation-3); }
 }
 @media (min-width: 1024px) {
-  .frame-module-ground, .frame-module-in { --fr-travel: var(--fr-d); }
+  .frame-module-in { --fr-travel: var(--fr-d); }
   .frame:not([data-sidebar="collapsed"]) .frame-module-in { width: calc(100% - var(--fr-d)); }
 }
-/* On a phone the module and the tab bar are loose panels 8 px from the edges; the navigation waits off the
+/* On a phone the module stands on the ground and the tab bar is a loose panel, both 8 px from the edges; the navigation waits off the
    inline-start edge and «Más» (data-nav="open") brings it in, moving the module and leaving a strip of it. */
 @media (max-width: 767.98px) {
   :where(.frame, .sidebar, .principals) { --fr-tg: calc(var(--space-10) + var(--space-1)); --fr-mark: var(--touch-target-min); --fr-row: calc(var(--space-10) + var(--space-1));
@@ -539,8 +544,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
   .frame[data-sidebar] .sidebar { --sidebar-fold: 0; }
   .frame-module { inset-inline-start: var(--fr-gap); }
   .frame .module-head-desc, .frame .sidebar-toggle { display: none; }
-  .frame .module-head { min-height: var(--tab-bar-height); padding-inline: var(--space-4); }
-  .frame .page { padding: var(--space-4); }
+  .frame .module-head { min-height: var(--touch-target-min); }
   .frame .sidebar-account { width: 100%; }
   .frame .principal-row { min-height: var(--fr-row); }
   .frame > .tabbar-panel { display: block; position: absolute; z-index: 5; inset-inline: var(--fr-gap); inset-block-end: var(--fr-gap); }
@@ -562,21 +566,27 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .crumbs .icon { width: var(--icon-xs); height: var(--icon-xs); }
 .crumbs [aria-current] { color: var(--color-text); font-weight: var(--font-medium); }
 
-/* Layout/ModuleHeader: the header over a module of the app frame. The frame draws it above the tool it frames: the
-   module's name and its badges, the tool's address and the frame's actions. A module at its own address draws it too,
-   with no address or actions. The page under it draws no title of its own. */
-.module-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-6); background: var(--color-surface-raised); border-block-end: var(--border-width) solid var(--color-border); }
-.module-head-id { display: flex; flex-direction: column; gap: var(--space-0\.5); min-width: 0; }
+/* Layout/ModuleHeader: the header of a module of the app frame, a small title on the ground with no surface and no
+   rule under it (Pablo, 2026-12-22). Three lines at most: the module's section and a chevron (.module-head-crumb),
+   the module's name with its badges, and its one-sentence description. Its lines start at the top, --space-2 in,
+   and from 768 px it keeps the height of the three even when a module has no description, so the name and the
+   content start at the same height in every module. A module at its own address draws it too. The page under it
+   draws no title and no breadcrumb of its own. */
+.module-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); }
+.module-head-crumb { display: flex; align-items: center; gap: var(--space-2); min-width: 0; font-size: var(--text-xs); line-height: var(--text-xs-leading); font-weight: var(--font-medium); color: var(--color-text-secondary); }
+.module-head-crumb .icon { flex: none; width: var(--icon-xs); height: var(--icon-xs); }
+.module-head-id { display: flex; flex-direction: column; min-width: 0; }
 .module-head-title { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
-.module-head-title h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-lg); line-height: var(--text-lg-leading); font-weight: var(--font-semibold); }
+.module-head-title h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-lg); line-height: var(--text-base-leading); font-weight: var(--font-semibold); }
 .module-head-title .badge { flex: none; }
 .module-head-title a.badge { color: var(--color-text); text-decoration: none; transition: border-color var(--duration-fast) var(--easing-fast), background-color var(--duration-fast) var(--easing-fast); }
 .module-head-title a.badge:hover { border-color: var(--color-border-strong); background: var(--color-surface-raised); text-decoration: none; }
 .module-head-addr { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40rem; font-family: var(--font-mono); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); }
 .module-head-actions { flex: none; flex-wrap: nowrap; }
 /* Layout/ModuleToolbar: a module's own controls, in one row right under its header: the module's tabs at the start,
-   its tools at the end. It shares the header's surface and inline padding, so the tabs line up under the module's
-   name. A module with no controls of its own draws no row. */
+   its tools at the end. In the frame it stands on the ground like the header, with no surface and no inline padding,
+   so the tabs line up under the module's name; the hairline under the tabs stays. A module with no controls of its
+   own draws no row. */
 .module-toolbar { flex: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 var(--space-4); min-height: var(--space-12); padding-inline: var(--space-6); background: var(--color-surface-raised); border-block-end: var(--border-width) solid var(--color-border); }
 .module-toolbar > .tabs { border-block-end: 0; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .module-toolbar > .tabs::-webkit-scrollbar { display: none; }
@@ -585,13 +595,13 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 /* Layout/ModuleFooter: the signature at the foot of every page of the app frame, after the module's content, as
    common to every module as its header. One line, verbatim and untranslated in every language:
    «Hecho en el archipiélago de Puerto Rico 🇵🇷». It scrolls with the page (never fixed), and a module draws
-   nothing below it. A module framed inside another page draws none: the page that frames it already has one. */
+   nothing below it. In the frame it stands on the ground with no rule above it. A module framed inside another page draws none: the page that frames it already has one. */
 .module-foot { flex: none; margin-block-start: auto; padding: var(--space-4) var(--space-6) var(--space-6); border-block-start: var(--border-width) solid var(--color-border); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); text-align: center; }
 .module-foot p { margin: 0; }
 /* On a phone the header is where the module's name shows: the name and badges stay (cut with an ellipsis), the
    address goes, and the actions become icon-only touch targets. The toolbar's tabs take their own line. */
 @media (max-width: 767.98px) {
-  .module-head { padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); gap: var(--space-2); }
+  .module-head { gap: var(--space-2); }
   .module-head-addr { display: none; }
   .module-head-actions { gap: 0; }
   .module-head-actions .btn { width: var(--touch-target-min); min-height: var(--touch-target-min); padding: 0; background: none; border-color: transparent; color: var(--color-text-secondary); }
@@ -609,7 +619,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
    can sit under folding group headers (.split-group, aria-expanded). The detail opens with its head: the part's
    title, then its actions. A row is always chosen on a wide screen. REVISIT: the inventory and
    responsive-strategy.md describe a resizable split view on desktop; this one has a fixed split. */
-.split-view { --split-view-inset: var(--space-12); display: grid; grid-template-columns: minmax(15rem, 4fr) minmax(0, 8fr); height: calc(100dvh - var(--split-view-inset)); min-height: 24rem; background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.split-view { --split-view-inset: var(--space-12); display: grid; grid-template-columns: minmax(15rem, 4fr) minmax(0, 8fr); height: calc(100dvh - var(--split-view-inset)); min-height: 24rem; background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl); overflow: hidden; }
 .split-list, .split-detail { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
 .split-list { border-inline-end: var(--border-width) solid var(--color-border); }
 .split-list ul { list-style: none; margin: 0; padding: 0; }

@@ -295,13 +295,20 @@ A modular scale based on a 1.25 ratio (major third), anchored at 16px body text.
 
 ### Loose Panels
 
-Core's sidebar and module are *loose panels*: each is a raised surface with a hairline edge and `--radius-2xl` corners, standing on the sunken surface, which is called the *ground*. The ground shows for `--panel-gap` between a panel and the window's edge, between two panels, and under the last one. On a phone the module and the tab bar are loose panels too. **Decided** (Pablo, 2026-12-21) for the design system; the decisions are in the platform's plan, `Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`. The panel component itself comes after these tokens.
+Core's sidebar is a *loose panel*: a raised surface with a hairline edge and `--radius-2xl` corners, standing on the sunken surface, which is called the *ground*. The ground shows for `--panel-gap` between a panel and the window's edge, between two panels, and under the last one. On a phone the tab bar is a loose panel too. **Decided** (Pablo, 2026-12-21) for the design system; the decisions are in the platform's plan, `Onda-Corta/Greengrass` → `docs/plans/core-panels-v1.md`.
+
+**The module has no panel. Decided** (Pablo, 2026-12-22), in two rules:
+
+1. **The module's header is a small title on the ground**, with no surface and no rule under it: the module's section and a chevron, the module's name with its badges, and its description (`Layout/ModuleHeader`). The page under it draws no title and no breadcrumb of its own.
+2. **The module's content stands on the ground**, in line with the header's text and `--panel-gap` apart. Every panel in it takes the loose panel's corners, `--radius-2xl`: cards, the split view, banners, a tool's own bordered boxes.
+
+The module scrolls as one piece, header and footer included, from the window's top edge to its bottom edge (on a phone, to the tab bar), so nothing cuts its content but the window. *Kept so the reversal is visible:* from 2026-12-21 to 2026-12-22 the module was itself a loose panel, with its header and its content inside (the platform plan's decision 1), and cards took `--radius-lg`.
 
 | Token | Value | Use |
 |-------|-------|-----|
 | `--panel-gap` | 16px; 8px under 768px | The ground around a loose panel |
 
-- **A panel is as tall as its content.** It ends after its last row and its foot, and the ground shows under it. A module whose own scroll is its content (the Monitor's day grid, the Builder's stage) takes the available height instead.
+- **A panel is as tall as its content.** It ends after its last row and its foot, and the ground shows under it. A tool that lays itself out to the height (the Monitor's day grid) takes what the window leaves instead, down to its own minimum; under that, the module scrolls.
 - **Flat beside another panel.** A loose panel next to another is edged by `--color-border` and has no shadow. One that sits over another, as the open sidebar does over the module from 768 to 1023 px with the scrim under it, takes `--elevation-3`.
 
 ---
@@ -335,17 +342,17 @@ Elevation (shadow depth) communicates layering — what's on top of what.
 |-------|-------|-----|
 | `--radius-none` | 0px | No rounding (table cells, some inputs) |
 | `--radius-sm` | 2px | Badges, tags, small elements (4px until 2026-12-20) |
-| `--radius-md` | 4px | Buttons, inputs, cards (6px until 2026-12-20) |
-| `--radius-lg` | 6px | Large cards, modals, drawers (8px until 2026-12-20) |
+| `--radius-md` | 4px | Buttons, inputs (6px until 2026-12-20) |
+| `--radius-lg` | 6px | Modals, drawers (8px until 2026-12-20; cards too until 2026-12-22) |
 | `--radius-xl` | 8px | Dialog boxes, floating panels (12px until 2026-12-20) |
-| `--radius-2xl` | 16px | A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24). Since 2026-12-21, every loose panel (Grid § Loose Panels) |
+| `--radius-2xl` | 16px | A panel that stands free of its container, with the module's ground around it; first use, the Builder flow's sliding panel (new; Pablo, 2026-12-19: 16, not 24). Since 2026-12-21, every loose panel (Grid § Loose Panels). Since 2026-12-22, every panel on the ground: cards, the split view, banners |
 | `--radius-full` | 9999px | Avatars, pill badges, circular buttons |
 
 ### Rules
 
 - **Buttons:** `--radius-md`
 - **Input fields:** `--radius-md`
-- **Cards:** `--radius-lg`
+- **Cards and every other panel on the ground:** `--radius-2xl` (Pablo, 2026-12-22; `--radius-lg` until then)
 - **Modals:** `--radius-xl` (top corners only on mobile bottom sheets)
 - **Loose panels:** `--radius-2xl`
 - **Avatars:** `--radius-full`
