@@ -110,6 +110,8 @@
       document.querySelectorAll('[data-menu-btn]').forEach(function (b) { b.setAttribute('aria-expanded', String(b.dataset.menuBtn === open)); });
       $('tabs').querySelector('[data-act="nav"]').setAttribute('aria-expanded', String(navOpen));
     }
+    /* The navigation scrolls on its block axis only: a focused control wider than the rail must not scroll it sideways. */
+    sb.querySelector('.sidebar-nav').addEventListener('scroll', function () { if (this.scrollLeft) this.scrollLeft = 0; });
     /* The one measured height: the navigation's natural height with the rows closed, and the first row's. */
     function measure() {
       var nv = sb.querySelector('.sidebar-nav'), ft = sb.querySelector('.sidebar-foot');
