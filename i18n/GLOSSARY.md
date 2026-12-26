@@ -1588,9 +1588,9 @@ enmiendas que la revisión deja en los demás documentos.
 
 | Inglés | Español | Nota |
 |---|---|---|
-| step track | **recorrido de pasos** | `Nav/StepTrack`. Un círculo por paso, agrupados en capítulos. |
+| step track | **recorrido de pasos** | `Nav/StepTrack`. Una barra por capítulo y un círculo por cada paso del capítulo actual. |
 | chapter | **capítulo** | Un grupo de pasos con su nombre y cuántos están hechos. |
-| chapter bar | **barra de capítulo** | La forma estrecha: el largo dice cuántos pasos tiene; lo lleno, los hechos. |
+| chapter bar | **barra de capítulo** | El largo dice cuántos pasos tiene; lo lleno, los hechos. |
 | ring (mark) | **aro** | El círculo sin rellenar; con un punto, por confirmar; con una raya, para después. |
 | to confirm | **por confirmar** | |
 | left for later | **para después** | |

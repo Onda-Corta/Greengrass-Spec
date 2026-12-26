@@ -785,9 +785,9 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .stepper li.active { font-weight: var(--font-semibold); }
 .wz-main { flex: 1; width: 100%; max-width: 48rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
 .wz-foot { display: flex; justify-content: space-between; padding: var(--space-4) var(--space-8); background: var(--color-surface-raised); border-block-start: var(--border-width) solid var(--color-border); }
-/* Nav/StepTrack: where a person is in a long guided flow (up to 75 steps), what is done and how to leave. One circle
-   per step, grouped in chapters. It isn't Nav/StepIndicator (.stepper above): that one's 32 px dots carry a label each
-   and hold a handful of steps. Drawn by the module, under its header, on every step of the flow.
+/* Nav/StepTrack: where a person is in a long guided flow (up to 75 steps), what is done and how to leave. A bar per
+   chapter, and one circle per step for the chapter the person is in. It isn't Nav/StepIndicator (.stepper above):
+   that one's 32 px dots carry a label each and hold a handful of steps. Drawn by the module, under its header, on every step of the flow.
    Two parts: the top row (.step-top: the step and the place in its chapter, the four counts, the button that
    leaves), and the map (.step-map: the chapters, and .step-now, the chapter the person is in). The button is always
    labelled and always at the top row's end.
@@ -796,11 +796,10 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
    and underlined. The circles aren't controls: .step-map is role="img" and its label is one sentence with the step and
    the four counts, so what it holds, and the step and the counts drawn as text, are aria-hidden.
    The track answers to its own width (a container query), because the sidebar changes the module's width and the
-   window's doesn't say so. The base is the narrow form, chapter bars and the current chapter's circles. Three ways to
-   use more width are drawn side by side until one is chosen (/wf/shell/step-track), and the other two go then:
-   .is-rows (from 560 px: circles at full size, whole chapters wrap), .is-line (from 760 px: one row of smaller
-   circles) and .is-bars (the base at every width; the class adds nothing). A size never depends on the number of
-   steps, so the circles don't shrink when the count grows. Nothing here moves: no transitions. */
+   window's doesn't say so. The form is the same at every width; what changes is the labels: under 560 px of track the
+   other chapters are bars alone, from 560 px they show their names, and from 1080 px their «done of total» too.
+   The other chapters' marks aren't drawn: the four counts carry them, and the flow's own list of steps shows each
+   one. A size never depends on the number of steps. Nothing here moves: no transitions. */
 .step-track { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); }
 :where(.step-counts, .step-map) { --step-size: var(--space-3); --step-gap: 3px; --step-rim: 1.5px; --step-ink: var(--color-text); --step-edge: var(--color-border-strong); --step-here: var(--color-primary); }
 .step-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-2) var(--space-4); }
@@ -825,7 +824,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .step-label { display: flex; gap: 0 var(--space-1); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .is-here > .step-label > b, .step-now > .step-label > b { font-weight: var(--font-bold); color: var(--color-text); }
 .step-label > b { font-weight: var(--font-medium); }
-.step-chapter > .step-label, .step-chapter > .step-dots { display: none; }
+.step-chapter > .step-label { display: none; }
 .step-now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
 .step-dots { display: flex; flex-wrap: wrap; align-items: center; gap: var(--step-gap); min-height: calc(var(--step-size) + var(--space-1)); padding-block-end: var(--space-1); box-sizing: content-box; }
 .step-dot { position: relative; flex: none; display: grid; place-items: center; width: var(--step-size); height: var(--step-size); border: var(--step-rim) solid var(--step-edge); border-radius: var(--radius-full); forced-color-adjust: none; }
@@ -840,30 +839,15 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
   .step-chapter { flex-basis: auto; }
   .step-chapter > .step-label { display: flex; }
   .step-chapter > .step-label > span { display: none; }
-  .is-rows .step-chapters { gap: var(--space-2) var(--space-6); }
-  .is-rows .step-chapter { flex: none; gap: 0; }
-  .is-rows .step-chapter > .step-dots { display: flex; }
-  .is-rows .step-chapter > .step-label > span { display: inline; }
-  .is-rows .step-bar, .is-rows .step-now { display: none; }
 }
 @container (min-width: 760px) {
   .step-top { grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto; }
   .step-counts { grid-column: 2; grid-row: 1; align-self: center; font-size: var(--text-sm); line-height: var(--text-sm-leading); }
-  .is-line .step-map { --step-size: var(--space-2); --step-gap: 2px; }
-  .is-line .step-chapters { gap: var(--space-2) 6px; }
-  .is-line .step-chapter { flex: none; width: min-content; gap: 0; }
-  .is-line .step-chapter > .step-dots { display: flex; flex-wrap: nowrap; }
-  .is-line .step-chapter > .step-label { flex-direction: column; white-space: normal; }
-  .is-line .step-chapter > .step-label > span { display: inline; white-space: nowrap; }
-  .is-line .step-bar, .is-line .step-now { display: none; }
 }
 @container (min-width: 1080px) {
   .step-counts { gap: 0 var(--space-5); }
   .step-chapter > .step-label > span { display: inline; }
   .step-now > .step-label > span { display: none; }
-  .is-line .step-map { --step-size: 10px; }
-  .is-line .step-chapters { gap: var(--space-2) var(--space-3); }
-  .is-line .step-chapter { width: max-content; }
 }
 /* Forced colours paint backgrounds away, so the marks keep their own paint in the reader's colours. */
 @media (forced-colors: active) { :where(.step-counts, .step-map) { --step-ink: CanvasText; --step-edge: CanvasText; --step-here: Highlight; } }
