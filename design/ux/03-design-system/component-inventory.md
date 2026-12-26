@@ -159,6 +159,7 @@ Components that help users move through the application.
 | `Nav/Breadcrumb` | Breadcrumb trail for deep navigation. | |
 | `Nav/Pagination` | Page navigation for lists. | |
 | `Nav/StepIndicator` | Wizard/process step indicator. | pending, active, complete, error |
+| `Nav/StepTrack` | Where a person is in a long guided flow, what is done, what waits and how much is left: a bar per chapter and one circle per step of the current chapter, with a labelled button that leaves. Added for Brand DNA's onboarding (2026-12-26). | done, to confirm, left for later, untouched, current: each has its own mark (solid; a ring with a dot; a ring with a dash; an empty ring; 4 px larger, underlined and in the primary colour), never colour alone. It isn't `Nav/StepIndicator`: that one's 32 px dots carry a label each and can't hold 75 steps, so it stays as it is for short processes. The top row holds the step («Paso 22 de 75»), the place in its chapter, the four counts, a note when the count will grow, and «Salir», always with its word and always at the row's end. The circles aren't controls: the map is one image with one sentence for a screen reader. It answers to its own width with a container query, and nothing in it moves. The form is the same at every width; a narrower track drops the other chapters' counts, then their names. The other chapters' marks aren't drawn, so the flow needs a list of its steps that shows each one's state. Its action bar is `.wz-foot` with `.step-foot`: «Anterior» at the start, skip and confirm at the end, stuck to the foot of what scrolls. `.step-track` in `site-wf/assets/wf.css`; see `/wf/shell/step-track`. |
 | `Nav/Tabs` | Horizontal tab bar for content sections. | |
 | `Nav/Tab` | Individual tab. | default, active, disabled |
 | `Navigation/Sidebar` | Core's sidebar as one loose panel that narrows from 272 to 64 px: the brand strip, the sections, and `Navigation/SidebarFoot`. Added for Core's loose panels (2026-12-21). | One number drives it (`--sidebar-fold`: 0 open, 1 rail), and its width, the rows' widths, the section heads' heights and the foot's height are each a `calc()` of it, so the panel's height follows. The rail is the same markup at the other end: every icon stays where it is and the labels fade, on `--duration-panel`. The rail shows the 15 module icons with section rules; each names itself in a tooltip (`.tooltip`) on hover and focus, and on a short screen the rail scrolls. Sections fold on `--duration-fold`: each row rises to the first row's place and fades. `.sidebar` in `site-wf/assets/wf.css`; see `/wf/shell/desktop` and `/wf/shell/desktop-collapsed`. |
@@ -321,7 +322,7 @@ This composability means fewer specialized components and more flexible reuse.
 | Buttons | 8 | Interactive triggers |
 | Forms | 16 | Data input |
 | Layout | 19 | Structure |
-| Navigation | 14 | Movement |
+| Navigation | 15 | Movement |
 | Data Display | 12 | Data presentation |
 | Feedback | 7 | Status communication |
 | Overlays | 9 | Layered elements |
@@ -329,9 +330,9 @@ This composability means fewer specialized components and more flexible reuse.
 | Field Mode | 10 | Field-specific |
 | Dashboard | 7 | Dashboard-specific |
 | Specialized | 13 | Feature-specific |
-| **Total** | **~137** | |
+| **Total** | **~138** | |
 
-Approximately **137 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
+Approximately **138 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
 
 ---
 

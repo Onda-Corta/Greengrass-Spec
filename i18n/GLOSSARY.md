@@ -1574,3 +1574,26 @@ enmiendas que la revisión deja en los demás documentos.
 | the cross | **el cruce** | El movimiento: un empuje, nunca un barrido. |
 | panel sheet | **hoja del panel** | `Overlay/PanelSheet`; «Añadir piezas» en el Builder. |
 | cross-fade | **fundido cruzado** | Decisión 20 del plan `core-panels-v1`: sin hueco en blanco. |
+
+# Términos añadidos para el recorrido de pasos
+
+## Reglas resueltas
+
+- `step track` es **el recorrido de pasos** (`Nav/StepTrack`). No es el *indicador de pasos* (`Nav/StepIndicator`), que lleva una etiqueta por paso y sirve para procesos cortos. *Recorrido* a secas ya tiene otros usos (`walk list`, `traversal`), así que la primera mención en un documento va entera.
+- Los cinco estados de un paso son **hecho**, **por confirmar**, **para después**, **sin tocar** y **actual**. *Por confirmar* cubre todo lo que espera a la persona: una propuesta, un borrador suyo o un texto redactado.
+- El botón que deja un paso para después dice **Saltar por ahora**. `to skip (a recipient)` sigue siendo *omitir*.
+- **Salir** deja la sesión abierta. Terminarla para siempre es otra acción y lleva otro nombre.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| step track | **recorrido de pasos** | `Nav/StepTrack`. Una barra por capítulo y un círculo por cada paso del capítulo actual. |
+| chapter | **capítulo** | Un grupo de pasos con su nombre y cuántos están hechos. |
+| chapter bar | **barra de capítulo** | El largo dice cuántos pasos tiene; lo lleno, los hechos. |
+| ring (mark) | **aro** | El círculo sin rellenar; con un punto, por confirmar; con una raya, para después. |
+| to confirm | **por confirmar** | |
+| left for later | **para después** | |
+| untouched | **sin tocar** | |
+| action bar | **barra de acciones** | `.wz-foot` con `.step-foot`. *Anterior* al principio; saltar y confirmar al final. |
+| container query | **consulta de contenedor** | El componente responde a su propio ancho, no al de la ventana. |

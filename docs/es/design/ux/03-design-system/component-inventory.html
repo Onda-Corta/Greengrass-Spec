@@ -530,6 +530,11 @@ Button/Danger
 <td>pending, active, complete, error</td>
 </tr>
 <tr>
+<td><code>Nav/StepTrack</code></td>
+<td>Dónde está una persona en un recorrido guiado largo, qué está hecho, qué espera y cuánto queda: una barra por capítulo y un círculo por cada paso del capítulo actual, con un botón rotulado para salir. Llegó con la bienvenida de Brand DNA (2026-12-26).</td>
+<td>hecho, por confirmar, para después, sin tocar, actual: cada uno tiene su propia marca (lleno; un aro con un punto; un aro con una raya; un aro vacío; 4 px más grande, subrayado y en el color primario), nunca solo el color. No es <code>Nav/StepIndicator</code>: los puntos de 32 px de aquel llevan una etiqueta cada uno y no pueden con 75 pasos, así que se queda como está para los procesos cortos. La fila de arriba lleva el paso («Paso 22 de 75»), el lugar dentro del capítulo, los cuatro conteos, una nota cuando la cuenta va a crecer, y «Salir», siempre con su palabra y siempre al final de la fila. Los círculos no son controles: el mapa es una sola imagen con una sola oración para un lector de pantalla. Responde a su propio ancho con una consulta de contenedor, y nada en él se mueve. La forma es la misma a cualquier ancho; si el recorrido se estrecha, los demás capítulos pierden primero su cuenta y después su nombre. Las marcas de los demás capítulos no se dibujan, así que el flujo necesita una lista de sus pasos que enseñe el estado de cada uno. Su barra de acciones es <code>.wz-foot</code> con <code>.step-foot</code>: «Anterior» al principio, saltar y confirmar al final, pegada al pie de lo que se desplaza. <code>.step-track</code> en <code>site-wf/assets/wf.css</code>; ver <code>/wf/shell/step-track</code>.</td>
+</tr>
+<tr>
 <td><code>Nav/Tabs</code></td>
 <td>Barra horizontal de pestañas para las secciones de contenido.</td>
 <td></td>
@@ -1061,7 +1066,7 @@ Button/Danger
 </tr>
 <tr>
 <td>Navegación</td>
-<td>14</td>
+<td>15</td>
 <td>Movimiento</td>
 </tr>
 <tr>
@@ -1101,12 +1106,12 @@ Button/Danger
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~137</strong></td>
+<td><strong>~138</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Unos <strong>137 componentes</strong> componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.</p>
+<p>Unos <strong>138 componentes</strong> componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.</p>
 <hr>
 <h2 id="preguntas-abiertas" tabindex="-1"><a class="heading-anchor" href="#preguntas-abiertas" aria-hidden="true">#</a> Preguntas abiertas</h2>
 <ol>

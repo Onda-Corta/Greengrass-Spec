@@ -532,6 +532,11 @@ Button/Danger
 <td>pending, active, complete, error</td>
 </tr>
 <tr>
+<td><code>Nav/StepTrack</code></td>
+<td>Where a person is in a long guided flow, what is done, what waits and how much is left: a bar per chapter and one circle per step of the current chapter, with a labelled button that leaves. Added for Brand DNA's onboarding (2026-12-26).</td>
+<td>done, to confirm, left for later, untouched, current: each has its own mark (solid; a ring with a dot; a ring with a dash; an empty ring; 4 px larger, underlined and in the primary colour), never colour alone. It isn't <code>Nav/StepIndicator</code>: that one's 32 px dots carry a label each and can't hold 75 steps, so it stays as it is for short processes. The top row holds the step («Paso 22 de 75»), the place in its chapter, the four counts, a note when the count will grow, and «Salir», always with its word and always at the row's end. The circles aren't controls: the map is one image with one sentence for a screen reader. It answers to its own width with a container query, and nothing in it moves. The form is the same at every width; a narrower track drops the other chapters' counts, then their names. The other chapters' marks aren't drawn, so the flow needs a list of its steps that shows each one's state. Its action bar is <code>.wz-foot</code> with <code>.step-foot</code>: «Anterior» at the start, skip and confirm at the end, stuck to the foot of what scrolls. <code>.step-track</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/step-track</code>.</td>
+</tr>
+<tr>
 <td><code>Nav/Tabs</code></td>
 <td>Horizontal tab bar for content sections.</td>
 <td></td>
@@ -1063,7 +1068,7 @@ Button/Danger
 </tr>
 <tr>
 <td>Navigation</td>
-<td>14</td>
+<td>15</td>
 <td>Movement</td>
 </tr>
 <tr>
@@ -1103,12 +1108,12 @@ Button/Danger
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~137</strong></td>
+<td><strong>~138</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Approximately <strong>137 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
+<p>Approximately <strong>138 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
 <hr>
 <h2 id="open-questions" tabindex="-1"><a class="heading-anchor" href="#open-questions" aria-hidden="true">#</a> Open Questions</h2>
 <ol>

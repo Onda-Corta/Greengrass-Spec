@@ -785,6 +785,84 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .stepper li.active { font-weight: var(--font-semibold); }
 .wz-main { flex: 1; width: 100%; max-width: 48rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
 .wz-foot { display: flex; justify-content: space-between; padding: var(--space-4) var(--space-8); background: var(--color-surface-raised); border-block-start: var(--border-width) solid var(--color-border); }
+/* Nav/StepTrack: where a person is in a long guided flow (up to 75 steps), what is done and how to leave. A bar per
+   chapter, and one circle per step for the chapter the person is in. It isn't Nav/StepIndicator (.stepper above):
+   that one's 32 px dots carry a label each and hold a handful of steps. Drawn by the module, under its header, on every step of the flow.
+   Two parts: the top row (.step-top: the step and the place in its chapter, the four counts, the button that
+   leaves), and the map (.step-map: the chapters, and .step-now, the chapter the person is in). The button is always
+   labelled and always at the top row's end.
+   A circle's mark says its state, never its colour alone: .is-done solid, .is-waiting a dot (to be confirmed),
+   .is-later a dash (left for later), no class an empty ring (untouched), .is-here 4 px larger, in the primary colour
+   and underlined. The circles aren't controls: .step-map is role="img" and its label is one sentence with the step and
+   the four counts, so what it holds, and the step and the counts drawn as text, are aria-hidden.
+   The track answers to its own width (a container query), because the sidebar changes the module's width and the
+   window's doesn't say so. The form is the same at every width; what changes is the labels: under 560 px of track the
+   other chapters are bars alone, from 560 px they show their names, and from 1080 px their «done of total» too.
+   The other chapters' marks aren't drawn: the four counts carry them, and the flow's own list of steps shows each
+   one. A size never depends on the number of steps. Nothing here moves: no transitions. */
+.step-track { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); }
+:where(.step-counts, .step-map) { --step-size: var(--space-3); --step-gap: 3px; --step-rim: 1.5px; --step-ink: var(--color-text); --step-edge: var(--color-border-strong); --step-here: var(--color-primary); }
+.step-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-2) var(--space-4); }
+.step-where { min-width: 0; }
+.step-name { font-family: var(--font-display); font-size: var(--text-base); line-height: var(--text-base-leading); font-weight: var(--font-bold); letter-spacing: -0.01em; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.step-place { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); font-size: var(--text-sm); line-height: var(--text-sm-leading); color: var(--color-text); }
+.step-more { color: var(--color-text-secondary); }
+.step-counts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); list-style: none; margin: 0; padding: 0; }
+.step-counts li { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.step-counts b { font-weight: var(--font-semibold); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.step-exit { grid-column: -2; grid-row: 1; }
+@media (pointer: coarse) { .step-exit { min-height: calc(var(--space-10) + var(--space-1)); } }
+.step-map { display: flex; flex-direction: column; gap: var(--space-2); }
+.step-chapters { display: flex; gap: var(--space-1); }
+.step-chapter { flex: var(--steps) 1 0; min-width: var(--space-2); display: flex; flex-direction: column; justify-content: flex-start; gap: var(--space-1); }
+/* A chapter as a bar: its length follows its steps (and never less than its name, where the name shows), and the
+   filled part is what is done. The current one is thicker. */
+.step-bar { flex: none; display: flex; height: 6px; margin-block: 2px; border: 1px solid var(--step-edge); border-radius: var(--radius-sm); overflow: hidden; forced-color-adjust: none; }
+.step-bar::before { content: ""; width: calc(100% * var(--done) / var(--steps)); background: var(--step-ink); }
+.step-chapter.is-here .step-bar { height: 10px; margin-block: 0; border-color: var(--step-ink); }
+.step-chapter.is-here .step-bar::before { background: var(--step-here); }
+.step-label { display: flex; gap: 0 var(--space-1); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.is-here > .step-label > b, .step-now > .step-label > b { font-weight: var(--font-bold); color: var(--color-text); }
+.step-label > b { font-weight: var(--font-medium); }
+.step-chapter > .step-label { display: none; }
+.step-now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.step-dots { display: flex; flex-wrap: wrap; align-items: center; gap: var(--step-gap); min-height: calc(var(--step-size) + var(--space-1)); padding-block-end: var(--space-1); box-sizing: content-box; }
+.step-dot { position: relative; flex: none; display: grid; place-items: center; width: var(--step-size); height: var(--step-size); border: var(--step-rim) solid var(--step-edge); border-radius: var(--radius-full); forced-color-adjust: none; }
+.step-dot.is-done { background: var(--step-ink); border-color: var(--step-ink); }
+.step-dot.is-waiting, .step-dot.is-later { border-color: var(--step-ink); }
+.step-dot.is-waiting::after { content: ""; width: max(3px, var(--step-size) - 8px); aspect-ratio: 1; border-radius: var(--radius-full); background: var(--step-ink); }
+.step-dot.is-later::after { content: ""; width: max(4px, var(--step-size) - 6px); height: var(--step-rim); background: var(--step-ink); }
+.step-dot.is-here { width: calc(var(--step-size) + var(--space-1)); height: calc(var(--step-size) + var(--space-1)); background: var(--step-here); border-color: var(--step-here); }
+.step-dot.is-here::before { content: ""; position: absolute; inset-inline: calc(-1 * var(--step-rim)); inset-block-start: calc(100% + var(--step-rim) + 2px); height: 2px; background: var(--step-ink); }
+@container (min-width: 560px) {
+  .step-chapters { flex-wrap: wrap; }
+  .step-chapter { flex-basis: auto; }
+  .step-chapter > .step-label { display: flex; }
+  .step-chapter > .step-label > span { display: none; }
+}
+@container (min-width: 760px) {
+  .step-top { grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto; }
+  .step-counts { grid-column: 2; grid-row: 1; align-self: center; font-size: var(--text-sm); line-height: var(--text-sm-leading); }
+}
+@container (min-width: 1080px) {
+  .step-counts { gap: 0 var(--space-5); }
+  .step-chapter > .step-label > span { display: inline; }
+  .step-now > .step-label > span { display: none; }
+}
+/* Forced colours paint backgrounds away, so the marks keep their own paint in the reader's colours. */
+@media (forced-colors: active) { :where(.step-counts, .step-map) { --step-ink: CanvasText; --step-edge: CanvasText; --step-here: Highlight; } }
+
+/* Nav/StepTrack, the action bar: .wz-foot plus this class. «Anterior» at the start; skip and confirm at the end, in a
+   .btn-group, there even when a first step has nothing before it. It sticks to the foot of whatever scrolls, so it is
+   in the same place on every step, and stands on the ground in line with the module's content. */
+.step-foot { position: sticky; inset-block-end: 0; z-index: var(--z-raised); align-items: center; gap: var(--space-2); padding: var(--space-2) 0; background: var(--color-surface-sunken); }
+.step-foot > .btn-group { margin-inline-start: auto; }
+@media (pointer: coarse) { .step-foot .btn { min-height: calc(var(--space-10) + var(--space-1)); } }
+@media (max-width: 767.98px) {
+  .step-foot .btn { min-height: calc(var(--space-10) + var(--space-1)); padding-inline: var(--space-2); white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
+  .step-foot .btn-ghost { gap: var(--space-1); padding-inline: 0 var(--space-1); }
+  .step-foot > .btn-group { flex-wrap: nowrap; min-width: 0; }
+}
 .choice { display: flex; gap: var(--space-4); padding: var(--space-5); align-items: flex-start; }
 .choice.on { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary), var(--elevation-1); }
 .choice .radio { margin-block-start: var(--space-0\.5); }
