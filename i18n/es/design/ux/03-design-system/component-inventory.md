@@ -159,6 +159,7 @@ Componentes que ayudan a moverse por la aplicación.
 | `Nav/Breadcrumb` | Ruta de navegación para las jerarquías profundas. | |
 | `Nav/Pagination` | Navegación por páginas en las listas. | |
 | `Nav/StepIndicator` | Indicador de pasos de un asistente o un proceso. | pending, active, complete, error |
+| `Nav/StepTrack` | Dónde está una persona en un recorrido guiado largo, qué está hecho, qué espera y cuánto queda: un círculo por paso, agrupados en capítulos, con un botón rotulado para salir. Llegó con la bienvenida de Brand DNA (2026-12-26). | hecho, por confirmar, para después, sin tocar, actual: cada uno tiene su propia marca (lleno; un aro con un punto; un aro con una raya; un aro vacío; 4 px más grande, subrayado y en el color primario), nunca solo el color. No es `Nav/StepIndicator`: los puntos de 32 px de aquel llevan una etiqueta cada uno y no pueden con 75 pasos, así que se queda como está para los procesos cortos. La fila de arriba lleva el paso («Paso 22 de 75»), el lugar dentro del capítulo, los cuatro conteos, una nota cuando la cuenta va a crecer, y «Salir», siempre con su palabra y siempre al final de la fila. Los círculos no son controles: el mapa es una sola imagen con una sola oración para un lector de pantalla. Responde a su propio ancho con una consulta de contenedor, y nada en él se mueve. La forma estrecha (barras de capítulo y los círculos del capítulo actual) es la base. Abierto: cómo usan 75 círculos un ancho mayor. Hay tres clases dibujadas lado a lado, `.is-rows`, `.is-line` e `.is-bars`; las dos que no se elijan se van. Su barra de acciones es `.wz-foot` con `.step-foot`: «Anterior» al principio, saltar y confirmar al final, pegada al pie de lo que se desplaza. `.step-track` en `site-wf/assets/wf.css`; ver `/wf/shell/step-track`. |
 | `Nav/Tabs` | Barra horizontal de pestañas para las secciones de contenido. | |
 | `Nav/Tab` | Pestaña individual. | default, active, disabled |
 | `Navigation/Sidebar` | La barra lateral de Core como un solo panel suelto que se estrecha de 272 a 64 px: la franja de marca, las secciones y `Navigation/SidebarFoot`. Llegó con los paneles sueltos de Core (2026-12-21). | La mueve un solo número (`--sidebar-fold`: 0 abierta, 1 riel), y su ancho, el de las filas, el alto de los encabezados de sección y el del pie son cada uno un `calc()` de ese número, así que el alto del panel lo sigue solo. El riel es el mismo marcado en el otro extremo: cada icono se queda donde está y las etiquetas se desvanecen, en `--duration-panel`. El riel muestra los 15 iconos de módulo con reglas entre secciones; cada uno dice su nombre en un globo de ayuda (`.tooltip`) al pasar el puntero y al recibir el foco, y en una pantalla baja el riel se desplaza. Las secciones se pliegan en `--duration-fold`: cada fila sube al lugar de la primera y se desvanece. `.sidebar` en `site-wf/assets/wf.css`; ver `/wf/shell/desktop` y `/wf/shell/desktop-collapsed`. |
@@ -321,7 +322,7 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Botones | 8 | Disparadores interactivos |
 | Formularios | 16 | Entrada de datos |
 | Maquetación | 19 | Estructura |
-| Navegación | 14 | Movimiento |
+| Navegación | 15 | Movimiento |
 | Presentación de datos | 12 | Presentación de datos |
 | Retroalimentación | 7 | Comunicación de estado |
 | Superposiciones | 9 | Elementos en capas |
@@ -329,9 +330,9 @@ Esa capacidad de composición significa menos componentes especializados y una r
 | Modo de campo | 10 | Propios del campo |
 | Panel | 7 | Propios del panel |
 | Especializados | 13 | Propios de una funcionalidad |
-| **Total** | **~137** | |
+| **Total** | **~138** | |
 
-Unos **137 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
+Unos **138 componentes** componen el sistema de diseño completo. Es un sistema moderadamente grande, comparable con sistemas de diseño maduros como Carbon (IBM) o Polaris (Shopify), lo que refleja la amplitud de la plataforma.
 
 ---
 
