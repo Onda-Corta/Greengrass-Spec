@@ -4,7 +4,7 @@
 
 This document defines the visual and spatial primitives of the GreenGrass design system — spacing, color, typography, grid, elevation, iconography, and motion. These foundations produce every component and screen in the platform.
 
-Since 2026-12-20 the foundations carry one look, the Onda Corta base: warm neutrals, the Red Hat type family, harder corners and flat cards. It is the same for every client. Each client paints it in its own colours with a *skin*, which sets the primary colour, the brand strip at the top of the sidebar and nothing else. The foundations define the *rules* and the base; the skin defines the client's colours. See `theming-strategy.md` for how skins work. The decisions behind the base (Pablo, 2026-12-20) are in the platform's plan, `Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`.
+Since 2026-12-20 the foundations carry one look, the Onda Corta base: cool neutrals (warm until 2026-12-27), the Red Hat type family, harder corners and flat cards. It is the same for every client. Each client paints it in its own colours with a *skin*, which sets the primary colour, the brand strip at the top of the sidebar and nothing else. The foundations define the *rules* and the base; the skin defines the client's colours. See `theming-strategy.md` for how skins work. The decisions behind the base (Pablo, 2026-12-20; the neutrals, 2026-12-27) are in the platform's plan, `Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`.
 
 ## Design Tokens
 
@@ -79,26 +79,26 @@ The color system has three layers:
 2. **Semantic tokens** — named colors that describe their *purpose*, not their *hue*. These are what components reference.
 3. **Skins** — a client's colours, which set the primary tokens and the brand tokens for light and for dark (`theming-strategy.md`).
 
-### Warm Neutrals
+### Neutrals
 
-Twelve warm steps, from white to a warm near-black. Surfaces, text, borders, disabled states and info read them. Dark mode is warm charcoal (`--neutral-900`), never pure black.
+Twelve steps, from white to a near-black. Surfaces, text, borders, disabled states and info read them. Since 2026-12-27 they are cool (Pablo: away from the beige and the warm darks; they were warm from 2026-12-20). Steps 50 to 600 are a steel blue-grey at the lightness the warm steps had; steps 700 to 950 are pure grey, and deeper than the warm charcoal was. Light mode is tinted, then, and dark mode's surfaces are not, while dark mode's text (steps 100, 300 and 500) keeps the steel tint. Dark mode is never pure black: its darkest surface is `#080808`.
 
 | Token | Value | Read by |
 |-------|-------|---------|
 | `--neutral-0` | `#FFFFFF` | Surface, raised surface (light); inverse text (light) |
-| `--neutral-50` | `#F7F5F1` | Sunken surface (light) |
-| `--neutral-100` | `#EFECE6` | Disabled and info backgrounds (light); text (dark) |
-| `--neutral-200` | `#E3DFD7` | Borders (light) |
-| `--neutral-300` | `#C2BCB4` | Secondary text and info (dark) |
-| `--neutral-400` | `#A39B93` | — (the hue the light control outlines are taken from) |
-| `--neutral-500` | `#91867B` | Disabled text, the offline sync dot |
-| `--neutral-600` | `#6A615A` | Secondary text and info (light) |
-| `--neutral-700` | `#3D352F` | Borders (dark) |
-| `--neutral-800` | `#28231F` | Raised surface, disabled and info backgrounds (dark) |
-| `--neutral-900` | `#1E1A17` | Surface (dark) |
-| `--neutral-950` | `#151210` | Text (light); sunken surface and inverse text (dark) |
+| `--neutral-50` | `#F4F5F7` | Sunken surface (light) |
+| `--neutral-100` | `#EAEDEF` | Disabled and info backgrounds (light); text (dark) |
+| `--neutral-200` | `#DCE0E4` | Borders (light) |
+| `--neutral-300` | `#B7BEC6` | Secondary text and info (dark) |
+| `--neutral-400` | `#949EA8` | — (the hue the light control outlines are taken from) |
+| `--neutral-500` | `#7E8A96` | Disabled text, the offline sync dot; tertiary text (dark) |
+| `--neutral-600` | `#596470` | Secondary text and info (light) |
+| `--neutral-700` | `#2B2B2B` | Borders (dark) |
+| `--neutral-800` | `#191919` | Raised surface, disabled and info backgrounds (dark) |
+| `--neutral-900` | `#101010` | Surface (dark) |
+| `--neutral-950` | `#080808` | Text (light); sunken surface and inverse text (dark) |
 
-Three roles sit off the scale because no step passes WCAG AA for them on every surface: light tertiary text (`#786E64`), light control outlines (`#958B82`), and dark tertiary text and outlines (`#948A7F`, `#776D65`). Each is its nearest step's hue, darkened or lightened just enough to pass (Color Accessibility, below).
+Three roles sit off the scale because no step passes WCAG AA for them on every surface: light tertiary text (`#66727E`), light control outlines (`#848F9B`) and dark control outlines (`#656565`). Each light one is its nearest step's hue, darkened just enough to pass; the dark outline is a pure grey, as the dark surfaces are (Color Accessibility, below). Dark tertiary text was off the scale until 2026-12-27; on the deeper surfaces `--neutral-500` passes as it is.
 
 ### Semantic Color Tokens
 
@@ -107,12 +107,12 @@ Three roles sit off the scale because no step passes WCAG AA for them on every s
 | **Surface** | | | |
 | `--color-surface` | Page/app background | `#FFFFFF` (`--neutral-0`) | |
 | `--color-surface-raised` | Cards, panels, modals | `#FFFFFF` (`--neutral-0`) | Differentiated by its border (`--elevation-1` is none since 2026-12-20) |
-| `--color-surface-sunken` | Inset areas, input backgrounds | `#F7F5F1` (`--neutral-50`) | Was `#f8fafc` until 2026-12-20 |
+| `--color-surface-sunken` | Inset areas, input backgrounds | `#F4F5F7` (`--neutral-50`) | Was `#f8fafc` until 2026-12-20, then warm until 2026-12-27 |
 | `--color-surface-overlay` | Modal/drawer backdrops | `rgba(0,0,0,0.5)` | |
 | **Text** | | | |
-| `--color-text` | Primary text | `#151210` (`--neutral-950`) | Was `#0f172a` until 2026-12-20 |
-| `--color-text-secondary` | Secondary/helper text | `#6A615A` (`--neutral-600`) | Was `#475569` until 2026-12-20 |
-| `--color-text-tertiary` | Placeholder, disabled text | `#786E64` | Was `#94a3b8` until 2026-12-19 (2.56:1), then `#64748b`; since 2026-12-20 warm, 4.58:1 or more on every surface |
+| `--color-text` | Primary text | `#080808` (`--neutral-950`) | Was `#0f172a` until 2026-12-20 |
+| `--color-text-secondary` | Secondary/helper text | `#596470` (`--neutral-600`) | Was `#475569` until 2026-12-20 |
+| `--color-text-tertiary` | Placeholder, disabled text | `#66727E` | Was `#94a3b8` until 2026-12-19 (2.56:1), then `#64748b`, then warm; since 2026-12-27 cool, 4.51:1 or more on every surface |
 | `--color-text-inverse` | Text on dark backgrounds | `#FFFFFF` (`--neutral-0`) | |
 | `--color-text-link` | Links | `--color-primary` | |
 | **Primary** | | | |
@@ -132,20 +132,20 @@ Three roles sit off the scale because no step passes WCAG AA for them on every s
 | `--color-warning-subtle` | Warning backgrounds | `#fffbeb` | |
 | `--color-error` | Errors, destructive actions | `#d42525` | Was `#dc2626` until 2026-12-19 (4.4:1 on its subtle background) |
 | `--color-error-subtle` | Error backgrounds | `#fef2f2` | |
-| `--color-info` | Informational | `#6A615A` (`--neutral-600`) | Neutral since 2026-12-20, because blue is a party's colour (was `#2563eb`) |
-| `--color-info-subtle` | Info backgrounds | `#EFECE6` (`--neutral-100`) | Was `#eff6ff` until 2026-12-20 |
+| `--color-info` | Informational | `#596470` (`--neutral-600`) | Neutral since 2026-12-20, because blue is a party's colour (was `#2563eb`) |
+| `--color-info-subtle` | Info backgrounds | `#EAEDEF` (`--neutral-100`) | Was `#eff6ff` until 2026-12-20 |
 | **Interactive** | | | |
-| `--color-border` | Default borders | `#E3DFD7` (`--neutral-200`) | Was `#e2e8f0` until 2026-12-20 |
-| `--color-border-strong` | Emphasized borders | `#958B82` | Was `#cbd5e1` until 2026-12-19 (1.5:1), then `#8391a6`; since 2026-12-20 warm, 3.06:1 or more on every surface |
+| `--color-border` | Default borders | `#DCE0E4` (`--neutral-200`) | Was `#e2e8f0` until 2026-12-20 |
+| `--color-border-strong` | Emphasized borders | `#848F9B` | Was `#cbd5e1` until 2026-12-19 (1.5:1), then `#8391a6`, then warm; since 2026-12-27 cool, 3.02:1 or more on every surface |
 | `--color-border-focus` | Focus rings | `--color-primary` | |
-| `--color-input-border` | Form input borders | `#958B82` | Was `#cbd5e1` until 2026-12-19 (1.5:1), then `#8391a6`; since 2026-12-20 warm, 3.06:1 or more on every surface |
-| `--color-disabled` | Disabled backgrounds | `#EFECE6` (`--neutral-100`) | |
-| `--color-disabled-text` | Disabled text | `#91867B` (`--neutral-500`) | Disabled controls are exempt from WCAG 1.4.3 |
-| `--color-skeleton` | Loading placeholders (`.skel`) | `#EFECE6` (`--neutral-100`) | New 2026-12-21. Until then `.skel` read `--color-disabled`, which in dark mode is the raised surface's own colour, so the bars vanished on a card or a panel. Dark `#4A423B`: 1.58:1 on the raised surface, 1.76:1 on the surface. A shape that holds a place, not a control, so no 3:1 target |
+| `--color-input-border` | Form input borders | `#848F9B` | Was `#cbd5e1` until 2026-12-19 (1.5:1), then `#8391a6`, then warm; since 2026-12-27 cool, 3.02:1 or more on every surface |
+| `--color-disabled` | Disabled backgrounds | `#EAEDEF` (`--neutral-100`) | |
+| `--color-disabled-text` | Disabled text | `#7E8A96` (`--neutral-500`) | Disabled controls are exempt from WCAG 1.4.3 |
+| `--color-skeleton` | Loading placeholders (`.skel`) | `#EAEDEF` (`--neutral-100`) | New 2026-12-21. Until then `.skel` read `--color-disabled`, which in dark mode is the raised surface's own colour, so the bars vanished on a card or a panel. Dark `#3C3C3C`: 1.59:1 on the raised surface, 1.72:1 on the surface. A shape that holds a place, not a control, so no 3:1 target |
 | **Sync/Connectivity** | | | |
 | `--color-sync-connected` | Online/synced | `#16a34a` | Green dot |
 | `--color-sync-stale` | Connected but stale | `#d97706` | Amber |
-| `--color-sync-offline` | Offline | `#91867B` (`--neutral-500`) | Grey |
+| `--color-sync-offline` | Offline | `#7E8A96` (`--neutral-500`) | Grey |
 | `--color-sync-error` | Sync error | `#dc2626` | Red |
 | **Data Visualization** | | | |
 | `--color-chart-1` through `--color-chart-8` | Chart series | Sequential palette | Distinguishable in colorblind simulations |
@@ -157,7 +157,7 @@ Three roles sit off the scale because no step passes WCAG AA for them on every s
 - **No color-only encoding:** Every piece of information conveyed by color is also conveyed by text, icon, or pattern. A red badge also has "Error" text. A green dot also has "Connected" text (or tooltip).
 - **Colorblind safety:** The data visualization palette is tested against deuteranopia, protanopia, and tritanopia simulations. Status colors (success/warning/error) use hue + luminance differentiation, not hue alone.
 - **Dark mode:** All tokens have dark mode equivalents. See `theming-strategy.md`.
-- **Checked by script:** every text and outline token is measured against the three surfaces in both modes (WCAG 2.x relative luminance) whenever its value changes. On 2026-12-20, with the warm neutrals, the tightest pairs were light tertiary text on the sunken surface (4.58:1), dark tertiary text on the raised surface (4.59:1) and light control outlines on the sunken surface (3.06:1).
+- **Checked by script:** every text and outline token is measured against the three surfaces in both modes (WCAG 2.x relative luminance) whenever its value changes. On 2026-12-27, with the cool neutrals, the tightest pairs were light tertiary text on the sunken surface (4.51:1), light control outlines on the sunken surface (3.02:1) and dark control outlines on the raised surface (3.02:1).
 
 ### High Contrast Mode
 
@@ -459,5 +459,5 @@ Density is not user-configurable — it's determined by the device and context:
 
 2. **Print styles.** Should the design system include print-specific tokens? Some screens may be printed (compliance reports, year-end statements, event check-in sheets). Print tokens would strip color, adjust spacing for paper, and use serif fonts for readability.
 
-<!-- Resolved 2026-12-20: the default palette was generic (blue primary, slate neutrals) until the Onda Corta base replaced it with warm neutrals and the Demo skin's red. -->
+<!-- Resolved 2026-12-20: the default palette was generic (blue primary, slate neutrals) until the Onda Corta base replaced it with warm neutrals and the Demo skin's red. The neutrals went cool on 2026-12-27. -->
 <!-- REVISIT: The data visualization color palette (chart-1 through chart-8) needs finalization with a colorblind-safe sequential and categorical palette. Consider using established palettes like ColorBrewer or Tableau's. -->

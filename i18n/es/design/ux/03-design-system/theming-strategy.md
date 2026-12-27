@@ -216,19 +216,19 @@ El modo oscuro reasigna todos los tokens de superficie, texto y borde:
 
 | Token | Claro | Oscuro |
 |-------|-------|------|
-| `--color-surface` | `#FFFFFF` | `#1E1A17` |
-| `--color-surface-raised` | `#FFFFFF` | `#28231F` |
-| `--color-surface-sunken` | `#F7F5F1` | `#151210` |
-| `--color-text` | `#151210` | `#EFECE6` |
-| `--color-text-secondary` | `#6A615A` | `#C2BCB4` |
-| `--color-text-tertiary` | `#786E64` | `#948A7F` |
-| `--color-border` | `#E3DFD7` | `#3D352F` |
-| `--color-border-strong` | `#958B82` | `#776D65` |
-| `--color-input-border` | `#958B82` | `#776D65` |
-| `--color-disabled` | `#EFECE6` | `#28231F` |
-| `--color-info` | `#6A615A` | `#C2BCB4` |
+| `--color-surface` | `#FFFFFF` | `#101010` |
+| `--color-surface-raised` | `#FFFFFF` | `#191919` |
+| `--color-surface-sunken` | `#F4F5F7` | `#080808` |
+| `--color-text` | `#080808` | `#EAEDEF` |
+| `--color-text-secondary` | `#596470` | `#B7BEC6` |
+| `--color-text-tertiary` | `#66727E` | `#7E8A96` |
+| `--color-border` | `#DCE0E4` | `#2B2B2B` |
+| `--color-border-strong` | `#848F9B` | `#656565` |
+| `--color-input-border` | `#848F9B` | `#656565` |
+| `--color-disabled` | `#EAEDEF` | `#191919` |
+| `--color-info` | `#596470` | `#B7BEC6` |
 
-Los neutros cálidos desde el 2026-12-20; el modo oscuro es carbón cálido, nunca negro puro. Todo par de texto y de contorno cumple WCAG AA sobre toda superficie en ambos modos (`foundations.md` § Accesibilidad del color).
+Los neutros fríos desde el 2026-12-27 (cálidos desde el 2026-12-20): gris azulado, acero, en el modo claro y gris puro en el oscuro, que es más hondo que el carbón cálido y nunca negro puro. Todo par de texto y de contorno cumple WCAG AA sobre toda superficie en ambos modos (`foundations.md` § Accesibilidad del color).
 
 ### El color principal en modo oscuro
 

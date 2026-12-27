@@ -216,19 +216,19 @@ Dark mode remaps all surface, text, and border tokens:
 
 | Token | Light | Dark |
 |-------|-------|------|
-| `--color-surface` | `#FFFFFF` | `#1E1A17` |
-| `--color-surface-raised` | `#FFFFFF` | `#28231F` |
-| `--color-surface-sunken` | `#F7F5F1` | `#151210` |
-| `--color-text` | `#151210` | `#EFECE6` |
-| `--color-text-secondary` | `#6A615A` | `#C2BCB4` |
-| `--color-text-tertiary` | `#786E64` | `#948A7F` |
-| `--color-border` | `#E3DFD7` | `#3D352F` |
-| `--color-border-strong` | `#958B82` | `#776D65` |
-| `--color-input-border` | `#958B82` | `#776D65` |
-| `--color-disabled` | `#EFECE6` | `#28231F` |
-| `--color-info` | `#6A615A` | `#C2BCB4` |
+| `--color-surface` | `#FFFFFF` | `#101010` |
+| `--color-surface-raised` | `#FFFFFF` | `#191919` |
+| `--color-surface-sunken` | `#F4F5F7` | `#080808` |
+| `--color-text` | `#080808` | `#EAEDEF` |
+| `--color-text-secondary` | `#596470` | `#B7BEC6` |
+| `--color-text-tertiary` | `#66727E` | `#7E8A96` |
+| `--color-border` | `#DCE0E4` | `#2B2B2B` |
+| `--color-border-strong` | `#848F9B` | `#656565` |
+| `--color-input-border` | `#848F9B` | `#656565` |
+| `--color-disabled` | `#EAEDEF` | `#191919` |
+| `--color-info` | `#596470` | `#B7BEC6` |
 
-The warm neutrals since 2026-12-20; dark mode is warm charcoal, never pure black. Every text and outline pair passes WCAG AA on every surface in both modes (`foundations.md` § Color Accessibility).
+The cool neutrals since 2026-12-27 (warm from 2026-12-20): steel blue-grey in light mode, pure grey in dark mode, which is deeper than the warm charcoal was and never pure black. Every text and outline pair passes WCAG AA on every surface in both modes (`foundations.md` § Color Accessibility).
 
 ### Primary Color in Dark Mode
 
