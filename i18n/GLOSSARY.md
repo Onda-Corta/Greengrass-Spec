@@ -1518,9 +1518,10 @@ enmiendas que la revisión deja en los demás documentos.
 
 | Inglés | Español | Nota |
 |---|---|---|
-| Onda Corta base | **la base de Onda Corta** | El aspecto de Core, el mismo para todo cliente: neutros cálidos, Red Hat, esquinas más duras. |
+| Onda Corta base | **la base de Onda Corta** | El aspecto de Core, el mismo para todo cliente: neutros (fríos desde el 2026-12-27), Red Hat, esquinas más duras. |
 | skin | **piel** | Los colores de un cliente sobre la base: ocho roles por modo y el nombre en dos líneas. |
-| warm neutrals | **neutros cálidos** | Los doce pasos `--neutral-0` a `--neutral-950`. |
+| warm neutrals | **neutros cálidos** | Histórico: los doce pasos `--neutral-0` a `--neutral-950` del 2026-12-20 al 2026-12-27. |
+| cool neutrals | **neutros fríos** | Los doce pasos desde el 2026-12-27: *acero* (`steel`) del 50 al 600, gris puro del 700 al 950. |
 | brand strip | **franja de marca** | `Layout/BrandStrip`, arriba de la barra lateral. |
 | round mark | **la redonda** (de Onda Corta) | El botón que cambia de pack dentro del cliente. |
 | one-colour logo | **logo de una tinta** | Un SVG pintado como máscara en el color del nombre. |

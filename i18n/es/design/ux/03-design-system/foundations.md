@@ -4,7 +4,7 @@
 
 Este documento define las primitivas visuales y espaciales del sistema de diseño de GreenGrass: espaciado, color, tipografía, cuadrícula, elevación, iconografía y movimiento. De estos fundamentos salen todos los componentes y todas las pantallas de la plataforma.
 
-Desde el 2026-12-20 los fundamentos llevan un solo aspecto, la base de Onda Corta: neutros cálidos, la familia tipográfica Red Hat, esquinas más duras y tarjetas planas. Es la misma para todos los clientes. Cada cliente la pinta con sus colores mediante una *piel*, que fija el color principal, la franja de marca arriba de la barra lateral y nada más. Los fundamentos definen las *reglas* y la base; la piel define los colores del cliente. En `theming-strategy.md` está cómo funcionan las pieles. Las decisiones detrás de la base (Pablo, 2026-12-20) están en el plan de la plataforma, `Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`.
+Desde el 2026-12-20 los fundamentos llevan un solo aspecto, la base de Onda Corta: neutros fríos (cálidos hasta el 2026-12-27), la familia tipográfica Red Hat, esquinas más duras y tarjetas planas. Es la misma para todos los clientes. Cada cliente la pinta con sus colores mediante una *piel*, que fija el color principal, la franja de marca arriba de la barra lateral y nada más. Los fundamentos definen las *reglas* y la base; la piel define los colores del cliente. En `theming-strategy.md` está cómo funcionan las pieles. Las decisiones detrás de la base (Pablo, 2026-12-20; los neutros, 2026-12-27) están en el plan de la plataforma, `Onda-Corta/Greengrass` → `docs/plans/onda-corta-skin-v1.md`.
 
 ## Tokens de diseño
 
@@ -79,26 +79,26 @@ El sistema de color tiene tres capas:
 2. **Tokens semánticos:** colores con nombre que describen su *propósito*, no su *matiz*. Son los que referencian los componentes.
 3. **Pieles:** los colores de un cliente, que fijan los tokens del principal y los de marca para el modo claro y el oscuro (`theming-strategy.md`).
 
-### Neutros cálidos
+### Neutros
 
-Doce pasos cálidos, del blanco a un casi negro cálido. Los leen las superficies, el texto, los bordes, los estados deshabilitados y la información. El modo oscuro es carbón cálido (`--neutral-900`), nunca negro puro.
+Doce pasos, del blanco a un casi negro. Los leen las superficies, el texto, los bordes, los estados deshabilitados y la información. Desde el 2026-12-27 son fríos (Pablo: lejos del beige y de los oscuros cálidos; fueron cálidos desde el 2026-12-20). Los pasos 50 a 600 son un gris azulado, acero, con la luminosidad que tenían los pasos cálidos; los pasos 700 a 950 son gris puro, y más hondos que el carbón cálido. El modo claro lleva tinte, entonces, y las superficies del modo oscuro no, mientras que el texto del modo oscuro (los pasos 100, 300 y 500) conserva el tinte acero. El modo oscuro nunca es negro puro: su superficie más oscura es `#080808`.
 
 | Token | Valor | Lo leen |
 |-------|-------|---------|
 | `--neutral-0` | `#FFFFFF` | Superficie, superficie elevada (claro); texto inverso (claro) |
-| `--neutral-50` | `#F7F5F1` | Superficie hundida (claro) |
-| `--neutral-100` | `#EFECE6` | Fondos deshabilitados e informativos (claro); texto (oscuro) |
-| `--neutral-200` | `#E3DFD7` | Bordes (claro) |
-| `--neutral-300` | `#C2BCB4` | Texto secundario e información (oscuro) |
-| `--neutral-400` | `#A39B93` | — (el matiz del que salen los contornos de los controles en claro) |
-| `--neutral-500` | `#91867B` | Texto deshabilitado, el punto de sincronización sin conexión |
-| `--neutral-600` | `#6A615A` | Texto secundario e información (claro) |
-| `--neutral-700` | `#3D352F` | Bordes (oscuro) |
-| `--neutral-800` | `#28231F` | Superficie elevada, fondos deshabilitados e informativos (oscuro) |
-| `--neutral-900` | `#1E1A17` | Superficie (oscuro) |
-| `--neutral-950` | `#151210` | Texto (claro); superficie hundida y texto inverso (oscuro) |
+| `--neutral-50` | `#F4F5F7` | Superficie hundida (claro) |
+| `--neutral-100` | `#EAEDEF` | Fondos deshabilitados e informativos (claro); texto (oscuro) |
+| `--neutral-200` | `#DCE0E4` | Bordes (claro) |
+| `--neutral-300` | `#B7BEC6` | Texto secundario e información (oscuro) |
+| `--neutral-400` | `#949EA8` | — (el matiz del que salen los contornos de los controles en claro) |
+| `--neutral-500` | `#7E8A96` | Texto deshabilitado, el punto de sincronización sin conexión; texto terciario (oscuro) |
+| `--neutral-600` | `#596470` | Texto secundario e información (claro) |
+| `--neutral-700` | `#2B2B2B` | Bordes (oscuro) |
+| `--neutral-800` | `#191919` | Superficie elevada, fondos deshabilitados e informativos (oscuro) |
+| `--neutral-900` | `#101010` | Superficie (oscuro) |
+| `--neutral-950` | `#080808` | Texto (claro); superficie hundida y texto inverso (oscuro) |
 
-Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ellos sobre toda superficie: el texto terciario en claro (`#786E64`), los contornos de los controles en claro (`#958B82`) y el texto terciario y los contornos en oscuro (`#948A7F`, `#776D65`). Cada uno es el matiz de su paso más cercano, oscurecido o aclarado lo justo para cumplir (Accesibilidad del color, abajo).
+Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ellos sobre toda superficie: el texto terciario en claro (`#66727E`), los contornos de los controles en claro (`#848F9B`) y los contornos de los controles en oscuro (`#656565`). Cada uno de los claros es el matiz de su paso más cercano, oscurecido lo justo para cumplir; el contorno oscuro es un gris puro, como las superficies oscuras (Accesibilidad del color, abajo). El texto terciario en oscuro estuvo fuera de la escala hasta el 2026-12-27; sobre las superficies más hondas, `--neutral-500` cumple tal cual.
 
 ### Tokens de color semánticos
 
@@ -107,12 +107,12 @@ Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ell
 | **Superficie** | | | |
 | `--color-surface` | Fondo de la página o la aplicación | `#FFFFFF` (`--neutral-0`) | |
 | `--color-surface-raised` | Tarjetas, paneles, modales | `#FFFFFF` (`--neutral-0`) | Se diferencia por su borde (`--elevation-1` es ninguna desde el 2026-12-20) |
-| `--color-surface-sunken` | Áreas hundidas, fondos de campos | `#F7F5F1` (`--neutral-50`) | Era `#f8fafc` hasta el 2026-12-20 |
+| `--color-surface-sunken` | Áreas hundidas, fondos de campos | `#F4F5F7` (`--neutral-50`) | Era `#f8fafc` hasta el 2026-12-20, luego cálido hasta el 2026-12-27 |
 | `--color-surface-overlay` | Fondos de superposición de modales y paneles laterales | `rgba(0,0,0,0.5)` | |
 | **Texto** | | | |
-| `--color-text` | Texto principal | `#151210` (`--neutral-950`) | Era `#0f172a` hasta el 2026-12-20 |
-| `--color-text-secondary` | Texto secundario o de ayuda | `#6A615A` (`--neutral-600`) | Era `#475569` hasta el 2026-12-20 |
-| `--color-text-tertiary` | Texto de ejemplo, texto deshabilitado | `#786E64` | Era `#94a3b8` hasta el 2026-12-19 (2.56:1), luego `#64748b`; desde el 2026-12-20 cálido, 4.58:1 o más sobre toda superficie |
+| `--color-text` | Texto principal | `#080808` (`--neutral-950`) | Era `#0f172a` hasta el 2026-12-20 |
+| `--color-text-secondary` | Texto secundario o de ayuda | `#596470` (`--neutral-600`) | Era `#475569` hasta el 2026-12-20 |
+| `--color-text-tertiary` | Texto de ejemplo, texto deshabilitado | `#66727E` | Era `#94a3b8` hasta el 2026-12-19 (2.56:1), luego `#64748b`, luego cálido; desde el 2026-12-27 frío, 4.51:1 o más sobre toda superficie |
 | `--color-text-inverse` | Texto sobre fondos oscuros | `#FFFFFF` (`--neutral-0`) | |
 | `--color-text-link` | Enlaces | `--color-primary` | |
 | **Principal** | | | |
@@ -132,20 +132,20 @@ Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ell
 | `--color-warning-subtle` | Fondos de advertencia | `#fffbeb` | |
 | `--color-error` | Errores, acciones destructivas | `#d42525` | Era `#dc2626` hasta el 2026-12-19 (4.4:1 sobre su fondo suave) |
 | `--color-error-subtle` | Fondos de error | `#fef2f2` | |
-| `--color-info` | Informativo | `#6A615A` (`--neutral-600`) | Neutro desde el 2026-12-20, porque el azul es el color de un partido (era `#2563eb`) |
-| `--color-info-subtle` | Fondos informativos | `#EFECE6` (`--neutral-100`) | Era `#eff6ff` hasta el 2026-12-20 |
+| `--color-info` | Informativo | `#596470` (`--neutral-600`) | Neutro desde el 2026-12-20, porque el azul es el color de un partido (era `#2563eb`) |
+| `--color-info-subtle` | Fondos informativos | `#EAEDEF` (`--neutral-100`) | Era `#eff6ff` hasta el 2026-12-20 |
 | **Interactivo** | | | |
-| `--color-border` | Bordes por defecto | `#E3DFD7` (`--neutral-200`) | Era `#e2e8f0` hasta el 2026-12-20 |
-| `--color-border-strong` | Bordes enfatizados | `#958B82` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1), luego `#8391a6`; desde el 2026-12-20 cálido, 3.06:1 o más sobre toda superficie |
+| `--color-border` | Bordes por defecto | `#DCE0E4` (`--neutral-200`) | Era `#e2e8f0` hasta el 2026-12-20 |
+| `--color-border-strong` | Bordes enfatizados | `#848F9B` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1), luego `#8391a6`, luego cálido; desde el 2026-12-27 frío, 3.02:1 o más sobre toda superficie |
 | `--color-border-focus` | Anillos de foco | `--color-primary` | |
-| `--color-input-border` | Bordes de los campos de formulario | `#958B82` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1), luego `#8391a6`; desde el 2026-12-20 cálido, 3.06:1 o más sobre toda superficie |
-| `--color-disabled` | Fondos deshabilitados | `#EFECE6` (`--neutral-100`) | |
-| `--color-disabled-text` | Texto deshabilitado | `#91867B` (`--neutral-500`) | Los controles deshabilitados están exentos de WCAG 1.4.3 |
-| `--color-skeleton` | Esqueletos de carga (`.skel`) | `#EFECE6` (`--neutral-100`) | Nuevo el 2026-12-21. Hasta entonces `.skel` leía `--color-disabled`, que en modo oscuro es el color mismo de la superficie elevada, así que las barras desaparecían sobre una tarjeta o un panel. En oscuro, `#4A423B`: 1.58:1 sobre la superficie elevada, 1.76:1 sobre la superficie. Es una forma que guarda un lugar, no un control, así que no tiene meta de 3:1 |
+| `--color-input-border` | Bordes de los campos de formulario | `#848F9B` | Era `#cbd5e1` hasta el 2026-12-19 (1.5:1), luego `#8391a6`, luego cálido; desde el 2026-12-27 frío, 3.02:1 o más sobre toda superficie |
+| `--color-disabled` | Fondos deshabilitados | `#EAEDEF` (`--neutral-100`) | |
+| `--color-disabled-text` | Texto deshabilitado | `#7E8A96` (`--neutral-500`) | Los controles deshabilitados están exentos de WCAG 1.4.3 |
+| `--color-skeleton` | Esqueletos de carga (`.skel`) | `#EAEDEF` (`--neutral-100`) | Nuevo el 2026-12-21. Hasta entonces `.skel` leía `--color-disabled`, que en modo oscuro es el color mismo de la superficie elevada, así que las barras desaparecían sobre una tarjeta o un panel. En oscuro, `#3C3C3C`: 1.59:1 sobre la superficie elevada, 1.72:1 sobre la superficie. Es una forma que guarda un lugar, no un control, así que no tiene meta de 3:1 |
 | **Sincronización y conectividad** | | | |
 | `--color-sync-connected` | En línea o sincronizado | `#16a34a` | Punto verde |
 | `--color-sync-stale` | Conectado pero desactualizado | `#d97706` | Ámbar |
-| `--color-sync-offline` | Sin conexión | `#91867B` (`--neutral-500`) | Gris |
+| `--color-sync-offline` | Sin conexión | `#7E8A96` (`--neutral-500`) | Gris |
 | `--color-sync-error` | Error de sincronización | `#dc2626` | Rojo |
 | **Visualización de datos** | | | |
 | De `--color-chart-1` a `--color-chart-8` | Series de gráficas | Paleta secuencial | Se distinguen en simulaciones de daltonismo |
@@ -157,7 +157,7 @@ Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ell
 - **Nada codificado solo con color:** toda información que transmite el color se transmite además con texto, icono o patrón. Un distintivo rojo dice además "Error". Un punto verde dice además "Conectado" (o lo dice su globo de ayuda).
 - **Seguridad para el daltonismo:** la paleta de visualización de datos se prueba contra simulaciones de deuteranopía, protanopía y tritanopía. Los colores de estado (éxito, advertencia, error) se diferencian por matiz y luminancia, no solo por matiz.
 - **Modo oscuro:** todos los tokens tienen equivalente en modo oscuro. Ver `theming-strategy.md`.
-- **Comprobado con un script:** cada token de texto y de contorno se mide contra las tres superficies en ambos modos (luminancia relativa de WCAG 2.x) cada vez que cambia su valor. El 2026-12-20, con los neutros cálidos, los pares más justos fueron el texto terciario en claro sobre la superficie hundida (4.58:1), el texto terciario en oscuro sobre la superficie elevada (4.59:1) y los contornos de los controles en claro sobre la superficie hundida (3.06:1).
+- **Comprobado con un script:** cada token de texto y de contorno se mide contra las tres superficies en ambos modos (luminancia relativa de WCAG 2.x) cada vez que cambia su valor. El 2026-12-27, con los neutros fríos, los pares más justos fueron el texto terciario en claro sobre la superficie hundida (4.51:1), los contornos de los controles en claro sobre la superficie hundida (3.02:1) y los contornos de los controles en oscuro sobre la superficie elevada (3.02:1).
 
 ### Modo de alto contraste
 
@@ -458,5 +458,5 @@ La densidad no la configura quien usa el sistema: la determinan el dispositivo y
 
 2. **Estilos de impresión.** ¿Debería el sistema de diseño incluir tokens específicos para impresión? Algunas pantallas se imprimirán (informes de cumplimiento, estados de fin de año, hojas de registro de entrada a los eventos). Los tokens de impresión quitarían el color, ajustarían el espaciado al papel y usarían fuentes serif para la legibilidad.
 
-<!-- Resuelto el 2026-12-20: la paleta por defecto era genérica (azul principal, neutros pizarra) hasta que la base de Onda Corta la sustituyó por neutros cálidos y el rojo de la piel Demo. -->
+<!-- Resuelto el 2026-12-20: la paleta por defecto era genérica (azul principal, neutros pizarra) hasta que la base de Onda Corta la sustituyó por neutros cálidos y el rojo de la piel Demo. Los neutros pasaron a fríos el 2026-12-27. -->
 <!-- REVISIT: La paleta de color para visualización de datos (chart-1 a chart-8) necesita cerrarse con una paleta secuencial y otra categórica seguras para el daltonismo. Considerar paletas ya establecidas como ColorBrewer o las de Tableau. -->

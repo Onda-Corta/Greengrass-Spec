@@ -49,7 +49,7 @@
 <h1 id="design-system-foundations" tabindex="-1"><a class="heading-anchor" href="#design-system-foundations" aria-hidden="true">#</a> Design System Foundations</h1>
 <h2 id="purpose" tabindex="-1"><a class="heading-anchor" href="#purpose" aria-hidden="true">#</a> Purpose</h2>
 <p>This document defines the visual and spatial primitives of the GreenGrass design system — spacing, color, typography, grid, elevation, iconography, and motion. These foundations produce every component and screen in the platform.</p>
-<p>Since 2026-12-20 the foundations carry one look, the Onda Corta base: warm neutrals, the Red Hat type family, harder corners and flat cards. It is the same for every client. Each client paints it in its own colours with a <em>skin</em>, which sets the primary colour, the brand strip at the top of the sidebar and nothing else. The foundations define the <em>rules</em> and the base; the skin defines the client's colours. See <code>theming-strategy.md</code> for how skins work. The decisions behind the base (Pablo, 2026-12-20) are in the platform's plan, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/onda-corta-skin-v1.md</code>.</p>
+<p>Since 2026-12-20 the foundations carry one look, the Onda Corta base: cool neutrals (warm until 2026-12-27), the Red Hat type family, harder corners and flat cards. It is the same for every client. Each client paints it in its own colours with a <em>skin</em>, which sets the primary colour, the brand strip at the top of the sidebar and nothing else. The foundations define the <em>rules</em> and the base; the skin defines the client's colours. See <code>theming-strategy.md</code> for how skins work. The decisions behind the base (Pablo, 2026-12-20; the neutrals, 2026-12-27) are in the platform's plan, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/onda-corta-skin-v1.md</code>.</p>
 <h2 id="design-tokens" tabindex="-1"><a class="heading-anchor" href="#design-tokens" aria-hidden="true">#</a> Design Tokens</h2>
 <p>All foundational values are expressed as design tokens — named, reusable values that can be overridden per theme. Tokens are implemented as CSS custom properties (variables) and referenced by name, never as raw values.</p>
 <pre><code class="language-css">/* Never this: */
@@ -174,8 +174,8 @@ color: var(--color-primary);
 <li><strong>Semantic tokens</strong> — named colors that describe their <em>purpose</em>, not their <em>hue</em>. These are what components reference.</li>
 <li><strong>Skins</strong> — a client's colours, which set the primary tokens and the brand tokens for light and for dark (<code>theming-strategy.md</code>).</li>
 </ol>
-<h3 id="warm-neutrals" tabindex="-1"><a class="heading-anchor" href="#warm-neutrals" aria-hidden="true">#</a> Warm Neutrals</h3>
-<p>Twelve warm steps, from white to a warm near-black. Surfaces, text, borders, disabled states and info read them. Dark mode is warm charcoal (<code>--neutral-900</code>), never pure black.</p>
+<h3 id="neutrals" tabindex="-1"><a class="heading-anchor" href="#neutrals" aria-hidden="true">#</a> Neutrals</h3>
+<p>Twelve steps, from white to a near-black. Surfaces, text, borders, disabled states and info read them. Since 2026-12-27 they are cool (Pablo: away from the beige and the warm darks; they were warm from 2026-12-20). Steps 50 to 600 are a steel blue-grey at the lightness the warm steps had; steps 700 to 950 are pure grey, and deeper than the warm charcoal was. Light mode is tinted, then, and dark mode's surfaces are not, while dark mode's text (steps 100, 300 and 500) keeps the steel tint. Dark mode is never pure black: its darkest surface is <code>#080808</code>.</p>
 <table>
 <thead>
 <tr>
@@ -192,62 +192,62 @@ color: var(--color-primary);
 </tr>
 <tr>
 <td><code>--neutral-50</code></td>
-<td><code>#F7F5F1</code></td>
+<td><code>#F4F5F7</code></td>
 <td>Sunken surface (light)</td>
 </tr>
 <tr>
 <td><code>--neutral-100</code></td>
-<td><code>#EFECE6</code></td>
+<td><code>#EAEDEF</code></td>
 <td>Disabled and info backgrounds (light); text (dark)</td>
 </tr>
 <tr>
 <td><code>--neutral-200</code></td>
-<td><code>#E3DFD7</code></td>
+<td><code>#DCE0E4</code></td>
 <td>Borders (light)</td>
 </tr>
 <tr>
 <td><code>--neutral-300</code></td>
-<td><code>#C2BCB4</code></td>
+<td><code>#B7BEC6</code></td>
 <td>Secondary text and info (dark)</td>
 </tr>
 <tr>
 <td><code>--neutral-400</code></td>
-<td><code>#A39B93</code></td>
+<td><code>#949EA8</code></td>
 <td>— (the hue the light control outlines are taken from)</td>
 </tr>
 <tr>
 <td><code>--neutral-500</code></td>
-<td><code>#91867B</code></td>
-<td>Disabled text, the offline sync dot</td>
+<td><code>#7E8A96</code></td>
+<td>Disabled text, the offline sync dot; tertiary text (dark)</td>
 </tr>
 <tr>
 <td><code>--neutral-600</code></td>
-<td><code>#6A615A</code></td>
+<td><code>#596470</code></td>
 <td>Secondary text and info (light)</td>
 </tr>
 <tr>
 <td><code>--neutral-700</code></td>
-<td><code>#3D352F</code></td>
+<td><code>#2B2B2B</code></td>
 <td>Borders (dark)</td>
 </tr>
 <tr>
 <td><code>--neutral-800</code></td>
-<td><code>#28231F</code></td>
+<td><code>#191919</code></td>
 <td>Raised surface, disabled and info backgrounds (dark)</td>
 </tr>
 <tr>
 <td><code>--neutral-900</code></td>
-<td><code>#1E1A17</code></td>
+<td><code>#101010</code></td>
 <td>Surface (dark)</td>
 </tr>
 <tr>
 <td><code>--neutral-950</code></td>
-<td><code>#151210</code></td>
+<td><code>#080808</code></td>
 <td>Text (light); sunken surface and inverse text (dark)</td>
 </tr>
 </tbody>
 </table>
-<p>Three roles sit off the scale because no step passes WCAG AA for them on every surface: light tertiary text (<code>#786E64</code>), light control outlines (<code>#958B82</code>), and dark tertiary text and outlines (<code>#948A7F</code>, <code>#776D65</code>). Each is its nearest step's hue, darkened or lightened just enough to pass (Color Accessibility, below).</p>
+<p>Three roles sit off the scale because no step passes WCAG AA for them on every surface: light tertiary text (<code>#66727E</code>), light control outlines (<code>#848F9B</code>) and dark control outlines (<code>#656565</code>). Each light one is its nearest step's hue, darkened just enough to pass; the dark outline is a pure grey, as the dark surfaces are (Color Accessibility, below). Dark tertiary text was off the scale until 2026-12-27; on the deeper surfaces <code>--neutral-500</code> passes as it is.</p>
 <h3 id="semantic-color-tokens" tabindex="-1"><a class="heading-anchor" href="#semantic-color-tokens" aria-hidden="true">#</a> Semantic Color Tokens</h3>
 <table>
 <thead>
@@ -280,8 +280,8 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-surface-sunken</code></td>
 <td>Inset areas, input backgrounds</td>
-<td><code>#F7F5F1</code> (<code>--neutral-50</code>)</td>
-<td>Was <code>#f8fafc</code> until 2026-12-20</td>
+<td><code>#F4F5F7</code> (<code>--neutral-50</code>)</td>
+<td>Was <code>#f8fafc</code> until 2026-12-20, then warm until 2026-12-27</td>
 </tr>
 <tr>
 <td><code>--color-surface-overlay</code></td>
@@ -298,20 +298,20 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-text</code></td>
 <td>Primary text</td>
-<td><code>#151210</code> (<code>--neutral-950</code>)</td>
+<td><code>#080808</code> (<code>--neutral-950</code>)</td>
 <td>Was <code>#0f172a</code> until 2026-12-20</td>
 </tr>
 <tr>
 <td><code>--color-text-secondary</code></td>
 <td>Secondary/helper text</td>
-<td><code>#6A615A</code> (<code>--neutral-600</code>)</td>
+<td><code>#596470</code> (<code>--neutral-600</code>)</td>
 <td>Was <code>#475569</code> until 2026-12-20</td>
 </tr>
 <tr>
 <td><code>--color-text-tertiary</code></td>
 <td>Placeholder, disabled text</td>
-<td><code>#786E64</code></td>
-<td>Was <code>#94a3b8</code> until 2026-12-19 (2.56:1), then <code>#64748b</code>; since 2026-12-20 warm, 4.58:1 or more on every surface</td>
+<td><code>#66727E</code></td>
+<td>Was <code>#94a3b8</code> until 2026-12-19 (2.56:1), then <code>#64748b</code>, then warm; since 2026-12-27 cool, 4.51:1 or more on every surface</td>
 </tr>
 <tr>
 <td><code>--color-text-inverse</code></td>
@@ -430,13 +430,13 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-info</code></td>
 <td>Informational</td>
-<td><code>#6A615A</code> (<code>--neutral-600</code>)</td>
+<td><code>#596470</code> (<code>--neutral-600</code>)</td>
 <td>Neutral since 2026-12-20, because blue is a party's colour (was <code>#2563eb</code>)</td>
 </tr>
 <tr>
 <td><code>--color-info-subtle</code></td>
 <td>Info backgrounds</td>
-<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
+<td><code>#EAEDEF</code> (<code>--neutral-100</code>)</td>
 <td>Was <code>#eff6ff</code> until 2026-12-20</td>
 </tr>
 <tr>
@@ -448,14 +448,14 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-border</code></td>
 <td>Default borders</td>
-<td><code>#E3DFD7</code> (<code>--neutral-200</code>)</td>
+<td><code>#DCE0E4</code> (<code>--neutral-200</code>)</td>
 <td>Was <code>#e2e8f0</code> until 2026-12-20</td>
 </tr>
 <tr>
 <td><code>--color-border-strong</code></td>
 <td>Emphasized borders</td>
-<td><code>#958B82</code></td>
-<td>Was <code>#cbd5e1</code> until 2026-12-19 (1.5:1), then <code>#8391a6</code>; since 2026-12-20 warm, 3.06:1 or more on every surface</td>
+<td><code>#848F9B</code></td>
+<td>Was <code>#cbd5e1</code> until 2026-12-19 (1.5:1), then <code>#8391a6</code>, then warm; since 2026-12-27 cool, 3.02:1 or more on every surface</td>
 </tr>
 <tr>
 <td><code>--color-border-focus</code></td>
@@ -466,26 +466,26 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-input-border</code></td>
 <td>Form input borders</td>
-<td><code>#958B82</code></td>
-<td>Was <code>#cbd5e1</code> until 2026-12-19 (1.5:1), then <code>#8391a6</code>; since 2026-12-20 warm, 3.06:1 or more on every surface</td>
+<td><code>#848F9B</code></td>
+<td>Was <code>#cbd5e1</code> until 2026-12-19 (1.5:1), then <code>#8391a6</code>, then warm; since 2026-12-27 cool, 3.02:1 or more on every surface</td>
 </tr>
 <tr>
 <td><code>--color-disabled</code></td>
 <td>Disabled backgrounds</td>
-<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
+<td><code>#EAEDEF</code> (<code>--neutral-100</code>)</td>
 <td></td>
 </tr>
 <tr>
 <td><code>--color-disabled-text</code></td>
 <td>Disabled text</td>
-<td><code>#91867B</code> (<code>--neutral-500</code>)</td>
+<td><code>#7E8A96</code> (<code>--neutral-500</code>)</td>
 <td>Disabled controls are exempt from WCAG 1.4.3</td>
 </tr>
 <tr>
 <td><code>--color-skeleton</code></td>
 <td>Loading placeholders (<code>.skel</code>)</td>
-<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
-<td>New 2026-12-21. Until then <code>.skel</code> read <code>--color-disabled</code>, which in dark mode is the raised surface's own colour, so the bars vanished on a card or a panel. Dark <code>#4A423B</code>: 1.58:1 on the raised surface, 1.76:1 on the surface. A shape that holds a place, not a control, so no 3:1 target</td>
+<td><code>#EAEDEF</code> (<code>--neutral-100</code>)</td>
+<td>New 2026-12-21. Until then <code>.skel</code> read <code>--color-disabled</code>, which in dark mode is the raised surface's own colour, so the bars vanished on a card or a panel. Dark <code>#3C3C3C</code>: 1.59:1 on the raised surface, 1.72:1 on the surface. A shape that holds a place, not a control, so no 3:1 target</td>
 </tr>
 <tr>
 <td><strong>Sync/Connectivity</strong></td>
@@ -508,7 +508,7 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-sync-offline</code></td>
 <td>Offline</td>
-<td><code>#91867B</code> (<code>--neutral-500</code>)</td>
+<td><code>#7E8A96</code> (<code>--neutral-500</code>)</td>
 <td>Grey</td>
 </tr>
 <tr>
@@ -538,7 +538,7 @@ color: var(--color-primary);
 <li><strong>No color-only encoding:</strong> Every piece of information conveyed by color is also conveyed by text, icon, or pattern. A red badge also has &quot;Error&quot; text. A green dot also has &quot;Connected&quot; text (or tooltip).</li>
 <li><strong>Colorblind safety:</strong> The data visualization palette is tested against deuteranopia, protanopia, and tritanopia simulations. Status colors (success/warning/error) use hue + luminance differentiation, not hue alone.</li>
 <li><strong>Dark mode:</strong> All tokens have dark mode equivalents. See <code>theming-strategy.md</code>.</li>
-<li><strong>Checked by script:</strong> every text and outline token is measured against the three surfaces in both modes (WCAG 2.x relative luminance) whenever its value changes. On 2026-12-20, with the warm neutrals, the tightest pairs were light tertiary text on the sunken surface (4.58:1), dark tertiary text on the raised surface (4.59:1) and light control outlines on the sunken surface (3.06:1).</li>
+<li><strong>Checked by script:</strong> every text and outline token is measured against the three surfaces in both modes (WCAG 2.x relative luminance) whenever its value changes. On 2026-12-27, with the cool neutrals, the tightest pairs were light tertiary text on the sunken surface (4.51:1), light control outlines on the sunken surface (3.02:1) and dark control outlines on the raised surface (3.02:1).</li>
 </ul>
 <h3 id="high-contrast-mode" tabindex="-1"><a class="heading-anchor" href="#high-contrast-mode" aria-hidden="true">#</a> High Contrast Mode</h3>
 <p>For users who need maximum contrast (setting in accessibility preferences):</p>
@@ -1148,12 +1148,12 @@ but this document and ADR-011 both reject Inter in favour of the system font sta
 <p><strong>Print styles.</strong> Should the design system include print-specific tokens? Some screens may be printed (compliance reports, year-end statements, event check-in sheets). Print tokens would strip color, adjust spacing for paper, and use serif fonts for readability.</p>
 </li>
 </ol>
-<!-- Resolved 2026-12-20: the default palette was generic (blue primary, slate neutrals) until the Onda Corta base replaced it with warm neutrals and the Demo skin's red. -->
+<!-- Resolved 2026-12-20: the default palette was generic (blue primary, slate neutrals) until the Onda Corta base replaced it with warm neutrals and the Demo skin's red. The neutrals went cool on 2026-12-27. -->
 <!-- REVISIT: The data visualization color palette (chart-1 through chart-8) needs finalization with a colorblind-safe sequential and categorical palette. Consider using established palettes like ColorBrewer or Tableau's. -->
 
     </article>
   </main>
-  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#purpose"># Purpose</a></li><li class="toc-2"><a href="#design-tokens"># Design Tokens</a></li><li class="toc-3"><a href="#adding-a-token"># Adding a Token</a></li><li class="toc-2"><a href="#spacing"># Spacing</a></li><li class="toc-3"><a href="#scale"># Scale</a></li><li class="toc-3"><a href="#usage-guidelines"># Usage Guidelines</a></li><li class="toc-3"><a href="#touch-targets"># Touch Targets</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#color-architecture"># Color Architecture</a></li><li class="toc-3"><a href="#warm-neutrals"># Warm Neutrals</a></li><li class="toc-3"><a href="#semantic-color-tokens"># Semantic Color Tokens</a></li><li class="toc-3"><a href="#color-accessibility"># Color Accessibility</a></li><li class="toc-3"><a href="#high-contrast-mode"># High Contrast Mode</a></li><li class="toc-2"><a href="#typography"># Typography</a></li><li class="toc-3"><a href="#font-stack"># Font Stack</a></li><li class="toc-3"><a href="#type-scale"># Type Scale</a></li><li class="toc-3"><a href="#font-weights"># Font Weights</a></li><li class="toc-3"><a href="#typography-rules"># Typography Rules</a></li><li class="toc-2"><a href="#grid"># Grid</a></li><li class="toc-3"><a href="#desktop-layout-grid"># Desktop Layout Grid</a></li><li class="toc-3"><a href="#mobile-layout-grid"># Mobile Layout Grid</a></li><li class="toc-3"><a href="#tablet-grid"># Tablet Grid</a></li><li class="toc-3"><a href="#common-layout-patterns"># Common Layout Patterns</a></li><li class="toc-3"><a href="#loose-panels"># Loose Panels</a></li><li class="toc-2"><a href="#elevation"># Elevation</a></li><li class="toc-3"><a href="#rules"># Rules</a></li><li class="toc-2"><a href="#borders-and-radius"># Borders and Radius</a></li><li class="toc-3"><a href="#rules-1"># Rules</a></li><li class="toc-2"><a href="#iconography"># Iconography</a></li><li class="toc-3"><a href="#icon-system"># Icon System</a></li><li class="toc-3"><a href="#icon-sizes"># Icon Sizes</a></li><li class="toc-3"><a href="#icon-rules"># Icon Rules</a></li><li class="toc-2"><a href="#motion"># Motion</a></li><li class="toc-3"><a href="#transition-defaults"># Transition Defaults</a></li><li class="toc-3"><a href="#motion-rules"># Motion Rules</a></li><li class="toc-2"><a href="#z-index-scale"># Z-Index Scale</a></li><li class="toc-2"><a href="#density"># Density</a></li><li class="toc-2"><a href="#open-questions"># Open Questions</a></li></ul></nav></div>
+  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#purpose"># Purpose</a></li><li class="toc-2"><a href="#design-tokens"># Design Tokens</a></li><li class="toc-3"><a href="#adding-a-token"># Adding a Token</a></li><li class="toc-2"><a href="#spacing"># Spacing</a></li><li class="toc-3"><a href="#scale"># Scale</a></li><li class="toc-3"><a href="#usage-guidelines"># Usage Guidelines</a></li><li class="toc-3"><a href="#touch-targets"># Touch Targets</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#color-architecture"># Color Architecture</a></li><li class="toc-3"><a href="#neutrals"># Neutrals</a></li><li class="toc-3"><a href="#semantic-color-tokens"># Semantic Color Tokens</a></li><li class="toc-3"><a href="#color-accessibility"># Color Accessibility</a></li><li class="toc-3"><a href="#high-contrast-mode"># High Contrast Mode</a></li><li class="toc-2"><a href="#typography"># Typography</a></li><li class="toc-3"><a href="#font-stack"># Font Stack</a></li><li class="toc-3"><a href="#type-scale"># Type Scale</a></li><li class="toc-3"><a href="#font-weights"># Font Weights</a></li><li class="toc-3"><a href="#typography-rules"># Typography Rules</a></li><li class="toc-2"><a href="#grid"># Grid</a></li><li class="toc-3"><a href="#desktop-layout-grid"># Desktop Layout Grid</a></li><li class="toc-3"><a href="#mobile-layout-grid"># Mobile Layout Grid</a></li><li class="toc-3"><a href="#tablet-grid"># Tablet Grid</a></li><li class="toc-3"><a href="#common-layout-patterns"># Common Layout Patterns</a></li><li class="toc-3"><a href="#loose-panels"># Loose Panels</a></li><li class="toc-2"><a href="#elevation"># Elevation</a></li><li class="toc-3"><a href="#rules"># Rules</a></li><li class="toc-2"><a href="#borders-and-radius"># Borders and Radius</a></li><li class="toc-3"><a href="#rules-1"># Rules</a></li><li class="toc-2"><a href="#iconography"># Iconography</a></li><li class="toc-3"><a href="#icon-system"># Icon System</a></li><li class="toc-3"><a href="#icon-sizes"># Icon Sizes</a></li><li class="toc-3"><a href="#icon-rules"># Icon Rules</a></li><li class="toc-2"><a href="#motion"># Motion</a></li><li class="toc-3"><a href="#transition-defaults"># Transition Defaults</a></li><li class="toc-3"><a href="#motion-rules"># Motion Rules</a></li><li class="toc-2"><a href="#z-index-scale"># Z-Index Scale</a></li><li class="toc-2"><a href="#density"># Density</a></li><li class="toc-2"><a href="#open-questions"># Open Questions</a></li></ul></nav></div>
 </div>
 <script src="../../../assets/search.js" defer></script>
 <script src="../../../assets/app.js" defer></script>
