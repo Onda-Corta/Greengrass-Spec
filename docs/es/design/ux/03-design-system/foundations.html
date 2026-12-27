@@ -47,7 +47,7 @@
 <h1 id="fundamentos-del-sistema-de-diseño" tabindex="-1"><a class="heading-anchor" href="#fundamentos-del-sistema-de-diseño" aria-hidden="true">#</a> Fundamentos del sistema de diseño</h1>
 <h2 id="propósito" tabindex="-1"><a class="heading-anchor" href="#propósito" aria-hidden="true">#</a> Propósito</h2>
 <p>Este documento define las primitivas visuales y espaciales del sistema de diseño de GreenGrass: espaciado, color, tipografía, cuadrícula, elevación, iconografía y movimiento. De estos fundamentos salen todos los componentes y todas las pantallas de la plataforma.</p>
-<p>Desde el 2026-12-20 los fundamentos llevan un solo aspecto, la base de Onda Corta: neutros cálidos, la familia tipográfica Red Hat, esquinas más duras y tarjetas planas. Es la misma para todos los clientes. Cada cliente la pinta con sus colores mediante una <em>piel</em>, que fija el color principal, la franja de marca arriba de la barra lateral y nada más. Los fundamentos definen las <em>reglas</em> y la base; la piel define los colores del cliente. En <code>theming-strategy.md</code> está cómo funcionan las pieles. Las decisiones detrás de la base (Pablo, 2026-12-20) están en el plan de la plataforma, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/onda-corta-skin-v1.md</code>.</p>
+<p>Desde el 2026-12-20 los fundamentos llevan un solo aspecto, la base de Onda Corta: neutros fríos (cálidos hasta el 2026-12-27), la familia tipográfica Red Hat, esquinas más duras y tarjetas planas. Es la misma para todos los clientes. Cada cliente la pinta con sus colores mediante una <em>piel</em>, que fija el color principal, la franja de marca arriba de la barra lateral y nada más. Los fundamentos definen las <em>reglas</em> y la base; la piel define los colores del cliente. En <code>theming-strategy.md</code> está cómo funcionan las pieles. Las decisiones detrás de la base (Pablo, 2026-12-20; los neutros, 2026-12-27) están en el plan de la plataforma, <code>Onda-Corta/Greengrass</code> → <code>docs/plans/onda-corta-skin-v1.md</code>.</p>
 <h2 id="tokens-de-diseño" tabindex="-1"><a class="heading-anchor" href="#tokens-de-diseño" aria-hidden="true">#</a> Tokens de diseño</h2>
 <p>Todos los valores fundamentales se expresan como tokens de diseño: valores con nombre, reutilizables, que cada tema puede sobrescribir. Los tokens se implementan como propiedades personalizadas de CSS (variables) y se referencian por nombre, nunca con el valor crudo.</p>
 <pre><code class="language-css">/* Nunca así: */
@@ -172,8 +172,8 @@ color: var(--color-primary);
 <li><strong>Tokens semánticos:</strong> colores con nombre que describen su <em>propósito</em>, no su <em>matiz</em>. Son los que referencian los componentes.</li>
 <li><strong>Pieles:</strong> los colores de un cliente, que fijan los tokens del principal y los de marca para el modo claro y el oscuro (<code>theming-strategy.md</code>).</li>
 </ol>
-<h3 id="neutros-cálidos" tabindex="-1"><a class="heading-anchor" href="#neutros-cálidos" aria-hidden="true">#</a> Neutros cálidos</h3>
-<p>Doce pasos cálidos, del blanco a un casi negro cálido. Los leen las superficies, el texto, los bordes, los estados deshabilitados y la información. El modo oscuro es carbón cálido (<code>--neutral-900</code>), nunca negro puro.</p>
+<h3 id="neutros" tabindex="-1"><a class="heading-anchor" href="#neutros" aria-hidden="true">#</a> Neutros</h3>
+<p>Doce pasos, del blanco a un casi negro. Los leen las superficies, el texto, los bordes, los estados deshabilitados y la información. Desde el 2026-12-27 son fríos (Pablo: lejos del beige y de los oscuros cálidos; fueron cálidos desde el 2026-12-20). Los pasos 50 a 600 son un gris azulado, acero, con la luminosidad que tenían los pasos cálidos; los pasos 700 a 950 son gris puro, y más hondos que el carbón cálido. El modo claro lleva tinte, entonces, y las superficies del modo oscuro no, mientras que el texto del modo oscuro (los pasos 100, 300 y 500) conserva el tinte acero. El modo oscuro nunca es negro puro: su superficie más oscura es <code>#080808</code>.</p>
 <table>
 <thead>
 <tr>
@@ -190,62 +190,62 @@ color: var(--color-primary);
 </tr>
 <tr>
 <td><code>--neutral-50</code></td>
-<td><code>#F7F5F1</code></td>
+<td><code>#F4F5F7</code></td>
 <td>Superficie hundida (claro)</td>
 </tr>
 <tr>
 <td><code>--neutral-100</code></td>
-<td><code>#EFECE6</code></td>
+<td><code>#EAEDEF</code></td>
 <td>Fondos deshabilitados e informativos (claro); texto (oscuro)</td>
 </tr>
 <tr>
 <td><code>--neutral-200</code></td>
-<td><code>#E3DFD7</code></td>
+<td><code>#DCE0E4</code></td>
 <td>Bordes (claro)</td>
 </tr>
 <tr>
 <td><code>--neutral-300</code></td>
-<td><code>#C2BCB4</code></td>
+<td><code>#B7BEC6</code></td>
 <td>Texto secundario e información (oscuro)</td>
 </tr>
 <tr>
 <td><code>--neutral-400</code></td>
-<td><code>#A39B93</code></td>
+<td><code>#949EA8</code></td>
 <td>— (el matiz del que salen los contornos de los controles en claro)</td>
 </tr>
 <tr>
 <td><code>--neutral-500</code></td>
-<td><code>#91867B</code></td>
-<td>Texto deshabilitado, el punto de sincronización sin conexión</td>
+<td><code>#7E8A96</code></td>
+<td>Texto deshabilitado, el punto de sincronización sin conexión; texto terciario (oscuro)</td>
 </tr>
 <tr>
 <td><code>--neutral-600</code></td>
-<td><code>#6A615A</code></td>
+<td><code>#596470</code></td>
 <td>Texto secundario e información (claro)</td>
 </tr>
 <tr>
 <td><code>--neutral-700</code></td>
-<td><code>#3D352F</code></td>
+<td><code>#2B2B2B</code></td>
 <td>Bordes (oscuro)</td>
 </tr>
 <tr>
 <td><code>--neutral-800</code></td>
-<td><code>#28231F</code></td>
+<td><code>#191919</code></td>
 <td>Superficie elevada, fondos deshabilitados e informativos (oscuro)</td>
 </tr>
 <tr>
 <td><code>--neutral-900</code></td>
-<td><code>#1E1A17</code></td>
+<td><code>#101010</code></td>
 <td>Superficie (oscuro)</td>
 </tr>
 <tr>
 <td><code>--neutral-950</code></td>
-<td><code>#151210</code></td>
+<td><code>#080808</code></td>
 <td>Texto (claro); superficie hundida y texto inverso (oscuro)</td>
 </tr>
 </tbody>
 </table>
-<p>Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ellos sobre toda superficie: el texto terciario en claro (<code>#786E64</code>), los contornos de los controles en claro (<code>#958B82</code>) y el texto terciario y los contornos en oscuro (<code>#948A7F</code>, <code>#776D65</code>). Cada uno es el matiz de su paso más cercano, oscurecido o aclarado lo justo para cumplir (Accesibilidad del color, abajo).</p>
+<p>Tres roles quedan fuera de la escala porque ningún paso cumple WCAG AA para ellos sobre toda superficie: el texto terciario en claro (<code>#66727E</code>), los contornos de los controles en claro (<code>#848F9B</code>) y los contornos de los controles en oscuro (<code>#656565</code>). Cada uno de los claros es el matiz de su paso más cercano, oscurecido lo justo para cumplir; el contorno oscuro es un gris puro, como las superficies oscuras (Accesibilidad del color, abajo). El texto terciario en oscuro estuvo fuera de la escala hasta el 2026-12-27; sobre las superficies más hondas, <code>--neutral-500</code> cumple tal cual.</p>
 <h3 id="tokens-de-color-semánticos" tabindex="-1"><a class="heading-anchor" href="#tokens-de-color-semánticos" aria-hidden="true">#</a> Tokens de color semánticos</h3>
 <table>
 <thead>
@@ -278,8 +278,8 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-surface-sunken</code></td>
 <td>Áreas hundidas, fondos de campos</td>
-<td><code>#F7F5F1</code> (<code>--neutral-50</code>)</td>
-<td>Era <code>#f8fafc</code> hasta el 2026-12-20</td>
+<td><code>#F4F5F7</code> (<code>--neutral-50</code>)</td>
+<td>Era <code>#f8fafc</code> hasta el 2026-12-20, luego cálido hasta el 2026-12-27</td>
 </tr>
 <tr>
 <td><code>--color-surface-overlay</code></td>
@@ -296,20 +296,20 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-text</code></td>
 <td>Texto principal</td>
-<td><code>#151210</code> (<code>--neutral-950</code>)</td>
+<td><code>#080808</code> (<code>--neutral-950</code>)</td>
 <td>Era <code>#0f172a</code> hasta el 2026-12-20</td>
 </tr>
 <tr>
 <td><code>--color-text-secondary</code></td>
 <td>Texto secundario o de ayuda</td>
-<td><code>#6A615A</code> (<code>--neutral-600</code>)</td>
+<td><code>#596470</code> (<code>--neutral-600</code>)</td>
 <td>Era <code>#475569</code> hasta el 2026-12-20</td>
 </tr>
 <tr>
 <td><code>--color-text-tertiary</code></td>
 <td>Texto de ejemplo, texto deshabilitado</td>
-<td><code>#786E64</code></td>
-<td>Era <code>#94a3b8</code> hasta el 2026-12-19 (2.56:1), luego <code>#64748b</code>; desde el 2026-12-20 cálido, 4.58:1 o más sobre toda superficie</td>
+<td><code>#66727E</code></td>
+<td>Era <code>#94a3b8</code> hasta el 2026-12-19 (2.56:1), luego <code>#64748b</code>, luego cálido; desde el 2026-12-27 frío, 4.51:1 o más sobre toda superficie</td>
 </tr>
 <tr>
 <td><code>--color-text-inverse</code></td>
@@ -428,13 +428,13 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-info</code></td>
 <td>Informativo</td>
-<td><code>#6A615A</code> (<code>--neutral-600</code>)</td>
+<td><code>#596470</code> (<code>--neutral-600</code>)</td>
 <td>Neutro desde el 2026-12-20, porque el azul es el color de un partido (era <code>#2563eb</code>)</td>
 </tr>
 <tr>
 <td><code>--color-info-subtle</code></td>
 <td>Fondos informativos</td>
-<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
+<td><code>#EAEDEF</code> (<code>--neutral-100</code>)</td>
 <td>Era <code>#eff6ff</code> hasta el 2026-12-20</td>
 </tr>
 <tr>
@@ -446,14 +446,14 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-border</code></td>
 <td>Bordes por defecto</td>
-<td><code>#E3DFD7</code> (<code>--neutral-200</code>)</td>
+<td><code>#DCE0E4</code> (<code>--neutral-200</code>)</td>
 <td>Era <code>#e2e8f0</code> hasta el 2026-12-20</td>
 </tr>
 <tr>
 <td><code>--color-border-strong</code></td>
 <td>Bordes enfatizados</td>
-<td><code>#958B82</code></td>
-<td>Era <code>#cbd5e1</code> hasta el 2026-12-19 (1.5:1), luego <code>#8391a6</code>; desde el 2026-12-20 cálido, 3.06:1 o más sobre toda superficie</td>
+<td><code>#848F9B</code></td>
+<td>Era <code>#cbd5e1</code> hasta el 2026-12-19 (1.5:1), luego <code>#8391a6</code>, luego cálido; desde el 2026-12-27 frío, 3.02:1 o más sobre toda superficie</td>
 </tr>
 <tr>
 <td><code>--color-border-focus</code></td>
@@ -464,26 +464,26 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-input-border</code></td>
 <td>Bordes de los campos de formulario</td>
-<td><code>#958B82</code></td>
-<td>Era <code>#cbd5e1</code> hasta el 2026-12-19 (1.5:1), luego <code>#8391a6</code>; desde el 2026-12-20 cálido, 3.06:1 o más sobre toda superficie</td>
+<td><code>#848F9B</code></td>
+<td>Era <code>#cbd5e1</code> hasta el 2026-12-19 (1.5:1), luego <code>#8391a6</code>, luego cálido; desde el 2026-12-27 frío, 3.02:1 o más sobre toda superficie</td>
 </tr>
 <tr>
 <td><code>--color-disabled</code></td>
 <td>Fondos deshabilitados</td>
-<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
+<td><code>#EAEDEF</code> (<code>--neutral-100</code>)</td>
 <td></td>
 </tr>
 <tr>
 <td><code>--color-disabled-text</code></td>
 <td>Texto deshabilitado</td>
-<td><code>#91867B</code> (<code>--neutral-500</code>)</td>
+<td><code>#7E8A96</code> (<code>--neutral-500</code>)</td>
 <td>Los controles deshabilitados están exentos de WCAG 1.4.3</td>
 </tr>
 <tr>
 <td><code>--color-skeleton</code></td>
 <td>Esqueletos de carga (<code>.skel</code>)</td>
-<td><code>#EFECE6</code> (<code>--neutral-100</code>)</td>
-<td>Nuevo el 2026-12-21. Hasta entonces <code>.skel</code> leía <code>--color-disabled</code>, que en modo oscuro es el color mismo de la superficie elevada, así que las barras desaparecían sobre una tarjeta o un panel. En oscuro, <code>#4A423B</code>: 1.58:1 sobre la superficie elevada, 1.76:1 sobre la superficie. Es una forma que guarda un lugar, no un control, así que no tiene meta de 3:1</td>
+<td><code>#EAEDEF</code> (<code>--neutral-100</code>)</td>
+<td>Nuevo el 2026-12-21. Hasta entonces <code>.skel</code> leía <code>--color-disabled</code>, que en modo oscuro es el color mismo de la superficie elevada, así que las barras desaparecían sobre una tarjeta o un panel. En oscuro, <code>#3C3C3C</code>: 1.59:1 sobre la superficie elevada, 1.72:1 sobre la superficie. Es una forma que guarda un lugar, no un control, así que no tiene meta de 3:1</td>
 </tr>
 <tr>
 <td><strong>Sincronización y conectividad</strong></td>
@@ -506,7 +506,7 @@ color: var(--color-primary);
 <tr>
 <td><code>--color-sync-offline</code></td>
 <td>Sin conexión</td>
-<td><code>#91867B</code> (<code>--neutral-500</code>)</td>
+<td><code>#7E8A96</code> (<code>--neutral-500</code>)</td>
 <td>Gris</td>
 </tr>
 <tr>
@@ -536,7 +536,7 @@ color: var(--color-primary);
 <li><strong>Nada codificado solo con color:</strong> toda información que transmite el color se transmite además con texto, icono o patrón. Un distintivo rojo dice además &quot;Error&quot;. Un punto verde dice además &quot;Conectado&quot; (o lo dice su globo de ayuda).</li>
 <li><strong>Seguridad para el daltonismo:</strong> la paleta de visualización de datos se prueba contra simulaciones de deuteranopía, protanopía y tritanopía. Los colores de estado (éxito, advertencia, error) se diferencian por matiz y luminancia, no solo por matiz.</li>
 <li><strong>Modo oscuro:</strong> todos los tokens tienen equivalente en modo oscuro. Ver <code>theming-strategy.md</code>.</li>
-<li><strong>Comprobado con un script:</strong> cada token de texto y de contorno se mide contra las tres superficies en ambos modos (luminancia relativa de WCAG 2.x) cada vez que cambia su valor. El 2026-12-20, con los neutros cálidos, los pares más justos fueron el texto terciario en claro sobre la superficie hundida (4.58:1), el texto terciario en oscuro sobre la superficie elevada (4.59:1) y los contornos de los controles en claro sobre la superficie hundida (3.06:1).</li>
+<li><strong>Comprobado con un script:</strong> cada token de texto y de contorno se mide contra las tres superficies en ambos modos (luminancia relativa de WCAG 2.x) cada vez que cambia su valor. El 2026-12-27, con los neutros fríos, los pares más justos fueron el texto terciario en claro sobre la superficie hundida (4.51:1), los contornos de los controles en claro sobre la superficie hundida (3.02:1) y los contornos de los controles en oscuro sobre la superficie elevada (3.02:1).</li>
 </ul>
 <h3 id="modo-de-alto-contraste" tabindex="-1"><a class="heading-anchor" href="#modo-de-alto-contraste" aria-hidden="true">#</a> Modo de alto contraste</h3>
 <p>Para quienes necesitan el máximo contraste (ajuste en las preferencias de accesibilidad):</p>
@@ -1145,12 +1145,12 @@ color: var(--color-primary);
 <p><strong>Estilos de impresión.</strong> ¿Debería el sistema de diseño incluir tokens específicos para impresión? Algunas pantallas se imprimirán (informes de cumplimiento, estados de fin de año, hojas de registro de entrada a los eventos). Los tokens de impresión quitarían el color, ajustarían el espaciado al papel y usarían fuentes serif para la legibilidad.</p>
 </li>
 </ol>
-<!-- Resuelto el 2026-12-20: la paleta por defecto era genérica (azul principal, neutros pizarra) hasta que la base de Onda Corta la sustituyó por neutros cálidos y el rojo de la piel Demo. -->
+<!-- Resuelto el 2026-12-20: la paleta por defecto era genérica (azul principal, neutros pizarra) hasta que la base de Onda Corta la sustituyó por neutros cálidos y el rojo de la piel Demo. Los neutros pasaron a fríos el 2026-12-27. -->
 <!-- REVISIT: La paleta de color para visualización de datos (chart-1 a chart-8) necesita cerrarse con una paleta secuencial y otra categórica seguras para el daltonismo. Considerar paletas ya establecidas como ColorBrewer o las de Tableau. -->
 
     </article>
   </main>
-  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#propósito"># Propósito</a></li><li class="toc-2"><a href="#tokens-de-diseño"># Tokens de diseño</a></li><li class="toc-3"><a href="#añadir-un-token"># Añadir un token</a></li><li class="toc-2"><a href="#espaciado"># Espaciado</a></li><li class="toc-3"><a href="#escala"># Escala</a></li><li class="toc-3"><a href="#pautas-de-uso"># Pautas de uso</a></li><li class="toc-3"><a href="#áreas-táctiles"># Áreas táctiles</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#arquitectura-de-color"># Arquitectura de color</a></li><li class="toc-3"><a href="#neutros-cálidos"># Neutros cálidos</a></li><li class="toc-3"><a href="#tokens-de-color-semánticos"># Tokens de color semánticos</a></li><li class="toc-3"><a href="#accesibilidad-del-color"># Accesibilidad del color</a></li><li class="toc-3"><a href="#modo-de-alto-contraste"># Modo de alto contraste</a></li><li class="toc-2"><a href="#tipografía"># Tipografía</a></li><li class="toc-3"><a href="#pila-de-fuentes"># Pila de fuentes</a></li><li class="toc-3"><a href="#escala-tipográfica"># Escala tipográfica</a></li><li class="toc-3"><a href="#pesos-tipográficos"># Pesos tipográficos</a></li><li class="toc-3"><a href="#reglas-de-tipografía"># Reglas de tipografía</a></li><li class="toc-2"><a href="#cuadrícula"># Cuadrícula</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-de-escritorio"># Cuadrícula de maquetación de escritorio</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-móvil"># Cuadrícula de maquetación móvil</a></li><li class="toc-3"><a href="#cuadrícula-de-tableta"># Cuadrícula de tableta</a></li><li class="toc-3"><a href="#patrones-de-disposición-comunes"># Patrones de disposición comunes</a></li><li class="toc-3"><a href="#paneles-sueltos"># Paneles sueltos</a></li><li class="toc-2"><a href="#elevación"># Elevación</a></li><li class="toc-3"><a href="#reglas"># Reglas</a></li><li class="toc-2"><a href="#bordes-y-radio"># Bordes y radio</a></li><li class="toc-3"><a href="#reglas-1"># Reglas</a></li><li class="toc-2"><a href="#iconografía"># Iconografía</a></li><li class="toc-3"><a href="#sistema-de-iconos"># Sistema de iconos</a></li><li class="toc-3"><a href="#tamaños-de-icono"># Tamaños de icono</a></li><li class="toc-3"><a href="#reglas-de-los-iconos"># Reglas de los iconos</a></li><li class="toc-2"><a href="#movimiento"># Movimiento</a></li><li class="toc-3"><a href="#transiciones-predeterminadas"># Transiciones predeterminadas</a></li><li class="toc-3"><a href="#reglas-de-movimiento"># Reglas de movimiento</a></li><li class="toc-2"><a href="#escala-de-z-index"># Escala de z-index</a></li><li class="toc-2"><a href="#densidad"># Densidad</a></li><li class="toc-2"><a href="#preguntas-abiertas"># Preguntas abiertas</a></li></ul></nav></div>
+  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#propósito"># Propósito</a></li><li class="toc-2"><a href="#tokens-de-diseño"># Tokens de diseño</a></li><li class="toc-3"><a href="#añadir-un-token"># Añadir un token</a></li><li class="toc-2"><a href="#espaciado"># Espaciado</a></li><li class="toc-3"><a href="#escala"># Escala</a></li><li class="toc-3"><a href="#pautas-de-uso"># Pautas de uso</a></li><li class="toc-3"><a href="#áreas-táctiles"># Áreas táctiles</a></li><li class="toc-2"><a href="#color"># Color</a></li><li class="toc-3"><a href="#arquitectura-de-color"># Arquitectura de color</a></li><li class="toc-3"><a href="#neutros"># Neutros</a></li><li class="toc-3"><a href="#tokens-de-color-semánticos"># Tokens de color semánticos</a></li><li class="toc-3"><a href="#accesibilidad-del-color"># Accesibilidad del color</a></li><li class="toc-3"><a href="#modo-de-alto-contraste"># Modo de alto contraste</a></li><li class="toc-2"><a href="#tipografía"># Tipografía</a></li><li class="toc-3"><a href="#pila-de-fuentes"># Pila de fuentes</a></li><li class="toc-3"><a href="#escala-tipográfica"># Escala tipográfica</a></li><li class="toc-3"><a href="#pesos-tipográficos"># Pesos tipográficos</a></li><li class="toc-3"><a href="#reglas-de-tipografía"># Reglas de tipografía</a></li><li class="toc-2"><a href="#cuadrícula"># Cuadrícula</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-de-escritorio"># Cuadrícula de maquetación de escritorio</a></li><li class="toc-3"><a href="#cuadrícula-de-maquetación-móvil"># Cuadrícula de maquetación móvil</a></li><li class="toc-3"><a href="#cuadrícula-de-tableta"># Cuadrícula de tableta</a></li><li class="toc-3"><a href="#patrones-de-disposición-comunes"># Patrones de disposición comunes</a></li><li class="toc-3"><a href="#paneles-sueltos"># Paneles sueltos</a></li><li class="toc-2"><a href="#elevación"># Elevación</a></li><li class="toc-3"><a href="#reglas"># Reglas</a></li><li class="toc-2"><a href="#bordes-y-radio"># Bordes y radio</a></li><li class="toc-3"><a href="#reglas-1"># Reglas</a></li><li class="toc-2"><a href="#iconografía"># Iconografía</a></li><li class="toc-3"><a href="#sistema-de-iconos"># Sistema de iconos</a></li><li class="toc-3"><a href="#tamaños-de-icono"># Tamaños de icono</a></li><li class="toc-3"><a href="#reglas-de-los-iconos"># Reglas de los iconos</a></li><li class="toc-2"><a href="#movimiento"># Movimiento</a></li><li class="toc-3"><a href="#transiciones-predeterminadas"># Transiciones predeterminadas</a></li><li class="toc-3"><a href="#reglas-de-movimiento"># Reglas de movimiento</a></li><li class="toc-2"><a href="#escala-de-z-index"># Escala de z-index</a></li><li class="toc-2"><a href="#densidad"># Densidad</a></li><li class="toc-2"><a href="#preguntas-abiertas"># Preguntas abiertas</a></li></ul></nav></div>
 </div>
 <script src="../../../../assets/search.js" defer></script>
 <script src="../../../../assets/app.js" defer></script>

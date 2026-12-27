@@ -4,7 +4,7 @@
    components: reference these custom properties.
 
    The Onda Corta base (2026-12-20; Onda-Corta/Greengrass docs/plans/onda-corta-skin-v1.md,
-   decisions 1 and 10): warm neutrals as primitives, the Red Hat family, harder corners,
+   decisions 1 and 10): neutrals as primitives (cool since 2026-12-27), the Red Hat family, harder corners,
    info in neutral ink, and the brand strip's three tokens. The defaults for primary and
    the brand tokens are the Demo skin's; a client's skin sets them over these. */
 
@@ -44,21 +44,26 @@
   --touch-target-min: 48px;
   --touch-target-field: 56px;
 
-  /* ---------- Color: warm neutrals, the primitives (Onda Corta base) ----------
+  /* ---------- Color: neutrals, the primitives (Onda Corta base) ----------
      Twelve steps. Surfaces, text, borders, disabled and info read them; components
-     read the semantic tokens below, never these. */
+     read the semantic tokens below, never these.
+     Cool since 2026-12-27 (Pablo: away from the beige and the warm darks). Steps 50 to
+     600 are a steel blue-grey at the lightness the warm steps had (OKLCH hue 250, mean
+     chroma 0.024); steps 700 to 950 are pure grey, and deeper than the warm charcoal
+     was. So light mode is tinted and dark mode's surfaces are not; dark mode's text
+     (100, 300, 500) keeps the steel tint. */
   --neutral-0: #FFFFFF;
-  --neutral-50: #F7F5F1;
-  --neutral-100: #EFECE6;
-  --neutral-200: #E3DFD7;
-  --neutral-300: #C2BCB4;
-  --neutral-400: #A39B93;
-  --neutral-500: #91867B;
-  --neutral-600: #6A615A;
-  --neutral-700: #3D352F;
-  --neutral-800: #28231F;
-  --neutral-900: #1E1A17;
-  --neutral-950: #151210;
+  --neutral-50: #F4F5F7;
+  --neutral-100: #EAEDEF;
+  --neutral-200: #DCE0E4;
+  --neutral-300: #B7BEC6;
+  --neutral-400: #949EA8;
+  --neutral-500: #7E8A96;
+  --neutral-600: #596470;
+  --neutral-700: #2B2B2B;
+  --neutral-800: #191919;
+  --neutral-900: #101010;
+  --neutral-950: #080808;
 
   /* ---------- Color: semantic tokens (foundations.md § Color) ---------- */
   --color-surface: var(--neutral-0);
@@ -69,9 +74,9 @@
   --color-text: var(--neutral-950);
   --color-text-secondary: var(--neutral-600);
   /* AA (foundations.md § Color Accessibility): tertiary text and placeholders need
-     4.5:1 on every surface. The base's neutral-500 gives 3.56:1 on surface and 3.27:1
-     on sunken, so tertiary is neutral-500's hue darkened just enough: 4.98 / 4.58:1. */
-  --color-text-tertiary: #786E64;
+     4.5:1 on every surface. The base's neutral-500 gives 3.52:1 on surface and 3.23:1
+     on sunken, so tertiary is neutral-500's hue darkened just enough: 4.91 / 4.51:1. */
+  --color-text-tertiary: #66727E;
   --color-text-inverse: var(--neutral-0);
 
   /* The Demo skin's values (Rojo Demo). A client's skin sets these five. */
@@ -108,12 +113,12 @@
 
   --color-border: var(--neutral-200);
   /* AA non-text contrast (WCAG 1.4.11): control outlines need 3:1 on every surface.
-     The base's neutral-400 gives 2.74:1 on surface, so outlines take its hue darkened
-     just enough: 3.34:1 on surface, 3.06:1 on sunken. --color-border stays light for
+     The base's neutral-400 gives 2.72:1 on surface, so outlines take its hue darkened
+     just enough: 3.29:1 on surface, 3.02:1 on sunken. --color-border stays light for
      dividers and card edges. */
-  --color-border-strong: #958B82;
+  --color-border-strong: #848F9B;
   --color-border-focus: var(--color-primary);
-  --color-input-border: #958B82;
+  --color-input-border: #848F9B;
   --color-disabled: var(--neutral-100);
   --color-disabled-text: var(--neutral-500);
   /* Loading placeholders (.skel in wf.css). They read --color-disabled until 2026-12-21,
@@ -274,25 +279,27 @@
 
 /* ---------- Dark mode (theming-strategy.md § Dark Mode) ---------- */
 :root[data-color-mode="dark"] {
-  /* Warm charcoal, never pure black. */
+  /* Pure grey since 2026-12-27, deeper than the warm charcoal was; never pure black
+     (the sunken surface is #080808). */
   --color-surface: var(--neutral-900);
   --color-surface-raised: var(--neutral-800);
   --color-surface-sunken: var(--neutral-950);
   --color-text: var(--neutral-100);
   --color-text-secondary: var(--neutral-300);
-  /* AA: tertiary needs 4.5:1 on every surface. neutral-500 gives 4.37:1 on raised, so
-     it is lifted one notch in its own hue: 5.10 / 4.59 / 5.51:1. Control outlines need
-     3:1; neutral-600 gives 2.57:1 on raised, so they are lifted to 3.42 / 3.08 / 3.69:1. */
-  --color-text-tertiary: #948A7F;
+  /* AA: tertiary needs 4.5:1 on every surface. On the deeper surfaces neutral-500 gives
+     it as it is: 5.40 / 4.99 / 5.69:1 on surface / raised / sunken (until 2026-12-27 it
+     was a lifted value). Control outlines need 3:1; neutral-600 gives 2.91:1 on raised,
+     so they are a pure grey, as the surfaces are, at 3.26 / 3.02 / 3.44:1. */
+  --color-text-tertiary: var(--neutral-500);
   --color-border: var(--neutral-700);
-  --color-border-strong: #776D65;
-  --color-input-border: #776D65;
+  --color-border-strong: #656565;
+  --color-input-border: #656565;
   --color-disabled: var(--neutral-800);
   --color-disabled-text: var(--neutral-500);
-  /* Placeholders must show on the raised surface: neutral-700 gives 1.29:1, so this is
-     its hue lifted toward neutral-600: 1.58 / 1.76 / 1.90:1 on raised / surface / sunken.
+  /* Placeholders must show on the raised surface: neutral-700 gives 1.24:1, so this is
+     the same grey lifted: 1.59 / 1.72 / 1.82:1 on raised / surface / sunken.
      A shape that holds a place, not a control: no 3:1 target. */
-  --color-skeleton: #4A423B;
+  --color-skeleton: #3C3C3C;
   /* The Demo skin's dark values. on-primary is Negro Eco, the one place Core uses it
      (decision 5b, Open: its use stays as it is). */
   --color-primary: #E5766E;
