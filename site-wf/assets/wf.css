@@ -852,6 +852,68 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 /* Forced colours paint backgrounds away, so the marks keep their own paint in the reader's colours. */
 @media (forced-colors: active) { :where(.step-counts, .step-map) { --step-ink: CanvasText; --step-edge: CanvasText; --step-here: Highlight; } }
 
+/* Nav/StepTrack, the panel's header (Pablo's board, 2026-12-29): each step of a guided flow is one panel (.card
+   .step-panel), and its first row (.step-head) is all the navigation there is: that a session is open and which step
+   this is (.step-where), a dot per section (.step-nav), and the flow's controls (.step-acts): leave without saving,
+   save and leave, skip, save and go on, always in that order and that place. No labels, counts or bars.
+   A dot (.step-pip) has three looks. .is-done: a tint of the primary colour. .is-here: larger and in the full
+   colour. No class: the outline alone. A section that was passed with something left, or has something done ahead of
+   its turn, is .is-half: tinted from its start to its middle. Two sizes: a section is --space-3; the section the
+   person is in opens into its steps (.step-subs), which are --space-2. The other sections' steps are never drawn.
+   The dots are the way back: each is a link, with its step or its section said in its label, so colour is never the
+   only thing that tells them apart for whoever can't see it. A link is never under 24 px wide (WCAG 2.5.8), and under
+   a coarse pointer it is as tall as a touch target.
+   The header answers to the panel's width, never to the number of steps, so the dots are in the same place on every
+   step: under the place and the controls, on a row of their own, which wraps where a phone has no room for a long
+   section; on the same row, between the two, only from 1320 px of panel, where the longest section (17 steps) and
+   four controls fit. Under 640 px inside the panel the controls take a row too, two by two. The header stays at the top of whatever
+   scrolls. Nothing here moves: no transitions. */
+.step-panel { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-6); min-width: 0; }
+.step-head { position: sticky; inset-block-start: 0; z-index: var(--z-raised); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-4); margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)) 0; padding: var(--space-4) var(--space-6) var(--space-2); background: var(--color-surface-raised); border-start-start-radius: var(--radius-2xl); border-start-end-radius: var(--radius-2xl); }
+.step-head .step-where { display: flex; flex-direction: column; justify-content: center; }
+.step-session { font-size: var(--text-xs); line-height: var(--text-xs-leading); font-weight: var(--font-medium); color: var(--color-text-secondary); white-space: nowrap; }
+.step-head .step-name { white-space: nowrap; }
+.step-nav { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; min-width: 0; margin-inline: calc(-1 * var(--space-2)); --step-here: var(--color-primary); --step-tint: color-mix(in srgb, var(--color-primary) 50%, transparent); }
+.step-subs { display: flex; flex-wrap: wrap; align-items: center; }
+.step-way { flex: none; display: grid; place-items: center; min-width: calc(var(--space-3) + var(--space-4)); min-height: var(--space-6); border-radius: var(--radius-sm); }
+.step-subs > .step-way { min-width: var(--space-6); }
+.step-way:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.step-pip { box-sizing: border-box; width: var(--space-3); height: var(--space-3); border: var(--border-width) solid var(--step-here); border-radius: var(--radius-full); forced-color-adjust: none; }
+.step-subs .step-pip { width: var(--space-2); height: var(--space-2); }
+.step-pip.is-done { border-color: transparent; background: var(--step-tint); }
+.step-pip.is-half { background: linear-gradient(to right, var(--step-tint) 50%, transparent 50%); }
+[dir="rtl"] .step-pip.is-half { background: linear-gradient(to left, var(--step-tint) 50%, transparent 50%); }
+.step-nav .step-pip.is-here { width: var(--space-4); height: var(--space-4); border-color: var(--step-here); background: var(--step-here); }
+a.step-way:hover > .step-pip:not(.is-here) { border-color: var(--step-here); box-shadow: 0 0 0 var(--space-0\.5) var(--step-tint); }
+.step-acts { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.step-acts .btn { min-height: var(--touch-target-min); padding-inline: var(--space-4); white-space: nowrap; }
+.step-acts .btn-ghost { color: var(--color-text-secondary); }
+.step-acts > form { display: contents; }
+.step-said { grid-column: 1 / -1; margin: 0; font-size: var(--text-sm); line-height: var(--text-sm-leading); color: var(--color-text-secondary); text-align: end; }
+/* Always in the page, so what lands in it is announced; empty, it takes no room. */
+.step-said:empty { margin-block-start: calc(-1 * var(--space-2)); }
+@media (pointer: coarse) { .step-way { min-height: var(--touch-target-min); } }
+/* Everything on one row: the place, the dots in the middle, the controls. A container query measures the panel
+   inside its padding: 79.5rem is 1272 px there, a panel of 1320 px, at the design's size. */
+@container (min-width: 79.5rem) {
+  .step-head { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .step-nav { grid-column: 2; grid-row: 1; justify-content: center; margin-inline: 0; }
+  .step-acts { grid-column: 3; }
+  .step-said { grid-row: 2; }
+}
+/* Too narrow for the four controls beside the place: they take a row, two by two, each as wide as its half. */
+@container (max-width: 39.99rem) {
+  .step-head { position: static; grid-template-columns: minmax(0, 1fr); }
+  .step-acts { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-acts .btn { padding-inline: var(--space-2); white-space: normal; }
+  /* The open section's steps wrap with the sections, as one line of dots: two rows at most on a phone. */
+  .step-subs { display: contents; }
+  .step-way { min-width: var(--space-6); }
+  .step-nav { margin-inline: calc(-1 * var(--space-1) - var(--space-0\.5)); }
+  .step-said { text-align: start; }
+}
+@media (forced-colors: active) { .step-nav { --step-here: CanvasText; --step-tint: GrayText; } .step-nav .step-pip.is-here { background: Highlight; border-color: Highlight; } }
+
 /* Nav/StepTrack, the action bar: .wz-foot plus this class. «Anterior» at the start; skip and confirm at the end, in a
    .btn-group, there even when a first step has nothing before it. It sticks to the foot of whatever scrolls, so it is
    in the same place on every step, and stands on the ground in line with the module's content. */
