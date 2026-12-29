@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Step panel · GreenGrass wireframes</title>
+<script>
+// ?modo=dark draws the page in dark mode.
+(function () { if (new URLSearchParams(location.search).get('modo') === 'dark') document.documentElement.setAttribute('data-color-mode', 'dark'); })();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+ body { background: var(--color-surface-sunken); color: var(--color-text); }
+ .doc { max-width: calc(1320px + 2 * var(--space-8)); margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+ .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); font-family: var(--font-display); letter-spacing: -0.02em; }
+ .doc > h2 { font-size: var(--text-2xl); line-height: var(--text-2xl-leading); font-family: var(--font-display); letter-spacing: -0.02em; margin-block-start: var(--space-10); }
+ .doc > p, .doc > ul { max-width: 75ch; }
+ .doc > ul { margin: 0; padding-inline-start: var(--space-5); }
+ .doc code { font-family: var(--font-mono); font-size: 0.875em; overflow-wrap: anywhere; }
+ .doc pre { margin: 0; padding: var(--space-4); overflow-x: auto; background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: var(--text-xs); line-height: var(--text-xs-leading); }
+ .doc a { text-decoration: underline; text-underline-offset: 2px; }
+ .doc .btn, .doc .step-way { text-decoration: none; }
+ .modes { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-sm); }
+ .scroll { overflow-x: auto; padding-block: 4px; }
+ .ways { display: flex; flex-direction: column; gap: var(--space-8); }
+ .way { display: flex; flex-direction: column; gap: var(--space-3); }
+ .way > h3 { font-size: var(--text-lg); line-height: var(--text-lg-leading); }
+ .way > p { font-size: var(--text-sm); line-height: var(--text-sm-leading); color: var(--color-text-secondary); max-width: 75ch; }
+ .step-head { position: static; }
+ .body { display: flex; flex-direction: column; gap: var(--space-2); }
+ .body > h4 { font-family: var(--font-display); font-size: var(--text-2xl); line-height: var(--text-2xl-leading); font-weight: var(--font-bold); letter-spacing: -0.02em; }
+ .table { border-collapse: collapse; font-size: var(--text-sm); line-height: var(--text-sm-leading); background: var(--color-surface-raised); }
+ .table th, .table td { text-align: start; vertical-align: middle; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border); }
+ .table .step-nav { margin: 0; }
+</style>
+</head>
+<body>
+<main class="doc">
+<h1>Step panel</h1>
+<p>The header of a step's panel, <code>.step-panel</code> and <code>.step-head</code> in <a href="../assets/wf.css">assets/wf.css</a>, part of <code>Nav/StepTrack</code> (<a href="step-track">the track</a>). Each step of a long guided flow is one panel, and its first row is all the navigation: that a session is open, which step this is, a dot per section with the current one opened into its steps, and the controls. Drawn by Pablo on 2026-12-29 for Brand DNA's onboarding, to replace the track's two rows, its counts and its action bar with one header.</p>
+<p class="muted">All content is made up. The organization is fictional.</p>
+<nav class="modes" aria-label="Mode"><a href="?">Light</a><a href="?modo=dark">Dark</a></nav>
+
+<h2>The dots</h2>
+<div class="scroll" role="region" aria-label="The dots" tabindex="0"><table class="table"><thead><tr><th scope="col">Dot</th><th scope="col">Says</th><th scope="col">Class</th></tr></thead><tbody id="marcas"></tbody></table></div>
+<ul>
+ <li>A section is tinted only when every step of it is done. Half: it was passed with something left, or it has something done ahead of its turn.</li>
+ <li>Only the section the person is in shows its steps. In it, a step is done or it isn't: a step left for later is an outline.</li>
+ <li>Every dot is a link, to its step or to its section's first one, and says which in words for a screen reader. A link is 24 px wide at least, and as tall as a touch target under a coarse pointer.</li>
+</ul>
+
+<h2>At four widths of panel</h2>
+<p>Step 13 of 54, in a section of 17 steps, the longest. The dots take a row of their own under 1,322 px of panel, so they are in the same place on every step whatever its section's length; from there they sit between the place and the controls. Under 640 px inside the panel the controls go two by two and the dots wrap, sections and steps as one line.</p>
+<div class="ways" id="anchos"></div>
+
+<h2>The first step, a short section, the last step</h2>
+<div class="ways" id="casos"></div>
+
+<h2>In English, and right to left</h2>
+<div class="ways" id="idiomas"></div>
+
+<h2>Markup</h2>
+<pre tabindex="0"><code id="marcado"></code></pre>
+</main>
+
+<script src="../assets/icons.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ICON = { out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>', go: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>' };
+  var icon = function (n) { return '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; };
+  var T = { es: { active: 'Sesión activa', step: function (n, of) { return 'Paso ' + n + ' de ' + of; }, cancel: 'Cancelar', leave: 'Grabar y salir', skip: 'Saltar', go: 'Grabar y seguir', nav: 'Pasos', q: '¿Cuáles son los mensajes centrales que la Junta debe sostener siempre?' },
+            en: { active: 'Active session', step: function (n, of) { return 'Step ' + n + ' of ' + of; }, cancel: 'Cancel', leave: 'Save and leave', skip: 'Skip', go: 'Save and continue', nav: 'Steps', q: 'Which are the core messages the Board must always hold?' } };
+  var NAMES = ['Para empezar', 'Identidad permanente', 'Temas', 'Quién es', 'Cómo comunica', 'Identidad visual', 'Textos', 'Vacíos'];
+  // sections: [steps, done]; here: index of the open one; subs: one letter per step of it (d done, h here, o not done)
+  function head(o) {
+    var t = T[o.lang || 'es'], n = 0, out = '';
+    o.sections.forEach(function (s, i) {
+      if (i === o.here) {
+        out += '<span class="step-subs">' + o.subs.split('').map(function (c, j) {
+          var k = n + j + 1, says = '<span class="sr-only">' + t.step(k, o.total) + '</span>';
+          return c === 'h' ? '<span class="step-way" aria-current="step"><i class="step-pip is-here"></i>' + says + '</span>' : '<a class="step-way" href="#"><i class="step-pip' + (c === 'd' ? ' is-done' : '') + '"></i>' + says + '</a>';
+        }).join('') + '</span>';
+      } else {
+        var mark = s[1] >= s[0] ? ' is-done' : (i < o.here || s[1] > 0) ? ' is-half' : '';
+        out += '<a class="step-way" href="#"><i class="step-pip' + mark + '"></i><span class="sr-only">' + NAMES[i] + ': ' + s[1] + ' / ' + s[0] + '</span></a>';
+      }
+      n += s[0];
+    });
+    return '<div class="card step-panel"' + (o.dir ? ' dir="' + o.dir + '"' : '') + '><div class="step-head"><div class="step-where"><p class="step-session">' + t.active + '</p><p class="step-name">' + t.step(o.n, o.total) + '</p></div>' +
+      '<nav class="step-nav" aria-label="' + t.nav + '">' + out + '</nav>' +
+      '<div class="step-acts"><a class="btn btn-ghost" href="#">' + icon('out') + t.cancel + '</a><button class="btn btn-secondary" type="button">' + icon('out') + t.leave + '</button>' + (o.first ? '' : '<button class="btn btn-secondary" type="button">' + t.skip + '</button>') + '<button class="btn btn-primary" type="button">' + t.go + icon('go') + '</button></div>' +
+      '<div class="step-said" role="status"></div></div><div class="body"><h4>' + t.q + '</h4></div></div>';
+  }
+  var MID = { n: 13, total: 54, here: 1, subs: 'dddddddodddhooooo', sections: [[2, 2], [17, 10], [1, 0], [3, 0], [6, 0], [7, 0], [17, 0], [1, 0]] };
+  var mk = function (o, x) { var r = {}; for (var k in o) r[k] = o[k]; for (var j in x) r[j] = x[j]; return r; };
+  $('marcas').innerHTML = [['<i class="step-pip"></i>', 'A section not done', '.step-pip'], ['<i class="step-pip is-half"></i>', 'A section with something left, or begun ahead of its turn', '.is-half'], ['<i class="step-pip is-done"></i>', 'A section done', '.is-done'],
+    ['<span class="step-subs"><i class="step-pip"></i></span>', 'A step of the open section, not done', '.step-subs .step-pip'], ['<span class="step-subs"><i class="step-pip is-done"></i></span>', 'A step done', '.is-done'], ['<span class="step-subs"><i class="step-pip is-here"></i></span>', 'The step on screen', '.is-here']
+  ].map(function (r) { return '<tr><td><span class="step-nav">' + r[0] + '</span></td><td>' + r[1] + '</td><td><code>' + r[2] + '</code></td></tr>'; }).join('');
+  $('anchos').innerHTML = [[1324, 'A wide window'], [1120, '1,440 px, sidebar open'], [887, '951 px (the foldable)'], [342, 'A phone']].map(function (w) {
+    return '<section class="way"><h3>' + w[1] + ': the panel gets ' + w[0].toLocaleString('en') + ' px</h3><div class="scroll" role="region" aria-label="' + w[1] + '" tabindex="0"><div style="width:' + w[0] + 'px">' + head(MID) + '</div></div></section>';
+  }).join('');
+  $('casos').innerHTML = [['The first step: nothing done, a section of two, and no skip', mk(MID, { n: 1, here: 0, subs: 'ho', first: true, sections: MID.sections.map(function (s) { return [s[0], 0]; }) })],
+    ['A section of three, with two sections passed, one of them with something left', mk(MID, { n: 22, total: 62, here: 3, subs: 'dho', sections: [[2, 2], [17, 15], [9, 9], [3, 1], [6, 0], [7, 0], [17, 0], [1, 0]] })],
+    ['The last step, with a text written ahead of its turn left behind', mk(MID, { n: 62, total: 62, here: 7, subs: 'h', sections: [[2, 2], [17, 15], [9, 8], [3, 3], [6, 6], [7, 7], [17, 13], [1, 0]] })]
+  ].map(function (c) { return '<section class="way"><h3>' + c[0] + '</h3><div style="max-width:1120px">' + head(c[1]) + '</div></section>'; }).join('');
+  $('idiomas').innerHTML = '<section class="way"><h3>In English</h3><div style="max-width:1120px">' + head(mk(MID, { lang: 'en' })) + '</div></section><section class="way"><h3>Right to left (the direction only; the words stay in English)</h3><p>The half-filled dot fills from the start of the line.</p><div style="max-width:1120px">' + head(mk(MID, { lang: 'en', dir: 'rtl', here: 3, n: 22, total: 62, subs: 'dho', sections: [[2, 2], [17, 15], [9, 9], [3, 1], [6, 0], [7, 0], [17, 0], [1, 0]] })) + '</div></section>';
+  $('marcado').textContent = head(mk(MID, { n: 22, total: 62, here: 3, subs: 'dho', sections: [[2, 2], [17, 15], [9, 9], [3, 1], [6, 0], [7, 0], [17, 0], [1, 0]] })).replace(/<svg[\s\S]*?<\/svg>/g, '<svg class="icon icon-sm">…</svg>').replace(/></g, '>\n<');
+})();
+</script>
+</body>
+</html>
